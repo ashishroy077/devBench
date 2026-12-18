@@ -40,7 +40,7 @@ interface ShareTextDiffState extends Record<string, unknown> {
   ignoreCase: boolean;
 }
 
-export const TextDiffPage: React.FC = () => {
+export const TextDiffPage: React.FC<{ embedded?: boolean }> = ({ embedded = false }) => {
   const { runTask } = useComputeWorker();
 
   const [left, setLeft] = useState(SAMPLE_LEFT_TEXT);
@@ -94,7 +94,13 @@ export const TextDiffPage: React.FC = () => {
   const totalBytes = getByteSize(left) + getByteSize(right);
 
   return (
-    <div className="mx-auto flex min-h-full max-w-[1400px] flex-col gap-4 p-4 sm:p-6">
+    <div
+      className={
+        embedded
+          ? 'flex min-h-full flex-col gap-4'
+          : 'mx-auto flex min-h-full max-w-[1400px] flex-col gap-4 p-4 sm:p-6'
+      }
+    >
       <ToolHeader
         title="Text Compare / Diff Checker"
         onLoadSample={() => {

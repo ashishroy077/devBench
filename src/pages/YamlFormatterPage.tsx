@@ -34,7 +34,7 @@ interface ShareYamlState extends Record<string, unknown> {
   sortKeys: boolean;
 }
 
-export const YamlFormatterPage: React.FC = () => {
+export const YamlFormatterPage: React.FC<{ embedded?: boolean }> = ({ embedded = false }) => {
   const { runTask } = useComputeWorker();
   const editorRef = useRef<CodeEditorHandle | null>(null);
 
@@ -89,7 +89,13 @@ export const YamlFormatterPage: React.FC = () => {
   };
 
   return (
-    <div className="mx-auto flex h-full max-w-[1400px] flex-col gap-4 p-4 sm:p-6">
+    <div
+      className={
+        embedded
+          ? 'flex h-full flex-col gap-4'
+          : 'mx-auto flex h-full max-w-[1400px] flex-col gap-4 p-4 sm:p-6'
+      }
+    >
       <ToolHeader
         title="YAML Formatter & Validator"
         onLoadSample={() => setInput(SAMPLE_YAML)}

@@ -41,7 +41,7 @@ interface ShareYamlDiffState extends Record<string, unknown> {
   ignoreKeyOrder: boolean;
 }
 
-export const YamlDiffPage: React.FC = () => {
+export const YamlDiffPage: React.FC<{ embedded?: boolean }> = ({ embedded = false }) => {
   const { runTask } = useComputeWorker();
   const leftRef = useRef<CodeEditorHandle | null>(null);
   const rightRef = useRef<CodeEditorHandle | null>(null);
@@ -97,7 +97,13 @@ export const YamlDiffPage: React.FC = () => {
   const totalBytes = getByteSize(left) + getByteSize(right);
 
   return (
-    <div className="mx-auto flex min-h-full max-w-[1400px] flex-col gap-4 p-4 sm:p-6">
+    <div
+      className={
+        embedded
+          ? 'flex min-h-full flex-col gap-4'
+          : 'mx-auto flex min-h-full max-w-[1400px] flex-col gap-4 p-4 sm:p-6'
+      }
+    >
       <ToolHeader
         title="YAML Compare / Diff"
         onLoadSample={() => {

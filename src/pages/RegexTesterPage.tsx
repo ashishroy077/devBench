@@ -70,7 +70,7 @@ interface ShareRegexState extends Record<string, unknown> {
   replacement: string;
 }
 
-export const RegexTesterPage: React.FC = () => {
+export const RegexTesterPage: React.FC<{ embedded?: boolean }> = ({ embedded = false }) => {
   const [pattern, setPattern] = useState(REGEX_PRESETS[0].pattern);
   const [flags, setFlags] = useState(REGEX_PRESETS[0].flags);
   const [testString, setTestString] = useState(REGEX_PRESETS[0].testString);
@@ -135,7 +135,13 @@ export const RegexTesterPage: React.FC = () => {
   const testBytes = getByteSize(testString);
 
   return (
-    <div className="mx-auto flex min-h-full max-w-[1400px] flex-col gap-4 p-4 sm:p-6">
+    <div
+      className={
+        embedded
+          ? 'flex min-h-full flex-col gap-4'
+          : 'mx-auto flex min-h-full max-w-[1400px] flex-col gap-4 p-4 sm:p-6'
+      }
+    >
       <ToolHeader
         title="Regex Tester & Debugger"
         onLoadSample={() => {

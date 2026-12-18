@@ -15,6 +15,7 @@ import type { TabWidthOption, ToolCategory } from '../types/tools';
 import { usePreferences } from '../contexts/PreferencesContext';
 import { CommandPalette } from './CommandPalette';
 import { AdBanner } from './AdBanner';
+import { Footer } from './Footer';
 import { ToolIcon } from './ToolIcon';
 
 const RAIL_GROUPS: { label: string; category: ToolCategory }[] = [
@@ -298,9 +299,10 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
         </header>
 
         {/* Main Scrollable Canvas */}
-        <main className="flex-1 overflow-y-auto">
-          {children}
+        <main className="flex flex-1 flex-col overflow-y-auto">
+          <div className="flex flex-1 flex-col min-h-0">{children}</div>
           <AdBanner />
+          <Footer />
         </main>
       </div>
 
