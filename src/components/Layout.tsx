@@ -14,6 +14,7 @@ import { TOOLS, getToolByPath } from '../data/tools';
 import type { TabWidthOption, ToolCategory } from '../types/tools';
 import { usePreferences } from '../contexts/PreferencesContext';
 import { CommandPalette } from './CommandPalette';
+import { AdBanner } from './AdBanner';
 import { ToolIcon } from './ToolIcon';
 
 const RAIL_GROUPS: { label: string; category: ToolCategory }[] = [
@@ -128,13 +129,22 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
         })}
       </nav>
 
-      {/* Local-Only Status Indicator */}
-      <div
-        className="mt-2 flex h-8 w-8 items-center justify-center rounded-lg text-[#2AC984]"
-        title="100% Client-Side • Zero Outbound Requests"
+      {/* Privacy & Local-Only Status Indicator */}
+      <NavLink
+        to="/privacy"
+        onClick={() => setMobileNavOpen(false)}
+        className={({ isActive }) =>
+          `mt-2 flex h-8 w-8 items-center justify-center rounded-lg transition-colors ${
+            isActive
+              ? 'bg-emerald-gradient text-white shadow-emerald-glow'
+              : 'text-[#2AC984] hover:bg-[#F3F5F8] dark:hover:bg-[#1E2024]'
+          }`
+        }
+        title="Privacy Policy · 100% Client-Side Payloads"
+        aria-label="Privacy Policy"
       >
         <ShieldCheck className="h-4 w-4" />
-      </div>
+      </NavLink>
     </div>
   );
 
@@ -288,7 +298,10 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
         </header>
 
         {/* Main Scrollable Canvas */}
-        <main className="flex-1 overflow-y-auto">{children}</main>
+        <main className="flex-1 overflow-y-auto">
+          {children}
+          <AdBanner />
+        </main>
       </div>
 
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />

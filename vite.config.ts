@@ -6,8 +6,18 @@ function productionCspPlugin(): Plugin {
     name: 'devbench-production-csp',
     transformIndexHtml(html, ctx) {
       if (ctx.server) return html;
-      const csp =
-        "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'self';";
+      const csp = [
+        "default-src 'self'",
+        "script-src 'self' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://partner.googleadservices.com https://*.adtrafficquality.google",
+        "style-src 'self' 'unsafe-inline'",
+        "img-src 'self' data: blob: https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://*.gstatic.com",
+        "font-src 'self' data:",
+        "worker-src 'self' blob:",
+        "frame-src 'self' https://*.doubleclick.net https://*.googlesyndication.com https://*.adtrafficquality.google https://www.google.com",
+        "connect-src 'self' https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google",
+        "object-src 'none'",
+        "base-uri 'self'",
+      ].join('; ') + ';';
       return html.replace(
         '<meta charset="UTF-8" />',
         `<meta charset="UTF-8" />\n    <meta http-equiv="Content-Security-Policy" content="${csp}" />`
@@ -35,7 +45,6 @@ export default defineConfig({
             '@codemirror/commands',
             '@codemirror/language',
             '@codemirror/search',
-            '@codemirror/theme-one-dark',
             '@lezer/highlight',
           ],
         },

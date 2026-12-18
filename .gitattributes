@@ -1,2 +1,3 @@
 * text=auto
 public/_redirects text eol=lf
+public/ads.txt text eol=lf

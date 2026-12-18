@@ -24,6 +24,9 @@ const YamlDiffPage = lazy(() =>
 const RegexTesterPage = lazy(() =>
   import('./pages/RegexTesterPage').then((m) => ({ default: m.RegexTesterPage }))
 );
+const PrivacyPage = lazy(() =>
+  import('./pages/PrivacyPage').then((m) => ({ default: m.PrivacyPage }))
+);
 
 const RouteLoader: React.FC = () => (
   <div className="flex h-full items-center justify-center p-8 text-xs font-mono text-slate-500 dark:text-slate-400">
@@ -45,6 +48,7 @@ export const App: React.FC = () => {
               <Route path="/yaml" element={<YamlFormatterPage />} />
               <Route path="/yaml-diff" element={<YamlDiffPage />} />
               <Route path="/regex" element={<RegexTesterPage />} />
+              <Route path="/privacy" element={<PrivacyPage />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </Suspense>
