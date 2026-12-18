@@ -10,7 +10,7 @@ function productionCspPlugin(): Plugin {
         "default-src 'self'",
         "script-src 'self' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://partner.googleadservices.com https://*.adtrafficquality.google",
         "style-src 'self' 'unsafe-inline'",
-        "img-src 'self' data: blob: https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://*.gstatic.com",
+        "img-src 'self' data: blob: https://hits.sh https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://*.gstatic.com",
         "font-src 'self' data:",
         "worker-src 'self' blob:",
         "frame-src 'self' https://*.doubleclick.net https://*.googlesyndication.com https://*.adtrafficquality.google https://www.google.com",
