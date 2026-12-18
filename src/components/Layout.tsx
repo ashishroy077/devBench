@@ -71,11 +71,20 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
         to="/"
         onClick={() => setMobileNavOpen(false)}
         title="devBench Dashboard"
-        className="mb-5 flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#e52d27] to-[#b81b16] text-white shadow-sm hover:opacity-95 transition-opacity"
+        className={`mb-5 flex items-center transition-opacity hover:opacity-95 ${
+          isMobile ? 'w-full px-3.5 gap-2.5 justify-start' : 'justify-center'
+        }`}
       >
-        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.3">
-          <path d="M8 8l4 4-4 4M13 16h4" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#e52d27] to-[#b81b16] text-white shadow-sm">
+          <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.3">
+            <path d="M8 8l4 4-4 4M13 16h4" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </span>
+        {isMobile && (
+          <span className="text-base font-bold tracking-tight text-[#111827] dark:text-white">
+            dev<span className="text-[#2AC984]">Bench</span>
+          </span>
+        )}
       </NavLink>
 
       {/* Home Button */}
@@ -183,8 +192,8 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
       {/* Main Column */}
       <div className="flex flex-1 flex-col min-w-0 overflow-hidden">
         {/* Clean Dribbble-style Top Bar */}
-        <header className="flex h-14 shrink-0 items-center justify-between gap-4 border-b border-[#E8ECF0] bg-white px-4 sm:px-6 dark:border-[#22252A] dark:bg-[#151719]">
-          <div className="flex items-center gap-3 flex-1 min-w-0">
+        <header className="flex h-14 shrink-0 items-center justify-between gap-3 sm:gap-4 border-b border-[#E8ECF0] bg-white px-4 sm:px-6 dark:border-[#22252A] dark:bg-[#151719]">
+          <div className="flex items-center gap-2.5 sm:gap-3.5 flex-1 min-w-0">
             <button
               type="button"
               onClick={() => setMobileNavOpen(true)}
@@ -194,14 +203,29 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
               <Menu className="h-4 w-4" />
             </button>
 
+            <NavLink
+              to="/"
+              className="flex items-center gap-1.5 shrink-0 group"
+              title="devBench — Developer Workbench"
+            >
+              <span className="text-[15px] sm:text-base font-bold tracking-tight text-[#111827] dark:text-white transition-colors">
+                dev<span className="text-[#2AC984]">Bench</span>
+              </span>
+            </NavLink>
+
+            <span
+              className="hidden sm:block h-4 w-px bg-[#E8ECF0] dark:bg-[#24272C] shrink-0"
+              aria-hidden="true"
+            />
+
             <button
               type="button"
               onClick={() => setPaletteOpen(true)}
-              className="flex items-center gap-2.5 rounded-lg bg-[#F7F8FA] px-3.5 py-2 text-xs text-[#8C95A6] hover:text-[#111827] dark:bg-[#1C1E22] dark:text-[#7C8492] dark:hover:text-white transition-colors w-full max-w-md border border-transparent focus:border-[#2AC984]/40"
+              className="flex items-center gap-2 rounded-lg bg-[#F7F8FA] px-3 sm:px-3.5 py-2 text-xs text-[#8C95A6] hover:text-[#111827] dark:bg-[#1C1E22] dark:text-[#7C8492] dark:hover:text-white transition-colors flex-1 max-w-md min-w-0 border border-transparent focus:border-[#2AC984]/40"
             >
               <Search className="h-3.5 w-3.5 shrink-0" />
               <span className="flex-1 text-left truncate">Search tools, diffs, regex...</span>
-              <kbd className="rounded bg-white px-1.5 py-0.5 font-mono text-[10px] text-[#8C95A6] shadow-sm dark:bg-[#151719] dark:text-[#7C8492]">
+              <kbd className="hidden sm:inline-block rounded bg-white px-1.5 py-0.5 font-mono text-[10px] text-[#8C95A6] shadow-sm dark:bg-[#151719] dark:text-[#7C8492]">
                 ⌘K
               </kbd>
             </button>
