@@ -1,0 +1,297 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { NavLink, useLocation, useNavigate } from 'react-router-dom';
+import {
+  Home,
+  Menu,
+  Moon,
+  Search,
+  ShieldCheck,
+  SlidersHorizontal,
+  Sun,
+  X,
+} from 'lucide-react';
+import { TOOLS, getToolByPath } from '../data/tools';
+import type { TabWidthOption, ToolCategory } from '../types/tools';
+import { usePreferences } from '../contexts/PreferencesContext';
+import { CommandPalette } from './CommandPalette';
+import { ToolIcon } from './ToolIcon';
+
+const RAIL_GROUPS: { label: string; category: ToolCategory }[] = [
+  { label: 'FORMAT', category: 'formatters' },
+  { label: 'DIFF', category: 'compare' },
+  { label: 'TEST', category: 'testing' },
+];
+
+export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const { prefs, toggleTheme, setTabWidth, setFontSize } = usePreferences();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const settingsRef = useRef<HTMLDivElement | null>(null);
+
+  const activeTool = getToolByPath(location.pathname);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setPaletteOpen((prev) => !prev);
+      } else if (e.altKey && !e.ctrlKey && !e.metaKey) {
+        const matched = TOOLS.find((t) => t.shortcut === e.key);
+        if (matched) {
+          e.preventDefault();
+          navigate(matched.path);
+        }
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [navigate]);
+
+  useEffect(() => {
+    const onClickOutside = (e: MouseEvent) => {
+      if (settingsRef.current && !settingsRef.current.contains(e.target as Node)) {
+        setSettingsOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', onClickOutside);
+    return () => document.removeEventListener('mousedown', onClickOutside);
+  }, []);
+
+  const renderRailContent = (isMobile = false) => (
+    <div className="flex h-full flex-col items-center py-3 select-none">
+      {/* Geometric Brand Emblem */}
+      <NavLink
+        to="/"
+        onClick={() => setMobileNavOpen(false)}
+        title="devBench Dashboard"
+        className="mb-5 flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#e52d27] to-[#b81b16] text-white shadow-sm hover:opacity-95 transition-opacity"
+      >
+        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.3">
+          <path d="M8 8l4 4-4 4M13 16h4" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </NavLink>
+
+      {/* Home Button */}
+      <div className="w-full px-2.5 mb-3">
+        <NavLink
+          to="/"
+          end
+          onClick={() => setMobileNavOpen(false)}
+          title="Workbench Dashboard"
+          className={({ isActive }) =>
+            `flex items-center ${isMobile ? 'justify-start gap-3 px-3' : 'justify-center'} h-9 w-full rounded-lg transition-all ${
+              isActive
+                ? 'bg-emerald-gradient text-white shadow-emerald-glow'
+                : 'text-[#8C95A6] hover:bg-[#F3F5F8] hover:text-[#111827] dark:text-[#7C8492] dark:hover:bg-[#1E2024] dark:hover:text-white'
+            }`
+          }
+        >
+          <Home className="h-4 w-4 shrink-0" />
+          {isMobile && <span className="text-xs font-medium">Dashboard</span>}
+        </NavLink>
+      </div>
+
+      {/* Categorized Icon Groups */}
+      <nav className="flex-1 w-full overflow-y-auto px-2.5 space-y-4" aria-label="Tool navigation">
+        {RAIL_GROUPS.map((group) => {
+          const items = TOOLS.filter((t) => t.category === group.category);
+          return (
+            <div key={group.category} className="space-y-1.5">
+              <div className="text-center text-[9px] font-semibold uppercase tracking-widest text-[#9CA3AF] dark:text-[#555C68]">
+                {group.label}
+              </div>
+              <div className="space-y-1">
+                {items.map((tool) => (
+                  <NavLink
+                    key={tool.id}
+                    to={tool.path}
+                    onClick={() => setMobileNavOpen(false)}
+                    title={`${tool.title} (Alt+${tool.shortcut})`}
+                    className={({ isActive }) =>
+                      `flex items-center ${isMobile ? 'justify-start gap-3 px-3' : 'justify-center'} h-9 w-full rounded-lg transition-all ${
+                        isActive
+                          ? 'bg-emerald-gradient text-white shadow-emerald-glow'
+                          : 'text-[#8C95A6] hover:bg-[#F3F5F8] hover:text-[#111827] dark:text-[#7C8492] dark:hover:bg-[#1E2024] dark:hover:text-white'
+                      }`
+                    }
+                  >
+                    <ToolIcon id={tool.id} className="h-4 w-4 shrink-0" />
+                    {isMobile && <span className="text-xs font-medium">{tool.shortTitle}</span>}
+                  </NavLink>
+                ))}
+              </div>
+            </div>
+          );
+        })}
+      </nav>
+
+      {/* Local-Only Status Indicator */}
+      <div
+        className="mt-2 flex h-8 w-8 items-center justify-center rounded-lg text-[#2AC984]"
+        title="100% Client-Side • Zero Outbound Requests"
+      >
+        <ShieldCheck className="h-4 w-4" />
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="flex h-screen w-full overflow-hidden bg-[#F4F6F9] text-[#111827] dark:bg-[#0E1011] dark:text-white">
+      {/* Desktop Icon Rail Sidebar */}
+      <aside className="hidden lg:flex w-16 shrink-0 flex-col border-r border-[#E8ECF0] bg-white dark:border-[#22252A] dark:bg-[#151719]">
+        {renderRailContent(false)}
+      </aside>
+
+      {/* Mobile Drawer */}
+      {mobileNavOpen && (
+        <div
+          className="fixed inset-0 z-40 flex lg:hidden bg-black/50 backdrop-blur-[2px]"
+          onClick={() => setMobileNavOpen(false)}
+        >
+          <aside
+            className="w-56 bg-white dark:bg-[#151719] h-full border-r border-[#E8ECF0] dark:border-[#22252A] relative"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setMobileNavOpen(false)}
+              className="absolute right-2.5 top-3 rounded-lg p-1 text-[#8C95A6] hover:bg-[#F3F5F8] dark:hover:bg-[#1E2024]"
+            >
+              <X className="h-4 w-4" />
+            </button>
+            {renderRailContent(true)}
+          </aside>
+        </div>
+      )}
+
+      {/* Main Column */}
+      <div className="flex flex-1 flex-col min-w-0 overflow-hidden">
+        {/* Clean Dribbble-style Top Bar */}
+        <header className="flex h-14 shrink-0 items-center justify-between gap-4 border-b border-[#E8ECF0] bg-white px-4 sm:px-6 dark:border-[#22252A] dark:bg-[#151719]">
+          <div className="flex items-center gap-3 flex-1 min-w-0">
+            <button
+              type="button"
+              onClick={() => setMobileNavOpen(true)}
+              className="lg:hidden rounded-lg p-1.5 text-[#8C95A6] hover:bg-[#F3F5F8] dark:hover:bg-[#1E2024]"
+              aria-label="Open navigation menu"
+            >
+              <Menu className="h-4 w-4" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setPaletteOpen(true)}
+              className="flex items-center gap-2.5 rounded-lg bg-[#F7F8FA] px-3.5 py-2 text-xs text-[#8C95A6] hover:text-[#111827] dark:bg-[#1C1E22] dark:text-[#7C8492] dark:hover:text-white transition-colors w-full max-w-md border border-transparent focus:border-[#2AC984]/40"
+            >
+              <Search className="h-3.5 w-3.5 shrink-0" />
+              <span className="flex-1 text-left truncate">Search tools, diffs, regex...</span>
+              <kbd className="rounded bg-white px-1.5 py-0.5 font-mono text-[10px] text-[#8C95A6] shadow-sm dark:bg-[#151719] dark:text-[#7C8492]">
+                ⌘K
+              </kbd>
+            </button>
+          </div>
+
+          <div className="flex items-center gap-2.5">
+            {/* Active Context Badge */}
+            <div className="hidden md:flex items-center gap-2 rounded-lg bg-[#F7F8FA] px-3 py-1.5 text-xs dark:bg-[#1C1E22]">
+              <span className="h-2 w-2 rounded-full bg-[#2AC984]" />
+              <span className="font-medium text-[#111827] dark:text-white">
+                {activeTool ? activeTool.shortTitle : 'Workbench'}
+              </span>
+              <span className="text-[#8C95A6] dark:text-[#7C8492] font-mono text-[11px]">
+                · Local
+              </span>
+            </div>
+
+            {/* Editor Settings Popover */}
+            <div className="relative" ref={settingsRef}>
+              <button
+                type="button"
+                onClick={() => setSettingsOpen((prev) => !prev)}
+                className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F7F8FA] text-[#8C95A6] hover:text-[#111827] dark:bg-[#1C1E22] dark:text-[#7C8492] dark:hover:text-white transition-colors"
+                title="Editor preferences"
+                aria-label="Editor preferences"
+              >
+                <SlidersHorizontal className="h-4 w-4" />
+              </button>
+
+              {settingsOpen && (
+                <div className="absolute right-0 mt-2 w-60 rounded-xl border border-[#E8ECF0] bg-white p-3.5 shadow-xl dark:border-[#24272C] dark:bg-[#181A1D] z-30 space-y-3">
+                  <div className="text-[11px] font-semibold uppercase tracking-wider text-[#8C95A6]">
+                    Editor Settings
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <div className="text-xs text-[#111827] dark:text-white">Tab Width</div>
+                    <div className="grid grid-cols-3 gap-1 rounded-lg bg-[#F7F8FA] p-0.5 dark:bg-[#101214]">
+                      {([2, 4, 'tab'] as TabWidthOption[]).map((opt) => (
+                        <button
+                          key={String(opt)}
+                          type="button"
+                          onClick={() => setTabWidth(opt)}
+                          className={`rounded-md px-2 py-1 text-[11px] font-mono transition-colors ${
+                            prefs.tabWidth === opt
+                              ? 'bg-emerald-gradient text-white font-medium shadow-sm'
+                              : 'text-[#8C95A6] hover:text-[#111827] dark:hover:text-white'
+                          }`}
+                        >
+                          {opt === 'tab' ? 'Tab' : `${opt} sp`}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="space-y-1">
+                    <div className="flex items-center justify-between text-xs text-[#111827] dark:text-white">
+                      <span>Font Size</span>
+                      <span className="font-mono text-[11px] text-[#2AC984]">
+                        {prefs.fontSize}px
+                      </span>
+                    </div>
+                    <input
+                      type="range"
+                      min={11}
+                      max={18}
+                      value={prefs.fontSize}
+                      onChange={(e) => setFontSize(Number(e.target.value))}
+                      className="w-full accent-[#2AC984]"
+                    />
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Dribbble-style Pill Theme Switch */}
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="flex h-8 w-14 items-center rounded-full bg-[#F7F8FA] p-1 border border-[#E8ECF0] dark:border-[#282B30] dark:bg-[#1C1E22] transition-colors"
+              title={`Switch to ${prefs.theme === 'dark' ? 'light' : 'dark'} theme`}
+              aria-label="Toggle color theme"
+            >
+              <span
+                className={`flex h-6 w-6 items-center justify-center rounded-full bg-white shadow-sm transition-transform dark:bg-[#2A2E35] ${
+                  prefs.theme === 'dark' ? 'translate-x-6' : 'translate-x-0'
+                }`}
+              >
+                {prefs.theme === 'dark' ? (
+                  <Moon className="h-3.5 w-3.5 text-[#2AC984]" />
+                ) : (
+                  <Sun className="h-3.5 w-3.5 text-[#F7931A]" />
+                )}
+              </span>
+            </button>
+          </div>
+        </header>
+
+        {/* Main Scrollable Canvas */}
+        <main className="flex-1 overflow-y-auto">{children}</main>
+      </div>
+
+      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
+    </div>
+  );
+};
