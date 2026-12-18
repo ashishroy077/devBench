@@ -10,16 +10,18 @@ import {
   Play,
   Search,
   Settings,
-  SlidersHorizontal,
   Terminal,
 } from 'lucide-react';
 import { ToolIcon } from '../components/ToolIcon';
 import { TOOLS } from '../data/tools';
 import type { ToolId } from '../types/tools';
+import { computeTextDiff } from '../utils/diffUtils';
 import { formatBytes, getByteSize } from '../utils/fileHelpers';
-import { validateAndFormatJson } from '../utils/jsonUtils';
+import { compareJson, validateAndFormatJson } from '../utils/jsonUtils';
+import { evaluateRegex } from '../utils/regexUtils';
 import { encodeStateToShareUrl } from '../utils/shareState';
-import { validateAndFormatYaml } from '../utils/yamlUtils';
+import { formatValuePreview } from '../utils/structuralDiff';
+import { compareYaml, validateAndFormatYaml } from '../utils/yamlUtils';
 
 interface BentoToolEntry {
   id: Exclude<ToolId, 'home'>;
@@ -29,7 +31,6 @@ interface BentoToolEntry {
   path: string;
   headlineStat: string;
   subStat: string;
-  sparkPoints: number[];
   sampleState: Record<string, unknown>;
   samplePreview: string;
 }
@@ -43,7 +44,6 @@ const BENTO_TOOLS: BentoToolEntry[] = [
     path: '/json',
     headlineStat: '279 B',
     subStat: '17 lines · 0 outbound calls',
-    sparkPoints: [18, 22, 19, 26, 24, 31, 28, 35, 33, 44, 41, 52, 48, 58, 54, 64],
     sampleState: {
       input: '{\n  "service": "devbench",\n  "clientSideOnly": true,\n  "workers": ["compute", "regex"]\n}',
       indent: 2,
@@ -60,7 +60,6 @@ const BENTO_TOOLS: BentoToolEntry[] = [
     path: '/yaml',
     headlineStat: '344 B',
     subStat: '18 lines · CST preserved',
-    sparkPoints: [14, 16, 21, 19, 25, 29, 27, 32, 38, 36, 42, 47, 45, 53, 51, 60],
     sampleState: {
       input: '# Production deployment\napiVersion: apps/v1\nkind: Deployment\nspec:\n  replicas: 2\n',
       indent: 2,
@@ -76,7 +75,6 @@ const BENTO_TOOLS: BentoToolEntry[] = [
     path: '/json-diff',
     headlineStat: '6 diffs',
     subStat: '+2 added · ~4 modified',
-    sparkPoints: [20, 24, 22, 28, 34, 30, 39, 37, 46, 42, 49, 55, 52, 58, 61, 65],
     sampleState: {
       left: '{\n  "service": "api",\n  "replicas": 2\n}',
       right: '{\n  "service": "api",\n  "replicas": 4,\n  "tls": true\n}',
@@ -93,7 +91,6 @@ const BENTO_TOOLS: BentoToolEntry[] = [
     path: '/yaml-diff',
     headlineStat: '5 diffs',
     subStat: 'Parsed YAML equivalence',
-    sparkPoints: [15, 19, 17, 23, 22, 28, 31, 29, 35, 39, 37, 44, 48, 46, 54, 59],
     sampleState: {
       left: 'service: auth\nreplicas: 2\n',
       right: 'replicas: 4\nservice: auth\nstrict: true\n',
@@ -111,7 +108,6 @@ const BENTO_TOOLS: BentoToolEntry[] = [
     path: '/text-diff',
     headlineStat: '+5 / -5',
     subStat: 'Side-by-side & unified',
-    sparkPoints: [12, 15, 18, 16, 22, 25, 23, 30, 34, 31, 38, 41, 45, 43, 50, 56],
     sampleState: {
       left: 'listen 80;\ngzip off;\n',
       right: 'listen 443 ssl;\ngzip on;\n',
@@ -130,7 +126,6 @@ const BENTO_TOOLS: BentoToolEntry[] = [
     path: '/regex',
     headlineStat: '0.6 ms',
     subStat: '2 matches · Named groups',
-    sparkPoints: [22, 20, 26, 29, 25, 33, 36, 32, 41, 45, 43, 51, 56, 53, 62, 67],
     sampleState: {
       pattern: '(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)',
       flags: 'gm',
@@ -191,28 +186,6 @@ const QUICK_RUNS: QuickRunItem[] = [
   },
 ];
 
-function buildSparklinePaths(points: number[], width: number, height: number): {
-  line: string;
-  area: string;
-} {
-  const max = Math.max(...points);
-  const min = Math.min(...points);
-  const range = Math.max(1, max - min);
-  const padY = 6;
-
-  const coords = points.map((val, idx) => {
-    const x = (idx / (points.length - 1)) * width;
-    const y = height - padY - ((val - min) / range) * (height - padY * 2);
-    return { x, y };
-  });
-
-  const line = coords
-    .map((p, idx) => `${idx === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`)
-    .join(' ');
-  const area = `${line} L ${width} ${height} L 0 ${height} Z`;
-  return { line, area };
-}
-
 export const HomePage: React.FC = () => {
   const navigate = useNavigate();
   const [toolFilter, setToolFilter] = useState('');
@@ -221,6 +194,7 @@ export const HomePage: React.FC = () => {
   const [middleMode, setMiddleMode] = useState<'runs' | 'scratch'>('runs');
   const [scratch, setScratch] = useState(BENTO_TOOLS[0].samplePreview);
   const [copiedHash, setCopiedHash] = useState(false);
+  const [copiedPreview, setCopiedPreview] = useState(false);
 
   const filteredTools = useMemo(() => {
     const q = toolFilter.trim().toLowerCase();
@@ -288,10 +262,94 @@ export const HomePage: React.FC = () => {
     return encodeStateToShareUrl(activeTool.path, activeTool.sampleState);
   }, [activeTool]);
 
-  const spark = useMemo(
-    () => buildSparklinePaths(activeTool.sparkPoints, 460, 118),
-    [activeTool.sparkPoints]
-  );
+  const livePreview = useMemo(() => {
+    const state = activeTool.sampleState;
+    if (activeTool.id === 'json') {
+      const res = validateAndFormatJson(String(state.input ?? ''), { indent: 2 });
+      return {
+        badge: res.valid ? 'Formatted JSON' : 'Invalid JSON',
+        copyText: res.output,
+        lines: res.output.split('\n').map((text) => ({ kind: 'code' as const, text })),
+      };
+    }
+    if (activeTool.id === 'yaml') {
+      const res = validateAndFormatYaml(String(state.input ?? ''), { indent: 2 });
+      return {
+        badge: res.valid ? 'Formatted YAML' : 'Invalid YAML',
+        copyText: res.output,
+        lines: res.output.split('\n').map((text) => ({ kind: 'code' as const, text })),
+      };
+    }
+    if (activeTool.id === 'json-diff' || activeTool.id === 'yaml-diff') {
+      const left = String(state.left ?? '');
+      const right = String(state.right ?? '');
+      const res =
+        activeTool.id === 'json-diff'
+          ? compareJson(left, right, { ignoreKeyOrder: true })
+          : compareYaml(left, right, { ignoreKeyOrder: true });
+      const diffs = res.nodes.filter((n) => n.kind !== 'unchanged');
+      const lines = diffs.map((n) => ({
+        kind: n.kind === 'added' ? ('add' as const) : n.kind === 'removed' ? ('del' as const) : ('mod' as const),
+        text:
+          n.kind === 'added'
+            ? `+ ${n.path}: ${formatValuePreview(n.rightValue)}`
+            : n.kind === 'removed'
+              ? `- ${n.path}: ${formatValuePreview(n.leftValue)}`
+              : `~ ${n.path}: ${formatValuePreview(n.leftValue)} → ${formatValuePreview(n.rightValue)}`,
+      }));
+      return {
+        badge: `${res.summary.totalDifferences} structural diffs`,
+        copyText: lines.map((l) => l.text).join('\n'),
+        lines,
+      };
+    }
+    if (activeTool.id === 'text-diff') {
+      const res = computeTextDiff(String(state.left ?? ''), String(state.right ?? ''), {
+        granularity: 'line',
+        ignoreWhitespace: false,
+        ignoreCase: false,
+      });
+      const lines = res.unifiedLines.map((row) => ({
+        kind: row.kind === 'added' ? ('add' as const) : row.kind === 'removed' ? ('del' as const) : ('code' as const),
+        text: `${row.kind === 'added' ? '+' : row.kind === 'removed' ? '-' : ' '} ${row.text}`,
+      }));
+      return {
+        badge: `+${res.stats.additions} / -${res.stats.deletions} lines`,
+        copyText: res.unifiedPatch,
+        lines,
+      };
+    }
+
+    // Regex live preview
+    const pattern = String(state.pattern ?? '');
+    const flags = String(state.flags ?? 'g');
+    const testString = String(state.testString ?? '');
+    const res = evaluateRegex(pattern, flags, testString);
+    const lines = [
+      { kind: 'mod' as const, text: `/${pattern}/${flags}` },
+      ...res.matches.map((m) => ({
+        kind: 'add' as const,
+        text: `#${m.matchIndex + 1} "${m.text}" [${m.start}..${m.end}] ${Object.entries(m.namedGroups)
+          .map(([k, v]) => `${k}=${v ?? ''}`)
+          .join(' ')}`,
+      })),
+    ];
+    return {
+      badge: `${res.matches.length} matches`,
+      copyText: lines.map((l) => l.text).join('\n'),
+      lines,
+    };
+  }, [activeTool]);
+
+  const handleCopyPreview = async () => {
+    try {
+      await navigator.clipboard.writeText(livePreview.copyText);
+      setCopiedPreview(true);
+      window.setTimeout(() => setCopiedPreview(false), 1600);
+    } catch {
+      // Ignore clipboard error
+    }
+  };
 
   const launchWithState = (path: string, state: Record<string, unknown>) => {
     const built = encodeStateToShareUrl(path, state);
@@ -487,46 +545,56 @@ export const HomePage: React.FC = () => {
                 </div>
               </div>
 
-              {/* Right: Clean Minimalist Area Sparkline */}
-              <div className="flex-1 flex flex-col justify-between">
-                <div className="flex items-center justify-between mb-1">
-                  <span className="text-[11px] font-medium text-[#8C95A6] dark:text-[#7C8492]">
-                    Local Worker Throughput · {activeTool.name}
-                  </span>
+              {/* Right: Live Computed Output Preview */}
+              <div className="flex-1 flex flex-col rounded-lg border border-[#E8ECF0] bg-[#F7F8FA] dark:border-[#24272C] dark:bg-[#1C1E22] overflow-hidden">
+                <div className="flex items-center justify-between border-b border-[#E8ECF0] px-3 py-1.5 dark:border-[#24272C]">
+                  <div className="flex items-center gap-2">
+                    <span className="text-[10.5px] font-semibold uppercase tracking-wider text-[#8C95A6] dark:text-[#7C8492]">
+                      Live Preview
+                    </span>
+                    <span className="rounded bg-[#2AC984]/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#138850] dark:text-[#2AC984]">
+                      {livePreview.badge}
+                    </span>
+                  </div>
+
                   <button
                     type="button"
-                    onClick={() => setMiddleMode((m) => (m === 'runs' ? 'scratch' : 'runs'))}
-                    title="Toggle Scratchpad Editor"
-                    className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#F7F8FA] text-[#8C95A6] hover:text-[#111827] dark:bg-[#1E2024] dark:text-[#7C8492] dark:hover:text-white transition-colors"
+                    onClick={handleCopyPreview}
+                    title="Copy preview output"
+                    className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[11px] font-medium text-[#8C95A6] hover:text-[#111827] dark:text-[#7C8492] dark:hover:text-white transition-colors"
                   >
-                    <SlidersHorizontal className="h-3.5 w-3.5" />
+                    {copiedPreview ? (
+                      <>
+                        <Check className="h-3 w-3 text-[#2AC984]" />
+                        <span className="text-[#2AC984]">Copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3 w-3" />
+                        <span>Copy</span>
+                      </>
+                    )}
                   </button>
                 </div>
 
-                <div className="h-32 w-full">
-                  <svg
-                    viewBox="0 0 460 118"
-                    preserveAspectRatio="none"
-                    className="h-full w-full overflow-visible"
-                    aria-hidden="true"
-                  >
-                    <defs>
-                      <linearGradient id="emeraldSparkFill" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#2AC984" stopOpacity="0.32" />
-                        <stop offset="100%" stopColor="#2AC984" stopOpacity="0.0" />
-                      </linearGradient>
-                    </defs>
-                    <path d={spark.area} fill="url(#emeraldSparkFill)" />
-                    <path
-                      d={spark.line}
-                      fill="none"
-                      stroke="#2AC984"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </div>
+                <pre className="h-28 overflow-auto p-3 font-mono text-[11.5px] leading-relaxed">
+                  {livePreview.lines.map((line, idx) => (
+                    <div
+                      key={idx}
+                      className={
+                        line.kind === 'add'
+                          ? 'text-[#138850] dark:text-[#47DE97]'
+                          : line.kind === 'del'
+                            ? 'text-[#DC3545] dark:text-[#F87171]'
+                            : line.kind === 'mod'
+                              ? 'text-[#D97706] dark:text-[#FBBF24]'
+                              : 'text-[#374151] dark:text-[#D1D5DB]'
+                      }
+                    >
+                      {line.text || '\u00A0'}
+                    </div>
+                  ))}
+                </pre>
               </div>
             </div>
           </section>
