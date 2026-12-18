@@ -1,13 +1,17 @@
 export type ToolId =
   | 'home'
   | 'json'
-  | 'json-diff'
-  | 'text-diff'
   | 'yaml'
+  | 'convert'
+  | 'json-diff'
   | 'yaml-diff'
-  | 'regex';
+  | 'text-diff'
+  | 'regex'
+  | 'jwt'
+  | 'codec'
+  | 'time-cron';
 
-export type ToolCategory = 'formatters' | 'compare' | 'testing';
+export type ToolCategory = 'formatters' | 'compare' | 'testing' | 'encoding' | 'utilities';
 
 export interface ToolMeta {
   id: Exclude<ToolId, 'home'>;

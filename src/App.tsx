@@ -24,6 +24,18 @@ const YamlDiffPage = lazy(() =>
 const RegexTesterPage = lazy(() =>
   import('./pages/RegexTesterPage').then((m) => ({ default: m.RegexTesterPage }))
 );
+const ConverterPage = lazy(() =>
+  import('./pages/ConverterPage').then((m) => ({ default: m.ConverterPage }))
+);
+const JwtDecoderPage = lazy(() =>
+  import('./pages/JwtDecoderPage').then((m) => ({ default: m.JwtDecoderPage }))
+);
+const CodecPage = lazy(() =>
+  import('./pages/CodecPage').then((m) => ({ default: m.CodecPage }))
+);
+const TimeCronPage = lazy(() =>
+  import('./pages/TimeCronPage').then((m) => ({ default: m.TimeCronPage }))
+);
 const PrivacyPage = lazy(() =>
   import('./pages/PrivacyPage').then((m) => ({ default: m.PrivacyPage }))
 );
@@ -48,6 +60,10 @@ export const App: React.FC = () => {
               <Route path="/yaml" element={<YamlFormatterPage />} />
               <Route path="/yaml-diff" element={<YamlDiffPage />} />
               <Route path="/regex" element={<RegexTesterPage />} />
+              <Route path="/convert" element={<ConverterPage />} />
+              <Route path="/jwt" element={<JwtDecoderPage />} />
+              <Route path="/codec" element={<CodecPage />} />
+              <Route path="/time-cron" element={<TimeCronPage />} />
               <Route path="/privacy" element={<PrivacyPage />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>

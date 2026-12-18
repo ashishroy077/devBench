@@ -1,9 +1,13 @@
 import React from 'react';
 import {
+  ArrowRightLeft,
+  Binary,
   Braces,
+  Clock,
   FileCode2,
   FileDiff,
   GitCompare,
+  KeyRound,
   Regex,
   Split,
 } from 'lucide-react';
@@ -18,6 +22,8 @@ export const ToolIcon: React.FC<{ id: Exclude<ToolId, 'home'>; className?: strin
       return <Braces className={className} />;
     case 'yaml':
       return <FileCode2 className={className} />;
+    case 'convert':
+      return <ArrowRightLeft className={className} />;
     case 'json-diff':
       return <GitCompare className={className} />;
     case 'yaml-diff':
@@ -26,5 +32,11 @@ export const ToolIcon: React.FC<{ id: Exclude<ToolId, 'home'>; className?: strin
       return <FileDiff className={className} />;
     case 'regex':
       return <Regex className={className} />;
+    case 'jwt':
+      return <KeyRound className={className} />;
+    case 'codec':
+      return <Binary className={className} />;
+    case 'time-cron':
+      return <Clock className={className} />;
   }
 };

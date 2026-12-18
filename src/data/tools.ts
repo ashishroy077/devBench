@@ -1,9 +1,11 @@
 import type { ToolCategory, ToolMeta } from '../types/tools';
 
 export const CATEGORY_LABELS: Record<ToolCategory, string> = {
-  formatters: 'Formatters & Validators',
+  formatters: 'Formatters & Converters',
   compare: 'Compare & Diff',
   testing: 'Regex & Debugging',
+  encoding: 'Auth & Encoding',
+  utilities: 'Time & Scheduling',
 };
 
 export const TOOLS: ToolMeta[] = [
@@ -28,6 +30,16 @@ export const TOOLS: ToolMeta[] = [
     shortcut: '2',
   },
   {
+    id: 'convert',
+    path: '/convert',
+    title: 'JSON ↔ YAML ↔ CSV Converter',
+    shortTitle: 'Format Converter',
+    description: 'Convert seamlessly between JSON, YAML, and CSV locally with syntax validation.',
+    category: 'formatters',
+    keywords: ['convert', 'json', 'yaml', 'csv', 'transform', 'export'],
+    shortcut: '3',
+  },
+  {
     id: 'json-diff',
     path: '/json-diff',
     title: 'JSON Compare / Diff',
@@ -35,7 +47,7 @@ export const TOOLS: ToolMeta[] = [
     description: 'Side-by-side and inline structural JSON diff with ignore key order and copyable JSONPaths.',
     category: 'compare',
     keywords: ['json', 'diff', 'compare', 'structural', 'jsonpath', 'merge', 'patch'],
-    shortcut: '3',
+    shortcut: '4',
   },
   {
     id: 'yaml-diff',
@@ -45,7 +57,7 @@ export const TOOLS: ToolMeta[] = [
     description: 'Compare parsed YAML structures semantically or inspect raw line-by-line text differences.',
     category: 'compare',
     keywords: ['yaml', 'yml', 'diff', 'compare', 'structural', 'equivalence', 'k8s'],
-    shortcut: '4',
+    shortcut: '5',
   },
   {
     id: 'text-diff',
@@ -55,17 +67,47 @@ export const TOOLS: ToolMeta[] = [
     description: 'Side-by-side and unified diff with line, word, or character granularity and whitespace/case toggles.',
     category: 'compare',
     keywords: ['text', 'diff', 'compare', 'unified', 'side-by-side', 'patch', 'word', 'char'],
-    shortcut: '5',
+    shortcut: '6',
   },
   {
     id: 'regex',
     path: '/regex',
     title: 'Regex Tester & Debugger',
     shortTitle: 'Regex Tester',
-    description: 'Live match highlighting, capture groups, replace preview, quick reference, and ReDoS worker guard.',
+    description: 'Live match highlighting, capture group inspection, replace preview, quick reference, and ReDoS worker guard.',
     category: 'testing',
     keywords: ['regex', 'regexp', 'regular expression', 'match', 'groups', 'replace', 'redos', 'debug'],
-    shortcut: '6',
+    shortcut: '7',
+  },
+  {
+    id: 'jwt',
+    path: '/jwt',
+    title: 'JWT Decoder & Inspector',
+    shortTitle: 'JWT Decoder',
+    description: 'Decode JWT headers, payloads, and expiration claims locally with optional HMAC signature verification.',
+    category: 'encoding',
+    keywords: ['jwt', 'token', 'decode', 'auth', 'bearer', 'claims', 'exp', 'hs256'],
+    shortcut: '8',
+  },
+  {
+    id: 'codec',
+    path: '/codec',
+    title: 'Base64 / URL / Escape Codec',
+    shortTitle: 'Base64 & URL',
+    description: 'Encode and decode Base64, URL query parameters, and escaped JSON strings offline.',
+    category: 'encoding',
+    keywords: ['base64', 'url', 'encode', 'decode', 'escape', 'unescape', 'query', 'params'],
+    shortcut: '9',
+  },
+  {
+    id: 'time-cron',
+    path: '/time-cron',
+    title: 'Timestamp & Cron Explainer',
+    shortTitle: 'Time & Cron',
+    description: 'Convert Unix epoch timestamps and explain cron expressions with next scheduled runs.',
+    category: 'utilities',
+    keywords: ['epoch', 'unix', 'timestamp', 'date', 'iso', 'cron', 'schedule', 'time'],
+    shortcut: '0',
   },
 ];
 

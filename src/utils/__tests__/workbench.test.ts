@@ -4,6 +4,10 @@ import { compareYaml, validateAndFormatYaml } from '../yamlUtils';
 import { computeTextDiff } from '../diffUtils';
 import { evaluateRegex } from '../regexUtils';
 import { decodeStateFromEncoded, encodeStateToShareUrl } from '../shareState';
+import { decodeJwt } from '../jwtUtils';
+import { encodeBase64Utf8, parseQueryParams, runCodec } from '../codecUtils';
+import { explainAndComputeCron, parseTimestampInput } from '../timeCronUtils';
+import { convertFormat } from '../convertUtils';
 
 describe('jsonUtils', () => {
   it('formats, sorts keys, and minifies valid JSON', () => {
@@ -135,5 +139,72 @@ describe('shareState', () => {
     expect(built.isTooLarge).toBe(false);
     const decoded = decodeStateFromEncoded<typeof payload>(built.encoded);
     expect(decoded).toEqual(payload);
+  });
+});
+
+describe('jwtUtils', () => {
+  it('decodes JWT header, payload, and expiration status', () => {
+    const header = encodeBase64Utf8(JSON.stringify({ alg: 'HS256', typ: 'JWT' }), true);
+    const payload = encodeBase64Utf8(JSON.stringify({ sub: 'user_1', exp: 2000000000 }), true);
+    const token = `${header}.${payload}.sig`;
+    const active = decodeJwt(token, 1900000000);
+    expect(active.valid).toBe(true);
+    expect(active.algorithm).toBe('HS256');
+    expect(active.status).toBe('valid-time');
+
+    const expired = decodeJwt(token, 2100000000);
+    expect(expired.status).toBe('expired');
+  });
+});
+
+describe('codecUtils', () => {
+  it('encodes and decodes UTF-8 Base64 including URL-safe mode', () => {
+    const text = 'hello devBench 🚀';
+    const encoded = runCodec(text, 'base64', 'encode', { urlSafeBase64: true });
+    expect(encoded.valid).toBe(true);
+    expect(encoded.output).not.toContain('=');
+    const decoded = runCodec(encoded.output, 'base64', 'decode', { urlSafeBase64: true });
+    expect(decoded.valid).toBe(true);
+    expect(decoded.output).toBe(text);
+  });
+
+  it('parses URL query parameters cleanly', () => {
+    const params = parseQueryParams('https://devbench.app/?tool=json&tab=2');
+    expect(params).toEqual([
+      { key: 'tool', value: 'json' },
+      { key: 'tab', value: '2' },
+    ]);
+  });
+});
+
+describe('timeCronUtils', () => {
+  it('converts Unix seconds and ISO timestamps', () => {
+    const sec = parseTimestampInput('1700000000', 1700000000 * 1000);
+    expect(sec.valid).toBe(true);
+    expect(sec.detectedAs).toBe('Unix seconds');
+    expect(sec.isoUtc).toBe('2023-11-14T22:13:20.000Z');
+  });
+
+  it('explains 5-field cron expressions and computes next runs', () => {
+    const cron = explainAndComputeCron('0 9 * * 1-5', new Date('2026-12-18T00:00:00Z'), 3);
+    expect(cron.valid).toBe(true);
+    expect(cron.summary).toContain('09:00');
+    expect(cron.nextRuns).toHaveLength(3);
+  });
+});
+
+describe('convertUtils', () => {
+  it('converts between JSON, YAML, and CSV', () => {
+    const yamlRes = convertFormat('[{"name":"api","port":8080}]', 'json', 'yaml');
+    expect(yamlRes.valid).toBe(true);
+    expect(yamlRes.output).toContain('name: api');
+
+    const csvRes = convertFormat(yamlRes.output, 'yaml', 'csv');
+    expect(csvRes.valid).toBe(true);
+    expect(csvRes.output).toBe('name,port\napi,8080');
+
+    const jsonRes = convertFormat(csvRes.output, 'csv', 'json');
+    expect(jsonRes.valid).toBe(true);
+    expect(JSON.parse(jsonRes.output)).toEqual([{ name: 'api', port: '8080' }]);
   });
 });

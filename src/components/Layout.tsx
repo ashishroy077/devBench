@@ -19,9 +19,11 @@ import { Footer } from './Footer';
 import { ToolIcon } from './ToolIcon';
 
 const RAIL_GROUPS: { label: string; category: ToolCategory }[] = [
-  { label: 'FORMAT', category: 'formatters' },
+  { label: 'DATA', category: 'formatters' },
   { label: 'DIFF', category: 'compare' },
   { label: 'TEST', category: 'testing' },
+  { label: 'AUTH', category: 'encoding' },
+  { label: 'TIME', category: 'utilities' },
 ];
 
 export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {

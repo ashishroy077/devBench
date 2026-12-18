@@ -23,6 +23,18 @@ const TextDiffPage = lazy(() =>
 const RegexTesterPage = lazy(() =>
   import('./RegexTesterPage').then((m) => ({ default: m.RegexTesterPage }))
 );
+const ConverterPage = lazy(() =>
+  import('./ConverterPage').then((m) => ({ default: m.ConverterPage }))
+);
+const JwtDecoderPage = lazy(() =>
+  import('./JwtDecoderPage').then((m) => ({ default: m.JwtDecoderPage }))
+);
+const CodecPage = lazy(() =>
+  import('./CodecPage').then((m) => ({ default: m.CodecPage }))
+);
+const TimeCronPage = lazy(() =>
+  import('./TimeCronPage').then((m) => ({ default: m.TimeCronPage }))
+);
 
 interface ToolEntry {
   id: Exclude<ToolId, 'home'>;
@@ -75,6 +87,34 @@ const TOOL_ENTRIES: ToolEntry[] = [
     metricValue: '2s ReDoS Safe',
     path: '/regex',
   },
+  {
+    id: 'convert',
+    name: 'Format Converter',
+    metricLabel: 'Convert:',
+    metricValue: 'JSON ↔ YAML ↔ CSV',
+    path: '/convert',
+  },
+  {
+    id: 'jwt',
+    name: 'JWT Decoder',
+    metricLabel: 'Verify:',
+    metricValue: 'Claims & HMAC',
+    path: '/jwt',
+  },
+  {
+    id: 'codec',
+    name: 'Base64 & URL',
+    metricLabel: 'Codec:',
+    metricValue: 'UTF-8 · Query',
+    path: '/codec',
+  },
+  {
+    id: 'time-cron',
+    name: 'Time & Cron',
+    metricLabel: 'Schedule:',
+    metricValue: 'Epoch · Next Runs',
+    path: '/time-cron',
+  },
 ];
 
 export const HomePage: React.FC = () => {
@@ -109,6 +149,14 @@ export const HomePage: React.FC = () => {
         return <TextDiffPage embedded />;
       case 'regex':
         return <RegexTesterPage embedded />;
+      case 'convert':
+        return <ConverterPage embedded />;
+      case 'jwt':
+        return <JwtDecoderPage embedded />;
+      case 'codec':
+        return <CodecPage embedded />;
+      case 'time-cron':
+        return <TimeCronPage embedded />;
     }
   };
 
