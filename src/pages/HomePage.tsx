@@ -161,8 +161,8 @@ export const HomePage: React.FC = () => {
   };
 
   return (
-    <div className="mx-auto flex h-full max-w-[1440px] flex-col gap-4 p-4 sm:p-6">
-      <div className="grid flex-1 grid-cols-1 gap-4 lg:grid-cols-12 items-stretch min-h-0">
+    <div className="mx-auto flex flex-1 w-full max-w-[1440px] flex-col gap-4 p-4 sm:p-6">
+      <div className="grid flex-1 grid-cols-1 gap-4 lg:grid-cols-12 items-stretch">
         {/* Left Column: Inline Tool Switcher + Local Guarantees */}
         <aside className="lg:col-span-3 flex flex-col gap-4">
           <section className={`flex flex-1 flex-col p-4 ${cardSurface}`}>
@@ -295,7 +295,7 @@ export const HomePage: React.FC = () => {
         </aside>
 
         {/* Right Column: Live Interactive Tool Workspace */}
-        <section className="lg:col-span-9 flex flex-col min-w-0 min-h-[620px]">
+        <section className="lg:col-span-9 flex flex-col min-w-0">
           <Suspense
             fallback={
               <div className={`flex flex-1 items-center justify-center p-8 text-xs font-mono text-[#8C95A6] ${cardSurface}`}>

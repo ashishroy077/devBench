@@ -88,8 +88,8 @@ export const JsonFormatterPage: React.FC<{ embedded?: boolean }> = ({ embedded =
     <div
       className={
         embedded
-          ? 'flex h-full flex-col gap-4'
-          : 'mx-auto flex h-full max-w-[1400px] flex-col gap-4 p-4 sm:p-6'
+          ? 'flex flex-1 flex-col gap-4'
+          : 'mx-auto flex flex-1 w-full max-w-[1400px] flex-col gap-4 p-4 sm:p-6'
       }
     >
       <ToolHeader
@@ -200,8 +200,8 @@ export const JsonFormatterPage: React.FC<{ embedded?: boolean }> = ({ embedded =
       )}
 
       {/* Split Bento Editor Cards */}
-      <div className="grid flex-1 grid-cols-1 gap-4 lg:grid-cols-2 min-h-0">
-        <div className="flex flex-col rounded-xl border border-[#E8ECF0] bg-white shadow-[0_2px_12px_rgba(15,23,42,0.04)] dark:border-[#22252A] dark:bg-[#151719] dark:shadow-none overflow-hidden min-h-[300px]">
+      <div className="grid flex-1 grid-cols-1 gap-4 lg:grid-cols-2">
+        <div className="flex flex-col rounded-xl border border-[#E8ECF0] bg-white shadow-[0_2px_12px_rgba(15,23,42,0.04)] dark:border-[#22252A] dark:bg-[#151719] dark:shadow-none overflow-hidden min-h-[280px] lg:min-h-[460px]">
           <div className="flex h-9 shrink-0 items-center justify-between border-b border-[#EDF0F4] px-4 text-[11px] font-semibold uppercase tracking-wider text-[#8C95A6] dark:border-[#22252A] dark:text-[#7C8492]">
             <span>Input JSON</span>
             <span className="font-mono lowercase text-[#2AC984]">{formatBytes(inputBytes)}</span>
@@ -220,7 +220,7 @@ export const JsonFormatterPage: React.FC<{ embedded?: boolean }> = ({ embedded =
           </div>
         </div>
 
-        <div className="flex flex-col rounded-xl border border-[#E8ECF0] bg-white shadow-[0_2px_12px_rgba(15,23,42,0.04)] dark:border-[#22252A] dark:bg-[#151719] dark:shadow-none overflow-hidden min-h-[300px]">
+        <div className="flex flex-col rounded-xl border border-[#E8ECF0] bg-white shadow-[0_2px_12px_rgba(15,23,42,0.04)] dark:border-[#22252A] dark:bg-[#151719] dark:shadow-none overflow-hidden min-h-[280px] lg:min-h-[460px]">
           <div className="flex h-9 shrink-0 items-center justify-between border-b border-[#EDF0F4] px-4 text-[11px] font-semibold uppercase tracking-wider text-[#8C95A6] dark:border-[#22252A] dark:text-[#7C8492]">
             <span>Formatted Output</span>
             <span className="font-mono lowercase text-[#2AC984]">

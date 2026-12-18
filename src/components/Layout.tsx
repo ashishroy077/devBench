@@ -302,7 +302,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
 
         {/* Main Scrollable Canvas */}
         <main className="flex flex-1 flex-col overflow-y-auto">
-          <div className="flex flex-1 flex-col min-h-0">{children}</div>
+          <div className="flex flex-1 flex-col">{children}</div>
           <AdBanner />
           <Footer />
         </main>
