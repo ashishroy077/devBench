@@ -27,7 +27,7 @@ function productionCspPlugin(): Plugin {
 }
 
 export default defineConfig({
-  base: './',
+  base: '/',
   plugins: [react(), productionCspPlugin()],
   worker: {
     format: 'es',

@@ -13,9 +13,9 @@ A fast, privacy-first web workbench of everyday developer utilities. Every opera
 
 ## Architecture & Privacy
 
-- **100% Client-Side**: No backend server, no analytics on user inputs, strict Content Security Policy (`connect-src 'self'`).
-- **Web Workers**: Large JSON/YAML formatting, diffs, and regex matching run off the main thread so the UI stays responsive, with a hard timeout guard against catastrophic regex backtracking (ReDoS).
-- **Shareable Permalinks**: Tool states can be compressed into the URL hash (`lz-string`) without touching any database.
+- **100% Client-Side**: No backend server, no analytics on user inputs, strict Content Security Policy.
+- **Web Workers**: Large JSON/YAML formatting, diffs, and regex matching run off the main thread so the UI stays responsive, with a 2-second timeout guard against catastrophic regex backtracking (ReDoS).
+- **Shareable Permalinks**: Tool states compress locally into the URL hash (`lz-string`) without touching any database.
 - **Route Code Splitting**: Tools are lazy-loaded via `React.lazy` and `HashRouter`.
 
 ## Local Development
@@ -33,9 +33,14 @@ npm run build
 npm run preview
 ```
 
-## Deploying to GitHub Pages
+## Deploying to Cloudflare Pages
 
-1. Push this repository to GitHub with `main` as your default branch.
-2. In your GitHub repository, open **Settings → Pages** and set **Source** to **GitHub Actions**.
-3. Every push to `main` automatically runs tests, builds `dist/`, and deploys via [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml).
-4. **Custom Domain (Optional):** Add your domain under **Settings → Pages → Custom domain** (or commit a `public/CNAME` file containing your domain) and enable **Enforce HTTPS**.
+1. In the Cloudflare Dashboard, go to **Workers & Pages → Create → Pages → Connect to Git** and select this repository (`ashishroy077/devBench`).
+2. Configure the build settings:
+   - **Production branch:** `main`
+   - **Framework preset:** `Vite` (or `None`)
+   - **Build command:** `npm run build`
+   - **Build output directory:** `dist`
+   - **Node version:** `20` (also pinned in `.nvmrc`)
+3. Cloudflare Pages automatically serves [`public/_redirects`](public/_redirects) (`/* /index.html 200`) for SPA fallback routing and [`public/ads.txt`](public/ads.txt) at `/ads.txt` on your root domain.
+4. **Custom Domain:** Add your custom domain under **Custom domains** in your Cloudflare Pages project for automatic HTTPS.
