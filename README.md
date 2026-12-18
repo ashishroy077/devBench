@@ -33,14 +33,14 @@ npm run build
 npm run preview
 ```
 
-## Deploying to Cloudflare Pages
+## Deploying to Cloudflare
 
-1. In the Cloudflare Dashboard, go to **Workers & Pages → Create → Pages → Connect to Git** and select this repository (`ashishroy077/devBench`).
+1. In the Cloudflare Dashboard, go to **Workers & Pages → Create → Import a repository** and select `ashishroy077/devBench`.
 2. Configure the build settings:
    - **Production branch:** `main`
-   - **Framework preset:** `Vite` (or `None`)
    - **Build command:** `npm run build`
-   - **Build output directory:** `dist`
-   - **Node version:** `20` (also pinned in `.nvmrc`)
-3. Cloudflare Pages automatically serves [`public/_redirects`](public/_redirects) (`/* /index.html 200`) for SPA fallback routing and [`public/ads.txt`](public/ads.txt) at `/ads.txt` on your root domain.
-4. **Custom Domain:** Add your custom domain under **Custom domains** in your Cloudflare Pages project for automatic HTTPS.
+   - **Deploy command:** `npx wrangler deploy`
+   - **Preview command:** `npx wrangler preview`
+   - **Node version:** `20` (pinned in `.nvmrc`)
+3. [`wrangler.jsonc`](wrangler.jsonc) configures Cloudflare Workers Static Assets (`./dist`) with `"not_found_handling": "single-page-application"`, and [`public/ads.txt`](public/ads.txt) is served at `/ads.txt`.
+4. **Custom Domain:** Add your custom domain under **Settings → Domains & Routes** in Cloudflare for automatic HTTPS.
