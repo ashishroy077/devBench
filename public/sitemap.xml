@@ -72,4 +72,18 @@
   <url><loc>https://devbench.cv/terms</loc></url>
   <url><loc>https://devbench.cv/articles/why-0-1-plus-0-2-is-not-0-3</loc></url>
   <url><loc>https://devbench.cv/articles/claude-code-2-1-354-defaults</loc></url>
+  <url><loc>https://devbench.cv/articles/null-vs-undefined-vs-empty</loc></url>
+  <url><loc>https://devbench.cv/articles/hashing-vs-encryption-passwords</loc></url>
+  <url><loc>https://devbench.cv/articles/dns-how-it-works-dig</loc></url>
+  <url><loc>https://devbench.cv/articles/http-status-codes-retry</loc></url>
+  <url><loc>https://devbench.cv/articles/what-git-actually-stores</loc></url>
+  <url><loc>https://devbench.cv/articles/docker-image-layers-size</loc></url>
+  <url><loc>https://devbench.cv/articles/regex-catastrophic-backtracking</loc></url>
+  <url><loc>https://devbench.cv/articles/uuid-v4-vs-v7-database</loc></url>
+  <url><loc>https://devbench.cv/articles/cron-timezone-dst</loc></url>
+  <url><loc>https://devbench.cv/articles/base64-is-not-encryption</loc></url>
+  <url><loc>https://devbench.cv/articles/copilot-fusion-model-routing</loc></url>
+  <url><loc>https://devbench.cv/articles/opencode-plugins</loc></url>
+  <url><loc>https://devbench.cv/articles/agent-skills-hooks-mcp-explained</loc></url>
+  <url><loc>https://devbench.cv/articles/context-saving-plugins-claim-test</loc></url>
 </urlset>

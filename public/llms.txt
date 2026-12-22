@@ -95,3 +95,17 @@ DevBench (devbench.cv) is an independent developer-tools publication. Not affili
 - [Sitemap](https://devbench.cv/sitemap.xml)
 - [Why 0.1 + 0.2 ≠ 0.3](https://devbench.cv/articles/why-0-1-plus-0-2-is-not-0-3): Floating point explained, verified Python/JS demo, Decimal money fix.
 - [Claude Code 2.1.354 defaults](https://devbench.cv/articles/claude-code-2-1-354-defaults): Opus 5.6/Sonnet 5.6 default, effort reset, retention caveats, pinning 5.5. Docs-based, npm version verified.
+- [Null vs undefined vs empty: three different kinds of nothing](https://devbench.cv/articles/null-vs-undefined-vs-empty): Explainers.
+- [Your password hash is not encryption](https://devbench.cv/articles/hashing-vs-encryption-passwords): Explainers.
+- [It's always DNS: tracing a lookup with dig](https://devbench.cv/articles/dns-how-it-works-dig): Explainers.
+- [HTTP status codes that lie: 429 vs 503 and retry rules](https://devbench.cv/articles/http-status-codes-retry): Explainers.
+- [Git is not GitHub: what .git actually stores](https://devbench.cv/articles/what-git-actually-stores): Explainers.
+- [Why Docker images are huge (and layers lie)](https://devbench.cv/articles/docker-image-layers-size): Explainers.
+- [Regex catastrophic backtracking: one pattern that hangs your server](https://devbench.cv/articles/regex-catastrophic-backtracking): Explainers.
+- [UUID v4 vs v7 and your database index](https://devbench.cv/articles/uuid-v4-vs-v7-database): Explainers.
+- [Cron expressions that run at the wrong time](https://devbench.cv/articles/cron-timezone-dst): Explainers.
+- [Base64 is not compression or encryption](https://devbench.cv/articles/base64-is-not-encryption): Explainers.
+- [Copilot Fusion: does model routing actually cut cost?](https://devbench.cv/articles/copilot-fusion-model-routing): Hands-on news.
+- [OpenCode plugins: install-and-break test notes](https://devbench.cv/articles/opencode-plugins): Hands-on news.
+- [Agent skills, hooks and MCP explained](https://devbench.cv/articles/agent-skills-hooks-mcp-explained): Hands-on news.
+- [Context-saving plugins: testing the token claims](https://devbench.cv/articles/context-saving-plugins-claim-test): Hands-on news.
