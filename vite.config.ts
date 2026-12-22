@@ -8,13 +8,13 @@ function productionCspPlugin(): Plugin {
       if (ctx.server) return html;
       const csp = [
         "default-src 'self'",
-        "script-src 'self' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://partner.googleadservices.com https://*.adtrafficquality.google",
+        "script-src 'self' https://static.cloudflareinsights.com https://fundingchoicesmessages.google.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://partner.googleadservices.com https://*.adtrafficquality.google",
         "style-src 'self' 'unsafe-inline'",
         "img-src 'self' data: blob: https://hits.sh https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://*.gstatic.com",
         "font-src 'self' data:",
         "worker-src 'self' blob:",
-        "frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com https://*.doubleclick.net https://*.googlesyndication.com https://*.adtrafficquality.google https://www.google.com",
-        "connect-src 'self' https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google",
+        "frame-src 'self' https://fundingchoicesmessages.google.com https://www.youtube-nocookie.com https://www.youtube.com https://*.doubleclick.net https://*.googlesyndication.com https://*.adtrafficquality.google https://www.google.com",
+        "connect-src 'self' https://cloudflareinsights.com https://static.cloudflareinsights.com https://fundingchoicesmessages.google.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google",
         "object-src 'none'",
         "base-uri 'self'",
       ].join('; ') + ';';

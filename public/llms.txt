@@ -1,0 +1,74 @@
+# DevBench
+
+> Hands-on benchmarks and comparisons of developer tools. Tested on a real machine, timed, and explained in 60 seconds. Plus free, 100% client-side developer utilities.
+
+DevBench (devbench.cv) is an independent developer-tools publication. Not affiliated with Microsoft's DevBench benchmark or the open-compass DevBench project.
+
+## Benchmarks & Comparisons
+
+- [CLI Speed Benchmark Leaderboard](https://devbench.cv/leaderboard): Deduplicated real-machine median timings across 12 task pairs, updated monthly, with exact reproducible commands and honest caveats.
+- [All Comparisons](https://devbench.cv/compare): Index of head-to-head developer tool comparisons.
+- [ripgrep vs grep](https://devbench.cv/compare/ripgrep-vs-grep): Verified 5,000-file benchmark (grep 71.9–90 ms vs ripgrep 74–103 ms on flat plain text) and why ripgrep still wins daily repo searches.
+- [fd vs find](https://devbench.cv/compare/fd-vs-find): Verified 20,003-file warm-cache benchmark on Ubuntu 24.04.5 LTS.
+- [uv vs pip](https://devbench.cv/compare/uv-vs-pip): Workflow consolidation, locking (`uv pip compile` vs `pip freeze`), and migration.
+- [fzf vs Ctrl-R](https://devbench.cv/compare/fzf-vs-ctrl-r): Fuzzy history search vs built-in readline reverse-i-search.
+- [zoxide vs cd vs autojump](https://devbench.cv/compare/zoxide-vs-cd): Frecency directory jumping, `zi`, and autojump history import.
+- [bat vs cat](https://devbench.cv/compare/bat-vs-cat): Syntax-highlighted viewing vs byte-safe piping.
+- [eza vs ls](https://devbench.cv/compare/eza-vs-ls): Git-aware listings, built-in `--tree`, and Nerd Font considerations.
+- [GitHub Copilot CLI vs Claude Code](https://devbench.cv/compare/copilot-cli-vs-claude-code): Product comparison (pricing, metering, headless mode, sources) — not a model leaderboard.
+- [delta vs git diff](https://devbench.cv/compare/delta-vs-git-diff): Syntax-highlighting git pager setup and baseline git timings.
+
+## Cheat-Sheets & Guides
+
+- [All Guides](https://devbench.cv/guides): Practical copy-paste CLI cheat-sheets.
+- [jq cheat sheet](https://devbench.cv/guides/jq-cheat-sheet): 15 filters verified live on jq-1.7.
+- [Git cheat sheet](https://devbench.cv/guides/git-cheat-sheet): Everyday commands verified live on git 2.43.0.
+- [tmux cheat sheet](https://devbench.cv/guides/tmux-cheat-sheet): Sessions, windows, and panes verified live on tmux 3.4.
+- [Vim cheat sheet](https://devbench.cv/guides/vim-cheat-sheet): Modes, motions, text objects, and starter `.vimrc`.
+- [Docker cheat sheet](https://devbench.cv/guides/docker-cheat-sheet): Containers, images, Dockerfile, and Compose v2.
+- [kubectl cheat sheet](https://devbench.cv/guides/kubectl-cheat-sheet): Contexts, pods, logs, apply/diff, and rollouts.
+- [SSH cheat sheet](https://devbench.cv/guides/ssh-cheat-sheet): Ed25519 keys, `~/.ssh/config`, and tunnels verified on OpenSSH 9.6p1.
+- [Regex cheat sheet](https://devbench.cv/guides/regex-cheat-sheet): Log patterns verified live on GNU grep 3.11 `-P`.
+- [curl cheat sheet](https://devbench.cv/guides/curl-cheat-sheet): 15 API and download commands verified live on curl 8.5.0.
+- [systemd cheat sheet](https://devbench.cv/guides/systemd-cheat-sheet): `systemctl`, `journalctl`, and timers verified on systemd 255.
+- [ffmpeg cheat sheet](https://devbench.cv/guides/ffmpeg-cheat-sheet): 15 video/audio commands verified live on ffmpeg 9.1.
+
+## Error Fixes
+
+- [All Error Fixes](https://devbench.cv/errors): Answer-first diagnostics for common terminal, Git, Python, Docker, and Kubernetes errors.
+- [command not found](https://devbench.cv/errors/command-not-found)
+- [Permission denied](https://devbench.cv/errors/permission-denied)
+- [Port already in use (EADDRINUSE)](https://devbench.cv/errors/port-already-in-use)
+- [Git merge conflict](https://devbench.cv/errors/git-merge-conflict)
+- [SSH Permission denied (publickey)](https://devbench.cv/errors/ssh-permission-denied-publickey)
+- [Python ModuleNotFoundError](https://devbench.cv/errors/python-modulenotfounderror)
+- [Docker daemon not running](https://devbench.cv/errors/docker-daemon-not-running)
+- [Git local changes would be overwritten](https://devbench.cv/errors/git-local-changes-overwritten)
+- [No space left on device (ENOSPC)](https://devbench.cv/errors/no-space-left-on-device)
+- [Kubernetes CrashLoopBackOff](https://devbench.cv/errors/kubectl-crashloopbackoff)
+
+## Free Client-Side Developer Tools
+
+- [All Tools](https://devbench.cv/tools): Every tool runs 100% locally in your browser.
+- [JSON Formatter & Validator](https://devbench.cv/tools/json-formatter)
+- [YAML Formatter & Validator](https://devbench.cv/tools/yaml-formatter)
+- [JSON / YAML / CSV Converter](https://devbench.cv/tools/format-converter)
+- [JSON Compare / Diff](https://devbench.cv/tools/json-diff)
+- [YAML Compare / Diff](https://devbench.cv/tools/yaml-diff)
+- [Text Compare / Diff](https://devbench.cv/tools/text-diff)
+- [Regex Tester & Debugger](https://devbench.cv/tools/regex-tester)
+- [JWT Decoder & Inspector](https://devbench.cv/tools/jwt-decoder)
+- [Base64 / URL / Escape Codec](https://devbench.cv/tools/base64-url)
+- [Timestamp & Cron Explainer](https://devbench.cv/tools/time-cron)
+- [UUID Generator & Validator](https://devbench.cv/tools/uuid-generator)
+- [Config Generators (.gitignore, compose.yaml, nginx.conf)](https://devbench.cv/tools/config-generator)
+
+## Policies & Editorial
+
+- [About](https://devbench.cv/about)
+- [How We Test (Methodology)](https://devbench.cv/methodology)
+- [Affiliate Disclosure](https://devbench.cv/affiliate-disclosure)
+- [Contact](https://devbench.cv/contact)
+- [Privacy Policy](https://devbench.cv/privacy)
+- [Terms of Use](https://devbench.cv/terms)
+- [Sitemap](https://devbench.cv/sitemap.xml)

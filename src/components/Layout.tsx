@@ -107,7 +107,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
 
       {/* Primary Publication Navigation */}
       <div className="w-full px-2.5 mb-3 space-y-1.5">
-        <div className="text-center text-[9px] font-semibold uppercase tracking-widest text-[#9CA3AF] dark:text-[#555C68]">
+        <div className="text-center text-[9px] font-semibold uppercase tracking-widest text-[#525866] dark:text-[#9CA3AF]">
           Bench
         </div>
         <nav className="space-y-1" aria-label="Section navigation">
@@ -145,7 +145,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             const items = TOOLS.filter((t) => t.category === group.category);
             return (
               <div key={group.category} className="space-y-1.5">
-                <div className="text-center text-[9px] font-semibold uppercase tracking-widest text-[#9CA3AF] dark:text-[#555C68]">
+                <div className="text-center text-[9px] font-semibold uppercase tracking-widest text-[#525866] dark:text-[#9CA3AF]">
                   {group.label}
                 </div>
                 <div className="space-y-1">
@@ -175,7 +175,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
       ) : (
         <div className="flex-1 w-full px-2.5 flex flex-col items-center">
           <div className="space-y-1.5 w-full">
-            <div className="text-center text-[9px] font-semibold uppercase tracking-widest text-[#9CA3AF] dark:text-[#555C68]">
+            <div className="text-center text-[9px] font-semibold uppercase tracking-widest text-[#525866] dark:text-[#9CA3AF]">
               Info
             </div>
             <NavLink
@@ -312,11 +312,11 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
               <button
                 type="button"
                 onClick={() => setPaletteOpen(true)}
-                className="flex items-center gap-2 rounded-lg bg-[#F7F8FA] px-3 sm:px-3.5 py-2 text-xs text-[#8C95A6] hover:text-[#111827] dark:bg-[#1C1E22] dark:text-[#7C8492] dark:hover:text-white transition-colors flex-1 max-w-xs min-w-0 border border-transparent focus:border-[#2AC984]/40"
+                className="flex items-center gap-2 rounded-lg bg-[#F7F8FA] px-3 sm:px-3.5 py-2 text-xs text-[#4B5563] hover:text-[#111827] dark:bg-[#1C1E22] dark:text-[#9CA3AF] dark:hover:text-white transition-colors flex-1 max-w-xs min-w-0 border border-transparent focus:border-[#2AC984]/40"
               >
                 <Search className="h-3.5 w-3.5 shrink-0" />
                 <span className="flex-1 text-left truncate">Search benchmarks, tools...</span>
-                <kbd className="hidden sm:inline-block rounded bg-white px-1.5 py-0.5 font-mono text-[10px] text-[#8C95A6] shadow-sm dark:bg-[#151719] dark:text-[#7C8492]">
+                <kbd className="hidden sm:inline-block rounded bg-white px-1.5 py-0.5 font-mono text-[10px] text-[#4B5563] shadow-sm dark:bg-[#151719] dark:text-[#9CA3AF]">
                   ⌘K
                 </kbd>
               </button>
@@ -329,7 +329,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
               <span className="font-medium text-[#111827] dark:text-white">
                 {activeTool ? activeTool.shortTitle : 'Workbench'}
               </span>
-              <span className="text-[#8C95A6] dark:text-[#7C8492] font-mono text-[11px]">
+              <span className="text-[#4B5563] dark:text-[#9CA3AF] font-mono text-[11px]">
                 · Local
               </span>
             </div>

@@ -57,8 +57,10 @@ export const Footer: React.FC = () => {
                 <img
                   src={VISITOR_COUNTER_IMG}
                   alt="Visitor counter"
+                  width={88}
+                  height={20}
                   onError={() => setCounterVisible(false)}
-                  className="h-4 rounded-sm"
+                  className="h-4 w-auto rounded-sm"
                 />
               </a>
             )}
