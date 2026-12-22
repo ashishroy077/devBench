@@ -154,7 +154,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                       key={tool.id}
                       to={tool.path}
                       onClick={() => setMobileNavOpen(false)}
-                      title={`${tool.title} (Alt+${tool.shortcut})`}
+                      title={tool.shortcut ? `${tool.title} (Alt+${tool.shortcut})` : tool.title}
                       className={({ isActive }) =>
                         `flex items-center ${isMobile ? 'justify-start gap-3 px-3' : 'justify-center'} h-9 w-full rounded-lg transition-all ${
                           isActive
@@ -417,7 +417,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
 
         {/* Main Scrollable Canvas */}
         <main className="flex flex-1 flex-col overflow-y-auto">
-          <div className="flex flex-1 flex-col">{children}</div>
+          <div className="flex flex-col grow shrink-0">{children}</div>
           <AdBanner />
           <Footer />
         </main>

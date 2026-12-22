@@ -377,4 +377,76 @@ export const TOOL_SEO_GUIDES: Partial<Record<Exclude<ToolId, 'home'>, ToolSeoGui
       { label: 'Fix "No space left on device"', to: '/errors/no-space-left-on-device' },
     ],
   },
+  uuid: {
+    seoTitle: 'UUID Generator & Validator (v4 & v7, 100% Client-Side) | DevBench',
+    metaDescription:
+      'Generate bulk UUID v4 (random) and RFC 9562 UUID v7 (time-ordered) identifiers offline with uppercase, hyphen, and brace toggles plus instant validation.',
+    canonicalPath: '/tools/uuid-generator',
+    what:
+      'Generates cryptographically strong UUID v4 (fully random, 122 bits of entropy) and UUID v7 (RFC 9562 time-ordered, 48-bit Unix millisecond timestamp prefix) identifiers locally in your browser using `crypto.getRandomValues()`. Also validates existing UUIDs with or without hyphens or braces.',
+    howToUse: [
+      'Choose UUID v4 (general random IDs) or UUID v7 (sortable database primary keys).',
+      'Set the batch count (1–100) and toggle Uppercase, Hyphens, or Braces.',
+      'Copy an individual UUID, copy the full list, download as `.txt`, or paste any ID into the Validator box to verify its version.',
+    ],
+    example: {
+      label: 'Formatted UUID (uppercase, no hyphens, braces)',
+      input: '550e8400-e29b-41d4-a716-446655440000',
+      output: '{550E8400E29B41D4A716446655440000}',
+    },
+    limitations: [
+      'Batch generation is capped at 100 UUIDs per click to keep the UI instant.',
+      'UUID v7 encodes the creation timestamp in its leading bits — avoid v7 when you must hide record creation timing from external users.',
+    ],
+    faqs: [
+      {
+        question: 'When should I pick UUID v7 over UUID v4?',
+        answer: 'Use UUID v7 for database primary keys (Postgres, MySQL) where roughly chronological ordering improves B-tree index locality and write speed. Use UUID v4 for opaque tokens or URLs.',
+      },
+      {
+        question: 'Are generated UUIDs sent anywhere?',
+        answer: 'No. Generation and validation run 100% offline using your browser’s Web Crypto API.',
+      },
+    ],
+    relatedLinks: [
+      { label: 'JWT Decoder & Inspector', to: '/tools/jwt-decoder' },
+      { label: 'Base64 & URL Codec', to: '/tools/base64-url' },
+    ],
+  },
+  'config-gen': {
+    seoTitle: 'Config Generators: .gitignore, docker-compose & nginx.conf | DevBench',
+    metaDescription:
+      'Generate clean, copy-ready .gitignore, compose.yaml (Docker Compose v2), and nginx.conf (SPA, reverse proxy, redirect) files 100% locally in your browser.',
+    canonicalPath: '/tools/config-generator',
+    what:
+      'Three repeat-use config builders in one offline tool: a preset-driven `.gitignore` generator (Node, Python, Rust, Go, Docker, IDEs, OS files, secrets), a Docker Compose v2 `compose.yaml` builder with optional Postgres/MySQL/Redis and named volumes, and an `nginx.conf` generator for SPAs, reverse proxies, and redirects.',
+    howToUse: [
+      'Pick the `.gitignore`, `docker-compose`, or `nginx.conf` tab.',
+      'Toggle presets or fill in your service name, ports, database, domain, or root path.',
+      'Copy the generated config or download it directly with the right filename.',
+    ],
+    example: {
+      label: 'nginx SPA routing block',
+      input: 'Mode: spa  |  Domain: devbench.cv  |  Root: /var/www/app/dist',
+      output: 'location / {\n    try_files $uri $uri/ /index.html;\n}',
+    },
+    limitations: [
+      'Generated configs are clean starting templates — always review TLS certificates, firewall rules, secrets, and resource limits before deploying to production.',
+      'nginx output generates an HTTP (:80) server block; pair it with Certbot or Cloudflare HTTPS for TLS termination.',
+    ],
+    faqs: [
+      {
+        question: 'Should I commit `.env` files to Git?',
+        answer: 'No. Keep `.env` ignored (the Secrets & .env preset ignores `.env` while allowing `.env.example`) and load secrets via your host or CI.',
+      },
+      {
+        question: 'Why does the Compose generator add a named volume for Postgres/MySQL?',
+        answer: 'Without a named volume, removing the database container deletes your data. Named volumes persist data across restarts and upgrades.',
+      },
+    ],
+    relatedLinks: [
+      { label: 'Docker cheat sheet (Compose v2)', to: '/guides/docker-cheat-sheet' },
+      { label: 'Git cheat sheet', to: '/guides/git-cheat-sheet' },
+    ],
+  },
 };

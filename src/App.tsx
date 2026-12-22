@@ -124,8 +124,8 @@ export const App: React.FC = () => {
               <Route path="/tools/jwt-decoder" element={<><JwtDecoderPage /><ToolSeoContent toolId="jwt" /></>} />
               <Route path="/tools/base64-url" element={<><CodecPage /><ToolSeoContent toolId="codec" /></>} />
               <Route path="/tools/time-cron" element={<><TimeCronPage /><ToolSeoContent toolId="time-cron" /></>} />
-              <Route path="/tools/uuid-generator" element={<UuidGeneratorPage />} />
-              <Route path="/tools/config-generator" element={<ConfigGeneratorPage />} />
+              <Route path="/tools/uuid-generator" element={<><UuidGeneratorPage /><ToolSeoContent toolId="uuid" /></>} />
+              <Route path="/tools/config-generator" element={<><ConfigGeneratorPage /><ToolSeoContent toolId="config-gen" /></>} />
 
               {/* Error Fixes & Leaderboard */}
               <Route path="/errors" element={<ErrorsIndexPage />} />

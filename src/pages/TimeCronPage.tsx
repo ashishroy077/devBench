@@ -53,7 +53,7 @@ export const TimeCronPage: React.FC<{ embedded?: boolean }> = ({ embedded = fals
       className={
         embedded
           ? 'flex min-h-full flex-col gap-4'
-          : 'mx-auto flex min-h-full max-w-[1400px] flex-col gap-4 p-4 sm:p-6'
+          : 'mx-auto flex w-full max-w-[1400px] flex-col gap-4 p-4 sm:p-6'
       }
     >
       <ToolHeader
