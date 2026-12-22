@@ -93,3 +93,5 @@ DevBench (devbench.cv) is an independent developer-tools publication. Not affili
 - [Privacy Policy](https://devbench.cv/privacy)
 - [Terms of Use](https://devbench.cv/terms)
 - [Sitemap](https://devbench.cv/sitemap.xml)
+- [Why 0.1 + 0.2 ≠ 0.3](https://devbench.cv/articles/why-0-1-plus-0-2-is-not-0-3): Floating point explained, verified Python/JS demo, Decimal money fix.
+- [Claude Code 2.1.354 defaults](https://devbench.cv/articles/claude-code-2-1-354-defaults): Opus 5.6/Sonnet 5.6 default, effort reset, retention caveats, pinning 5.5. Docs-based, npm version verified.

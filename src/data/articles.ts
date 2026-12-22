@@ -129,6 +129,116 @@ export const ARTICLES: ArticleEntry[] = [
       { label: 'All Articles', path: '/articles' },
     ],
   },
+  {
+    slug: 'why-0-1-plus-0-2-is-not-0-3',
+    title: 'Why 0.1 + 0.2 ≠ 0.3 in JavaScript and Python',
+    seoTitle: '0.1 + 0.2 JavaScript Explained: Floating Point Money Bugs | DevBench',
+    metaDescription: '0.1 + 0.2 = 0.30000000000000004 in JavaScript and Python. We ran it live, show why binary floating point cannot store 0.1 exactly, and the Decimal/integer-cents fixes for money.',
+    lane: 'Explainers',
+    datePublished: '2026-12-22',
+    dateUpdated: '2026-12-22',
+    readingTime: '5 min read',
+    verdict: 'Your language is not broken. 0.1 has no exact binary representation, so the stored value is already slightly off before you add anything. Fine for physics, dangerous for money and equality checks.',
+    summary: 'Type 0.1 + 0.2 into JavaScript or Python and you get 0.30000000000000004, and 0.1 + 0.2 === 0.3 is false. This is IEEE 754 double-precision floating point doing exactly what it was designed to do: store fractions in binary. Just as 1/3 cannot be written exactly in decimal, 0.1 cannot be written exactly in binary — it repeats forever, so the hardware rounds it to the nearest representable value.',
+    methodNote: 'Demo run live on 22 Dec 2026, Python 3 and Node.js on x86_64 Linux. Outputs verbatim.',
+    sections: [
+      {
+        heading: 'We ran it: both languages, same answer',
+        paragraphs: [
+          'Python and JavaScript agree to the last digit because both use the same 64-bit IEEE 754 double format. Printing 0.1 with 20 decimal places exposes the stored approximation: 0.10000000000000000555. The familiar short display "0.1" is the runtime rounding for display, not the value in memory.',
+          'The hex dump is the actual 64 bits: sign, exponent, and a 52-bit mantissa that approximates the repeating binary expansion of one tenth. Every arithmetic operation then rounds again to the nearest representable double, which is how the tiny representation error surfaces as ...0004 in the sum.',
+        ],
+        command: "$ python3 -c \"print(0.1+0.2); print(0.1+0.2==0.3); print(f'{0.1:.20f}')\"\n$ node -e \"console.log(0.1+0.2, 0.1+0.2===0.3)\"",
+        output: '0.30000000000000004\nFalse\n0.10000000000000000555\n0.30000000000000004 false',
+      },
+      {
+        heading: 'Why binary cannot hold 0.1',
+        paragraphs: [
+          'Binary fractions are sums of halves, quarters, eighths: 0.5, 0.25, 0.125 are exact, but 0.1 = 1/10 has denominator 2 × 5, and the factor 5 makes its binary expansion repeat forever, exactly like 1/3 = 0.333... in decimal. A double keeps 52 mantissa bits, so it stores the closest value it can — off by about 5.55e-18 for 0.1.',
+          'That error is far below display precision for most calculations, which is why spreadsheets, games and physics engines use doubles happily. It only bites when code demands exactness: equality comparisons, money totals that must reconcile to the cent, or accumulating many small amounts where errors compound instead of cancelling.',
+        ],
+      },
+      {
+        heading: 'The fixes that actually work',
+        paragraphs: [
+          'For money, do not use floats at all. Store integer minor units (cents/paise) and divide only for display, or use a decimal type: Python Decimal from strings gives exactly 0.3, as the demo shows. Note Decimal(0.1) inherits the float error — construct from strings, Decimal("0.1").',
+          'For general numeric code, compare with a tolerance (Math.abs(a-b) < 1e-9, or Python math.isclose) instead of ===. Rounding for display with toFixed/round is fine, but rounding intermediate values to hide the error just moves the discrepancy into your totals. And never use floats for IDs, counters, or anything that must be exact above 2^53, where doubles stop representing every integer.',
+        ],
+        command: "$ python3 -c \"from decimal import Decimal; print(Decimal('0.1')+Decimal('0.2'))\"\n$ node -e \"console.log(Math.round((0.1+0.2)*100)/100)\"",
+        output: '0.3\n0.3',
+      },
+    ],
+    care: ['You handle money, billing, or ledger totals in JavaScript/Python floats.', 'You compare floats with === / == in tests or business logic.', 'You accumulate many small float amounts and totals drift by a cent.'],
+    skip: ['Graphics, physics, ML, and measurements where 1e-16 relative error is irrelevant — doubles are the right tool.'],
+    faqs: [
+      { question: 'Is this a JavaScript bug?', answer: 'No. Python, Java, C, Go and every IEEE 754 language produce 0.30000000000000004. JavaScript just makes it visible because it has only one number type.' },
+      { question: 'How should I store money?', answer: 'Integer minor units (cents) or a decimal type constructed from strings. Never binary floats.' },
+      { question: 'How do I compare floats safely?', answer: 'Use a tolerance: Math.abs(a - b) < Number.EPSILON-scaled epsilon in JS, math.isclose in Python.' },
+    ],
+    sources: [
+      { label: 'IEEE 754 floating point — overview', url: 'https://en.wikipedia.org/wiki/IEEE_754' },
+      { label: 'Python decimal module', url: 'https://docs.python.org/3/library/decimal.html' },
+    ],
+    related: [
+      { label: 'jq cheat-sheet', path: '/guides/jq-cheat-sheet' },
+      { label: 'Year 2038 problem', path: '/articles/year-2038-problem' },
+      { label: 'All Articles', path: '/articles' },
+    ],
+  },
+  {
+    slug: 'claude-code-2-1-354-defaults',
+    title: 'Claude Code 2.1.354: Opus 5.6 is now the default — what to check',
+    seoTitle: 'Claude Code 2.1.354 Opus 5.6 Default: Settings, Cost, Pinning | DevBench',
+    metaDescription: 'Claude Code 2.1.354 (21 Dec 2026) makes Opus 5.6 and Sonnet 5.6 the defaults on most plans. What silently changes: saved picks, effort reset, data retention, Enterprise/Bedrock caveats, and how to pin 5.5.',
+    lane: 'Hands-on news',
+    datePublished: '2026-12-22',
+    dateUpdated: '2026-12-22',
+    readingTime: '5 min read',
+    verdict: 'Same price, same 1M context — but your saved model pick and effort level do not carry over the way you expect, and the new default Opus requires data retention unless your org is confirmed zero-retention. Check three settings before your next long session.',
+    summary: 'Claude Code 2.1.354, released 21 December 2026, adds Claude Opus 5.6 (claude-opus-5-6, $4/$20 per million tokens) and Sonnet 5.6 (claude-sonnet-5-6, $2/$10), both 1M context, and makes them the default Opus and Sonnet on most plans and providers. The interesting part is not the headline — it is the migration behaviour buried in the changelog.',
+    methodNote: 'Docs-based, checked 22 Dec 2026 against the 2.1.354 changelog via release trackers; package version verified on npm (@anthropic-ai/claude-code@2.1.354 exists). Claude Code is not installed in our test environment, so no session was run and no quality claims are made — defaults/settings behaviour only.',
+    sections: [
+      {
+        heading: 'What silently changes on upgrade',
+        paragraphs: [
+          'Saved Opus 5.5 / Sonnet 5.5 account picks move to 5.6 automatically (Enterprise: only after an admin enables it). Model IDs written into settings files stay as they are — so two machines can behave differently depending on whether the model came from a saved pick or a settings file. To go back for a session: /model claude-opus-5-5.',
+          'Effort resets to medium on both new models. A level or auto-compact window you tuned for 5.5 does not carry over, so a workflow that felt right last week may run shallower — or cheaper — until you re-set /effort. This is the change most likely to be misread as "the new model is worse/better" in first impressions.',
+        ],
+        command: '$ npm view @anthropic-ai/claude-code@2.1.354 version\n# in Claude Code:\n/model claude-opus-5-5   # pin back for the session\n/effort                  # re-set; 5.5 level did not carry over',
+        output: '2.1.354',
+      },
+      {
+        heading: 'The caveats that matter: retention, Enterprise, Bedrock',
+        paragraphs: [
+          'The default Opus now requires data retention unless your organization is confirmed for zero data retention with it. If that is a compliance problem, stay on 5.5 by setting ANTHROPIC_DEFAULT_OPUS_MODEL (and ANTHROPIC_DEFAULT_SONNET_MODEL for the sonnet alias) — these also help where a provider lacks 5.6 quota, since self-hosted/default sessions without access can fail, hang, or switch model.',
+          'On Enterprise plans 5.6 is off until an admin turns it on; the default stays Opus 5.5 meanwhile. Provider coverage varies: Microsoft Foundry defaults to Sonnet 5.6, Google Cloud gets Opus 5.6 fast mode, and 5.6 is not yet on Amazon Bedrock\'s Mantle endpoint, with some Bedrock regions staying on older models. One breaking change: Sonnet 5.6 errors if CLAUDE_CODE_EXTRA_BODY sets thinking to disabled or between_tools.',
+        ],
+      },
+      {
+        heading: 'Cost check',
+        paragraphs: [
+          'Pricing is unchanged from 5.5: Opus 5.6 $4 input / $20 output per million tokens, Sonnet 5.6 $2/$10, both 1M context. So the upgrade itself does not raise your bill — but the effort reset to medium can change token burn per task in either direction, and /usage token totals were reportedly over-counting two to three times before this release, so expect your usage numbers to drop for accounting reasons, not behaviour ones.',
+          'Our take: upgrade, then spend two minutes verifying /model, /effort, and your retention requirement. Pin with the ANTHROPIC_DEFAULT_* variables if you need reproducibility across a team — "default" is now a moving target that changes under saved picks.',
+        ],
+      },
+    ],
+    care: ['You use Claude Code daily and tuned effort/model picks for 5.5.', 'Your org has zero-data-retention or provider constraints (Bedrock/Enterprise).', 'You script claude -p in CI and need a pinned, reproducible model.'],
+    skip: ['You pin explicit model IDs in settings everywhere and do not use opus/sonnet aliases — little changes for you.'],
+    faqs: [
+      { question: 'Did Claude Code get more expensive with 2.1.354?', answer: 'No — Opus 5.6 $4/$20 and Sonnet 5.6 $2/$10 per million tokens match 5.5 pricing, both with 1M context. Effort resetting to medium can change per-task token use.' },
+      { question: 'How do I stay on Opus 5.5?', answer: 'Per session: /model claude-opus-5-5. Persistently: set ANTHROPIC_DEFAULT_OPUS_MODEL to the 5.5 model ID.' },
+      { question: 'Why does my session feel different after upgrading?', answer: 'Effort resets to medium on the new models and saved 5.5 picks move to 5.6; re-set /effort and check /model before judging quality.' },
+    ],
+    sources: [
+      { label: 'Claude Code 2.1.354 release notes (tracker)', url: 'https://tesseract.dev/reports/coding-agents/claude-code/2.1.354/' },
+      { label: 'npm @anthropic-ai/claude-code', url: 'https://www.npmjs.com/package/@anthropic-ai/claude-code' },
+    ],
+    related: [
+      { label: 'Copilot CLI vs Claude Code', path: '/compare/copilot-cli-vs-claude-code' },
+      { label: 'All Articles', path: '/articles' },
+    ],
+  },
+
 ];
 
 export function getArticleBySlug(slug: string): ArticleEntry | undefined {
