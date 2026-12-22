@@ -2,28 +2,8 @@ import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check, Clock, Copy, Trophy } from 'lucide-react';
 import { COMPARISONS } from '../data/comparisons';
+import { HOST_BENCHMARK_META, LEADERBOARD_RUNS } from '../data/leaderboard';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
-
-interface VerifiedRow {
-  id: string;
-  slug: string;
-  comparisonTitle: string;
-  category: string;
-  task: string;
-  toolA: string;
-  toolAMs: string;
-  toolB: string;
-  toolBMs: string;
-  fastestMs: number;
-  winner: string;
-  machine: string;
-  lastTested: string;
-}
-
-function parseMs(val: string): number | null {
-  const m = val.match(/([\d.]+)\s*ms/i);
-  return m ? Number(m[1]) : null;
-}
 
 export const LeaderboardPage: React.FC = () => {
   const [category, setCategory] = useState('All');
@@ -32,47 +12,21 @@ export const LeaderboardPage: React.FC = () => {
   useDocumentMeta({
     title: 'CLI Speed Benchmark Leaderboard (December 2026) | DevBench',
     description:
-      'Real-machine CLI speed leaderboard updated monthly. Verified median timings only — no invented numbers, full machine specs, versions, and reproducible commands linked.',
+      'Real-machine CLI speed leaderboard (12 verified task pairs, updated monthly). Warm-cache medians with machine specs, versions, and honest caveats.',
     canonicalPath: '/leaderboard',
   });
 
-  const verifiedRows = useMemo<VerifiedRow[]>(() => {
-    const rows: VerifiedRow[] = [];
-    for (const c of COMPARISONS) {
-      if (c.benchmarkStatus !== 'verified') continue;
-      for (const b of c.benchmarks) {
-        const aVal = parseMs(b.toolATime);
-        const bVal = parseMs(b.toolBTime);
-        if (aVal === null || bVal === null) continue;
-        const winner = aVal < bVal ? c.toolA : bVal < aVal ? c.toolB : 'Tie';
-        rows.push({
-          id: `${c.slug}-${b.task}`,
-          slug: c.slug,
-          comparisonTitle: `${c.toolA} vs ${c.toolB}`,
-          category: c.category,
-          task: b.task,
-          toolA: c.toolA,
-          toolAMs: b.toolATime,
-          toolB: c.toolB,
-          toolBMs: b.toolBTime,
-          fastestMs: Math.min(aVal, bVal),
-          winner,
-          machine: c.machineSpec,
-          lastTested: c.lastTested,
-        });
-      }
-    }
-    return rows.sort((x, y) => x.fastestMs - y.fastestMs);
-  }, []);
-
   const categories = useMemo(
-    () => ['All', ...Array.from(new Set(verifiedRows.map((r) => r.category)))],
-    [verifiedRows]
+    () => ['All', ...Array.from(new Set(LEADERBOARD_RUNS.map((r) => r.category)))],
+    []
   );
 
   const filtered = useMemo(
-    () => (category === 'All' ? verifiedRows : verifiedRows.filter((r) => r.category === category)),
-    [category, verifiedRows]
+    () =>
+      category === 'All'
+        ? LEADERBOARD_RUNS
+        : LEADERBOARD_RUNS.filter((r) => r.category === category),
+    [category]
   );
 
   const queuedComparisons = useMemo(
@@ -96,13 +50,13 @@ export const LeaderboardPage: React.FC = () => {
         <div className="space-y-2">
           <div className="inline-flex items-center gap-1.5 rounded-full bg-[#2AC984]/10 px-2.5 py-1 text-[11px] font-semibold text-[#10844D] dark:text-[#2AC984]">
             <Trophy className="h-3.5 w-3.5" />
-            <span>Updated Monthly · December 2026</span>
+            <span>Updated Monthly · {HOST_BENCHMARK_META.date}</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#111827] dark:text-white">
             CLI speed benchmark leaderboard
           </h1>
           <p className="max-w-2xl text-sm text-[#4B5563] dark:text-[#9CA3AF]">
-            Only verified real-machine medians appear in the table below. Every row links to its full methodology and reproducible command.
+            One representative row per unique task-pair (no duplicate multi-task expansion). Full task breakdowns live on each comparison page.
           </p>
         </div>
 
@@ -115,6 +69,18 @@ export const LeaderboardPage: React.FC = () => {
           {copiedLink ? 'Link copied' : 'Share leaderboard'}
         </button>
       </header>
+
+      {/* Methodology Summary */}
+      <section className="rounded-xl border border-[#E8ECF0] bg-[#F7F8FA] p-4 text-xs leading-relaxed text-[#4B5563] dark:border-[#24272C] dark:bg-[#101214] dark:text-[#9CA3AF]">
+        <strong className="text-[#111827] dark:text-white">Primary host:</strong>{' '}
+        {HOST_BENCHMARK_META.machine} · {HOST_BENCHMARK_META.method}
+        <br />
+        <strong className="text-[#111827] dark:text-white">Corpus:</strong>{' '}
+        {HOST_BENCHMARK_META.corpus}{' '}
+        <Link to="/methodology" className="text-[#25B979] hover:underline dark:text-[#2AC984]">
+          Methodology →
+        </Link>
+      </section>
 
       <div className="flex flex-wrap gap-1.5">
         {categories.map((cat) => (
@@ -134,15 +100,15 @@ export const LeaderboardPage: React.FC = () => {
       </div>
 
       {/* Verified Table */}
-      <section className="rounded-xl border border-[#E8ECF0] bg-white p-5 sm:p-6 shadow-[0_2px_12px_rgba(15,23,42,0.04)] dark:border-[#22252A] dark:bg-[#151719] dark:shadow-none">
+      <section className="rounded-xl border border-[#E8ECF0] bg-white p-5 sm:p-6 shadow-[0_2px_12px_rgba(15,23,42,0.04)] dark:border-[#22252A] dark:bg-[#151719] dark:shadow-none space-y-4">
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[680px] border-collapse text-left text-xs">
+          <table className="w-full min-w-[700px] border-collapse text-left text-xs">
             <thead>
               <tr className="border-b border-[#E8ECF0] text-[11px] uppercase tracking-wider text-[#6B7280] dark:border-[#24272C] dark:text-[#9CA3AF]">
-                <th className="py-2.5 pr-4 font-semibold">Matchup &amp; Task</th>
-                <th className="py-2.5 px-3 font-semibold">Tool A</th>
-                <th className="py-2.5 px-3 font-semibold">Tool B</th>
-                <th className="py-2.5 px-3 font-semibold">Winner (raw)</th>
+                <th className="py-2.5 pr-4 font-semibold">Task</th>
+                <th className="py-2.5 px-3 font-semibold">Tool A (median)</th>
+                <th className="py-2.5 px-3 font-semibold">Tool B (median)</th>
+                <th className="py-2.5 px-3 font-semibold">Winner</th>
                 <th className="py-2.5 pl-3 font-semibold">Tested</th>
               </tr>
             </thead>
@@ -150,25 +116,39 @@ export const LeaderboardPage: React.FC = () => {
               {filtered.map((row) => (
                 <tr key={row.id}>
                   <td className="py-3 pr-4">
-                    <Link
-                      to={`/compare/${row.slug}`}
-                      className="font-bold text-[#111827] hover:text-[#25B979] dark:text-white dark:hover:text-[#2AC984]"
-                    >
-                      {row.comparisonTitle}
-                    </Link>
-                    <div className="mt-0.5 text-[11px] text-[#6B7280] dark:text-[#9CA3AF]">{row.task}</div>
+                    {row.slug ? (
+                      <Link
+                        to={`/compare/${row.slug}`}
+                        className="font-bold text-[#111827] hover:text-[#25B979] dark:text-white dark:hover:text-[#2AC984]"
+                      >
+                        {row.task}
+                      </Link>
+                    ) : (
+                      <span className="font-bold text-[#111827] dark:text-white">{row.task}</span>
+                    )}
                     <div className="mt-0.5 font-mono text-[10px] text-[#8C95A6]">{row.machine}</div>
+                    {row.note && (
+                      <div className="mt-0.5 text-[10.5px] text-[#6B7280] dark:text-[#9CA3AF]">
+                        {row.note}
+                      </div>
+                    )}
                   </td>
                   <td className="py-3 px-3 font-mono whitespace-nowrap">
-                    <div className="text-[10px] text-[#6B7280] dark:text-[#9CA3AF]">{row.toolA}</div>
+                    <div className="text-[10.5px] text-[#6B7280] dark:text-[#9CA3AF]">{row.toolA}</div>
                     <div className="font-semibold text-[#111827] dark:text-white">{row.toolAMs}</div>
                   </td>
                   <td className="py-3 px-3 font-mono whitespace-nowrap">
-                    <div className="text-[10px] text-[#6B7280] dark:text-[#9CA3AF]">{row.toolB}</div>
+                    <div className="text-[10.5px] text-[#6B7280] dark:text-[#9CA3AF]">{row.toolB}</div>
                     <div className="font-semibold text-[#111827] dark:text-white">{row.toolBMs}</div>
                   </td>
                   <td className="py-3 px-3 whitespace-nowrap">
-                    <span className="inline-flex rounded-full bg-[#2AC984]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#10844D] dark:text-[#2AC984]">
+                    <span
+                      className={`inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+                        row.winner === 'Tie'
+                          ? 'bg-[#6B7280]/10 text-[#4B5563] dark:text-[#D1D5DB]'
+                          : 'bg-[#2AC984]/10 text-[#10844D] dark:text-[#2AC984]'
+                      }`}
+                    >
                       {row.winner}
                     </span>
                   </td>
@@ -180,17 +160,34 @@ export const LeaderboardPage: React.FC = () => {
             </tbody>
           </table>
         </div>
+
+        <ul className="border-t border-[#F0F2F5] pt-3 space-y-1 text-[11px] leading-relaxed text-[#6B7280] dark:border-[#22252A] dark:text-[#9CA3AF]">
+          <li>
+            <strong>* zstd vs gzip:</strong> <code className="font-mono">big.txt</code> is highly repetitive; compression ratios from this corpus are not representative — timing only.
+          </li>
+          <li>
+            <strong>tar vs zip:</strong> the tar row is uncompressed while zip compresses — labelled clearly as not like-for-like.
+          </li>
+          <li>
+            <strong>curl vs wget:</strong> localhost HTTP measures client overhead, not network throughput.
+          </li>
+        </ul>
       </section>
 
-      {/* Queued for next monthly run */}
-      <section className="rounded-xl border border-[#E8ECF0] bg-white p-5 sm:p-6 dark:border-[#22252A] dark:bg-[#151719] space-y-3">
-        <div className="flex items-center gap-2 text-sm font-bold text-[#111827] dark:text-white">
-          <Clock className="h-4 w-4 text-[#3B82F6]" />
-          <span>Queued for next benchmark run ({queuedComparisons.length})</span>
+      {/* Not benchmarked on this host */}
+      <section className="rounded-xl border border-[#E8ECF0] bg-white p-5 sm:p-6 dark:border-[#22252A] dark:bg-[#151719] space-y-4">
+        <div className="space-y-1">
+          <div className="flex items-center gap-2 text-sm font-bold text-[#111827] dark:text-white">
+            <Clock className="h-4 w-4 text-[#3B82F6]" />
+            <span>Not benchmarked on this host (no numbers invented)</span>
+          </div>
+          <p className="text-xs text-[#6B7280] dark:text-[#9CA3AF]">
+            Not installed on the 4-vCPU Linux host:{' '}
+            <span className="font-mono">{HOST_BENCHMARK_META.notInstalled.join(', ')}</span>.
+            The existing <code className="font-mono">fd-vs-find</code> row above came from a separate Ubuntu 24.04.5 LTS host.
+          </p>
         </div>
-        <p className="text-xs text-[#6B7280] dark:text-[#9CA3AF]">
-          These comparisons already have live editorial guides, but are excluded from the speed table until timed directly on a recorded test host.
-        </p>
+
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {queuedComparisons.map((c) => (
             <Link
