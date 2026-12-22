@@ -10,6 +10,7 @@ import {
   Fingerprint,
   GitCompare,
   KeyRound,
+  QrCode,
   Regex,
   Split,
 } from 'lucide-react';
@@ -44,5 +45,7 @@ export const ToolIcon: React.FC<{ id: Exclude<ToolId, 'home'>; className?: strin
       return <Fingerprint className={className} />;
     case 'config-gen':
       return <FileSliders className={className} />;
+    case 'qr-barcode':
+      return <QrCode className={className} />;
   }
 };
