@@ -10,6 +10,7 @@ import {
   Mail,
   Menu,
   Moon,
+  Newspaper,
   Search,
   ShieldCheck,
   SlidersHorizontal,
@@ -54,6 +55,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
     { to: '/guides', label: 'Guides', icon: BookOpen, end: false },
     { to: '/repos', label: 'Repo Explainers', icon: GitBranch, end: false },
     { to: '/errors', label: 'Errors', icon: AlertTriangle, end: false },
+    { to: '/articles', label: 'Articles', icon: Newspaper, end: false },
     { to: '/newsletter', label: 'Newsletter', icon: Mail, end: false },
   ];
 
@@ -295,6 +297,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                   { to: '/guides', label: 'Guides' },
                   { to: '/repos', label: 'Repo Explainers' },
                   { to: '/errors', label: 'Errors' },
+                  { to: '/articles', label: 'Articles' },
                 ].map((item) => (
                   <NavLink
                     key={item.to}

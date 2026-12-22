@@ -28,6 +28,12 @@ const RepoDetailPage = lazy(() =>
 const RepoOfTheWeekPage = lazy(() =>
   import('./pages/RepoOfTheWeekPage').then((m) => ({ default: m.RepoOfTheWeekPage }))
 );
+const ArticlesIndexPage = lazy(() =>
+  import('./pages/ArticlesIndexPage').then((m) => ({ default: m.ArticlesIndexPage }))
+);
+const ArticleDetailPage = lazy(() =>
+  import('./pages/ArticleDetailPage').then((m) => ({ default: m.ArticleDetailPage }))
+);
 const NewsletterPage = lazy(() =>
   import('./pages/NewsletterPage').then((m) => ({ default: m.NewsletterPage }))
 );
@@ -162,6 +168,8 @@ export const App: React.FC = () => {
               <Route path="/repos" element={<ReposIndexPage />} />
               <Route path="/repos/repo-of-the-week" element={<RepoOfTheWeekPage />} />
               <Route path="/repos/:slug" element={<RepoDetailPage />} />
+              <Route path="/articles" element={<ArticlesIndexPage />} />
+              <Route path="/articles/:slug" element={<ArticleDetailPage />} />
               <Route path="/newsletter" element={<NewsletterPage />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/contact" element={<ContactPage />} />

@@ -6,12 +6,14 @@ import {
   Calendar,
   Clock,
   Gauge,
+  Newspaper,
   GitBranch,
   ShieldCheck,
   Terminal,
   Wrench,
 } from 'lucide-react';
 import { COMPARISONS } from '../data/comparisons';
+import { ARTICLES } from '../data/articles';
 import { TOOLS } from '../data/tools';
 import { SITE } from '../data/site';
 import {
@@ -291,6 +293,50 @@ export const HomePage: React.FC = () => {
               </div>
               <div className="mt-4 flex items-center justify-between pt-3 border-t border-[#F0F2F5] dark:border-[#22252A] text-xs font-semibold text-[#25B979] dark:text-[#2AC984]">
                 <span>Read verdict &amp; commands</span>
+                <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* Latest Articles */}
+      <section className="space-y-4">
+        <div className="flex items-end justify-between gap-3">
+          <div>
+            <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#25B979] dark:text-[#2AC984]">
+              <Newspaper className="h-3.5 w-3.5" />
+              <span>Explainers &amp; Hands-On News</span>
+            </div>
+            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#111827] dark:text-white">
+              Latest articles
+            </h2>
+          </div>
+          <Link
+            to="/articles"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-[#25B979] hover:underline dark:text-[#2AC984] shrink-0"
+          >
+            All articles
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {ARTICLES.slice(0, 3).map((a) => (
+            <Link
+              key={a.slug}
+              to={`/articles/${a.slug}`}
+              className="group flex flex-col justify-between rounded-xl border border-[#E8ECF0] bg-white p-5 shadow-[0_2px_12px_rgba(15,23,42,0.04)] transition-all hover:border-[#2AC984]/50 dark:border-[#22252A] dark:bg-[#151719] dark:shadow-none"
+            >
+              <div className="space-y-2">
+                <div className="flex items-center justify-between gap-2 text-[10.5px]">
+                  <span className="font-semibold uppercase tracking-wider text-[#25B979] dark:text-[#2AC984]">{a.lane}</span>
+                  <span className="font-mono text-[#6B7280] dark:text-[#9CA3AF]">{a.datePublished}</span>
+                </div>
+                <h3 className="text-base font-bold text-[#111827] group-hover:text-[#25B979] dark:text-white dark:group-hover:text-[#2AC984]">{a.title}</h3>
+                <p className="text-xs leading-relaxed text-[#4B5563] dark:text-[#9CA3AF] line-clamp-3">{a.verdict}</p>
+              </div>
+              <div className="mt-4 flex items-center justify-between pt-3 border-t border-[#F0F2F5] dark:border-[#22252A] text-xs font-semibold text-[#25B979] dark:text-[#2AC984]">
+                <span>Read article</span>
                 <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
               </div>
             </Link>
