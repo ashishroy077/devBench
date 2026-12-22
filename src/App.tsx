@@ -128,6 +128,8 @@ export const App: React.FC = () => {
 
               {/* Error Fixes & Leaderboard */}
               <Route path="/errors" element={<ErrorsIndexPage />} />
+              <Route path="/errors/merge-conflict" element={<Navigate to="/errors/git-merge-conflict" replace />} />
+              <Route path="/guides/git-merge-conflict" element={<Navigate to="/errors/git-merge-conflict" replace />} />
               <Route path="/errors/:slug" element={<ErrorDetailPage />} />
               <Route path="/leaderboard" element={<LeaderboardPage />} />
 

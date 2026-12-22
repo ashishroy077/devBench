@@ -29,7 +29,13 @@
   <url><loc>https://devbench.cv/errors/command-not-found</loc></url>
   <url><loc>https://devbench.cv/errors/permission-denied</loc></url>
   <url><loc>https://devbench.cv/errors/port-already-in-use</loc></url>
-  <url><loc>https://devbench.cv/errors/merge-conflict</loc></url>
+  <url><loc>https://devbench.cv/errors/git-merge-conflict</loc></url>
+  <url><loc>https://devbench.cv/errors/ssh-permission-denied-publickey</loc></url>
+  <url><loc>https://devbench.cv/errors/python-modulenotfounderror</loc></url>
+  <url><loc>https://devbench.cv/errors/docker-daemon-not-running</loc></url>
+  <url><loc>https://devbench.cv/errors/git-local-changes-overwritten</loc></url>
+  <url><loc>https://devbench.cv/errors/no-space-left-on-device</loc></url>
+  <url><loc>https://devbench.cv/errors/kubectl-crashloopbackoff</loc></url>
   <url><loc>https://devbench.cv/guides</loc></url>
   <url><loc>https://devbench.cv/guides/jq-cheat-sheet</loc></url>
   <url><loc>https://devbench.cv/guides/git-cheat-sheet</loc></url>

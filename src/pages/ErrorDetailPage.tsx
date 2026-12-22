@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, Wrench } from 'lucide-react';
+import { AlertTriangle, ArrowLeft, ArrowRight, BookOpen, CheckCircle2, Clock, Wrench } from 'lucide-react';
 import { getErrorFixBySlug } from '../data/errors';
 import { getComparisonBySlug } from '../data/comparisons';
 import { getGuideBySlug } from '../data/guides';
@@ -64,28 +64,49 @@ export const ErrorDetailPage: React.FC = () => {
 
   return (
     <article className="mx-auto w-full max-w-[920px] space-y-6 p-4 sm:p-6">
-      <Link
-        to="/errors"
-        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#25B979] hover:underline dark:text-[#2AC984]"
-      >
-        <ArrowLeft className="h-3.5 w-3.5" />
-        All error fixes
-      </Link>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <Link
+          to="/errors"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#25B979] hover:underline dark:text-[#2AC984]"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" />
+          All error fixes
+        </Link>
+        {entry.lastTested && (
+          <span
+            className={`inline-flex items-center gap-1 rounded px-2 py-0.5 font-mono text-[11px] ${
+              entry.status === 'verified'
+                ? 'bg-[#2AC984]/10 text-[#10844D] dark:text-[#2AC984]'
+                : entry.status === 'partial'
+                ? 'bg-[#3B82F6]/10 text-[#1D4ED8] dark:text-[#60A5FA]'
+                : 'bg-[#F59E0B]/10 text-[#B45309] dark:text-[#FBBF24]'
+            }`}
+          >
+            <Clock className="h-3 w-3" />
+            {entry.lastTested}
+          </span>
+        )}
+      </div>
 
-      <header className="space-y-2">
+      <header className="space-y-3">
         <div className="text-xs font-semibold uppercase tracking-wider text-[#25B979] dark:text-[#2AC984]">
           {entry.category}
         </div>
         <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#111827] dark:text-white">
           {entry.title}
         </h1>
+        {entry.sampleError && (
+          <pre className="overflow-x-auto rounded-lg border border-[#E8ECF0] bg-[#111827] p-3.5 font-mono text-xs leading-relaxed text-[#FCA5A5] dark:border-[#24272C] dark:bg-[#0E1011]">
+            <code>{entry.sampleError}</code>
+          </pre>
+        )}
       </header>
 
       {/* Quick Fix Box */}
       <section className="rounded-xl border border-[#2AC984]/35 bg-[#2AC984]/[0.06] p-5 space-y-3">
         <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#10844D] dark:text-[#2AC984]">
           <CheckCircle2 className="h-4 w-4" />
-          <span>Quick Fix</span>
+          <span>The 60-second fix</span>
         </div>
         <p className="text-xs sm:text-sm leading-relaxed text-[#111827] dark:text-white">
           {entry.quickFix}
@@ -112,6 +133,11 @@ export const ErrorDetailPage: React.FC = () => {
             </div>
             <p className="text-xs text-[#6B7280] dark:text-[#9CA3AF]">{fix.explanation}</p>
             <CopyCommand command={fix.command} />
+            {fix.output && (
+              <pre className="overflow-x-auto rounded-lg border border-[#E8ECF0] bg-[#F7F8FA]/60 px-3 py-2 font-mono text-[11px] leading-relaxed text-[#4B5563] dark:border-[#24272C] dark:bg-[#0E1011] dark:text-[#9CA3AF]">
+                <code>{fix.output}</code>
+              </pre>
+            )}
           </div>
         ))}
       </section>
@@ -126,6 +152,20 @@ export const ErrorDetailPage: React.FC = () => {
         </div>
       </section>
 
+      {entry.whatNotToDo && entry.whatNotToDo.length > 0 && (
+        <section className="rounded-xl border border-[#EF4444]/30 bg-[#EF4444]/[0.05] p-5 space-y-2.5">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#B91C1C] dark:text-[#FCA5A5]">
+            <AlertTriangle className="h-4 w-4" />
+            <span>What not to do</span>
+          </div>
+          <ul className="list-disc pl-4 space-y-1.5 text-xs leading-relaxed text-[#4B5563] dark:text-[#D1D5DB]">
+            {entry.whatNotToDo.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       <section className={cardSurface}>
         <h2 className="mb-4 text-lg font-bold text-[#111827] dark:text-white">FAQ</h2>
         <div className="divide-y divide-[#F0F2F5] dark:divide-[#22252A]">
@@ -137,6 +177,32 @@ export const ErrorDetailPage: React.FC = () => {
           ))}
         </div>
       </section>
+
+      {entry.sources && entry.sources.length > 0 && (
+        <section className={cardSurface}>
+          <h2 className="mb-3 text-base font-bold text-[#111827] dark:text-white">Sources</h2>
+          <ol className="space-y-1.5 list-decimal pl-4 text-xs text-[#4B5563] dark:text-[#9CA3AF]">
+            {entry.sources.map((src) => (
+              <li key={src.url}>
+                <a
+                  href={src.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#25B979] hover:underline dark:text-[#2AC984] break-all"
+                >
+                  {src.label}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+
+      {entry.methodNote && (
+        <section className="rounded-xl border border-[#E8ECF0] bg-[#F7F8FA] p-4 text-[11px] leading-relaxed text-[#6B7280] dark:border-[#24272C] dark:bg-[#101214] dark:text-[#9CA3AF]">
+          {entry.methodNote} {SITE.disambiguation}
+        </section>
+      )}
 
       <section className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <div className={cardSurface}>

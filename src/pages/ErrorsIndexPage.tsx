@@ -35,9 +35,26 @@ export const ErrorsIndexPage: React.FC = () => {
             className="group flex flex-col justify-between rounded-xl border border-[#E8ECF0] bg-white p-5 shadow-[0_2px_12px_rgba(15,23,42,0.04)] transition-all hover:border-[#2AC984]/50 dark:border-[#22252A] dark:bg-[#151719] dark:shadow-none"
           >
             <div className="space-y-2">
-              <span className="text-[10.5px] font-semibold uppercase tracking-wider text-[#25B979] dark:text-[#2AC984]">
-                {err.category}
-              </span>
+              <div className="flex items-center justify-between gap-2 text-[10.5px]">
+                <span className="font-semibold uppercase tracking-wider text-[#25B979] dark:text-[#2AC984]">
+                  {err.category}
+                </span>
+                <span
+                  className={`rounded px-2 py-0.5 font-mono ${
+                    err.status === 'verified'
+                      ? 'bg-[#2AC984]/10 text-[#10844D] dark:text-[#2AC984]'
+                      : err.status === 'partial'
+                      ? 'bg-[#3B82F6]/10 text-[#1D4ED8] dark:text-[#60A5FA]'
+                      : 'bg-[#F59E0B]/10 text-[#B45309] dark:text-[#FBBF24]'
+                  }`}
+                >
+                  {err.status === 'verified'
+                    ? 'Verified live'
+                    : err.status === 'partial'
+                    ? 'Partly verified'
+                    : 'Docs-based'}
+                </span>
+              </div>
               <h2 className="text-base font-bold text-[#111827] group-hover:text-[#25B979] dark:text-white dark:group-hover:text-[#2AC984]">
                 {err.title}
               </h2>

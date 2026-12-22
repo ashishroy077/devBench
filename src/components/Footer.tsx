@@ -11,41 +11,23 @@ export const Footer: React.FC = () => {
 
   return (
     <footer className="mt-auto shrink-0 border-t border-[#E8ECF0] bg-white px-4 py-4 text-xs text-[#8C95A6] sm:px-6 dark:border-[#22252A] dark:bg-[#151719] dark:text-[#7C8492]">
-      <div className="mx-auto max-w-[1440px] space-y-3">
+      <div className="mx-auto max-w-[1440px] space-y-2.5">
         <div className="flex flex-col items-center justify-between gap-2 text-center sm:flex-row sm:text-left">
-          <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
+          <div className="flex items-center gap-2 whitespace-nowrap">
             <span className="font-semibold text-[#111827] dark:text-white">
               © {SITE.year} {SITE.name}
             </span>
             <span className="text-[#CBD5E1] dark:text-[#2D3138]">·</span>
             <span className="inline-flex items-center gap-1.5">
               <span className="h-1.5 w-1.5 rounded-full bg-[#2AC984]" />
-              Tools 100% Client-Side
+              100% Client-Side Tools
             </span>
           </div>
 
           <nav
             aria-label="Footer navigation"
-            className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 sm:justify-end"
+            className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 sm:justify-end"
           >
-            <Link to="/compare" className="hover:text-[#25B979] dark:hover:text-[#2AC984] transition-colors">
-              Compare
-            </Link>
-            <Link to="/leaderboard" className="hover:text-[#25B979] dark:hover:text-[#2AC984] transition-colors">
-              Leaderboard
-            </Link>
-            <Link to="/tools" className="hover:text-[#25B979] dark:hover:text-[#2AC984] transition-colors">
-              Tools
-            </Link>
-            <Link to="/guides" className="hover:text-[#25B979] dark:hover:text-[#2AC984] transition-colors">
-              Guides
-            </Link>
-            <Link to="/errors" className="hover:text-[#25B979] dark:hover:text-[#2AC984] transition-colors">
-              Errors
-            </Link>
-            <Link to="/newsletter" className="hover:text-[#25B979] dark:hover:text-[#2AC984] transition-colors">
-              Newsletter
-            </Link>
             <Link to="/about" className="hover:text-[#25B979] dark:hover:text-[#2AC984] transition-colors">
               About
             </Link>
@@ -83,7 +65,7 @@ export const Footer: React.FC = () => {
           </nav>
         </div>
 
-        <p className="border-t border-[#F0F2F5] pt-2.5 text-center text-[11px] leading-relaxed text-[#6B7280] sm:text-left dark:border-[#22252A] dark:text-[#6B7280]">
+        <p className="border-t border-[#F0F2F5] pt-2 text-center text-[11px] leading-relaxed text-[#6B7280] sm:text-left dark:border-[#22252A] dark:text-[#6B7280]">
           {SITE.disambiguation}
         </p>
       </div>
