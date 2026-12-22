@@ -67,7 +67,7 @@ export const PrivacyPage: React.FC = () => {
             Cookies and advertising
           </h2>
           <p>
-            This site displays advertising through Google AdSense (<code className="font-mono">ca-pub-6854053246764410</code>). Google and its partners may use cookies to serve ads based on your visits to this and other websites. You can opt out of personalised advertising in your{' '}
+            This site displays advertising through Google AdSense. Google and its partners may use cookies to serve ads based on your visits to this and other websites. You can opt out of personalised advertising in your{' '}
             <a
               href="https://adssettings.google.com"
               target="_blank"

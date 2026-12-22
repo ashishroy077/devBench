@@ -45,7 +45,7 @@ const TRUST_PAGES = [
     <li><strong>Tool payloads:</strong> every formatter, validator, diff, JWT decoder, and regex tool under /tools runs 100% client-side in your browser. Payloads are never transmitted to a server.</li>
   </ul>
   <h2>Cookies and advertising (Google AdSense)</h2>
-  <p>This site displays advertising through Google AdSense (ca-pub-6854053246764410). Google and its partners may use cookies to serve ads based on your visits to this and other websites. You can opt out of personalised advertising in <a href="https://adssettings.google.com">Google Ads Settings</a>, and learn how Google uses data at <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a>.</p>
+  <p>This site displays advertising through Google AdSense. Google and its partners may use cookies to serve ads based on your visits to this and other websites. You can opt out of personalised advertising in <a href="https://adssettings.google.com">Google Ads Settings</a>, and learn how Google uses data at <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a>.</p>
   <p>Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites. Google's use of advertising cookies enables it and its partners to serve ads to you based on your visit to this site and/or other sites on the Internet.</p>
   <h2>Your choices</h2>
   <ul>
