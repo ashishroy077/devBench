@@ -6,6 +6,8 @@ import {
   Clock,
   FileCode2,
   FileDiff,
+  FileSliders,
+  Fingerprint,
   GitCompare,
   KeyRound,
   Regex,
@@ -38,5 +40,9 @@ export const ToolIcon: React.FC<{ id: Exclude<ToolId, 'home'>; className?: strin
       return <Binary className={className} />;
     case 'time-cron':
       return <Clock className={className} />;
+    case 'uuid':
+      return <Fingerprint className={className} />;
+    case 'config-gen':
+      return <FileSliders className={className} />;
   }
 };

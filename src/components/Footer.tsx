@@ -31,11 +31,17 @@ export const Footer: React.FC = () => {
             <Link to="/compare" className="hover:text-[#25B979] dark:hover:text-[#2AC984] transition-colors">
               Compare
             </Link>
+            <Link to="/leaderboard" className="hover:text-[#25B979] dark:hover:text-[#2AC984] transition-colors">
+              Leaderboard
+            </Link>
             <Link to="/tools" className="hover:text-[#25B979] dark:hover:text-[#2AC984] transition-colors">
               Tools
             </Link>
             <Link to="/guides" className="hover:text-[#25B979] dark:hover:text-[#2AC984] transition-colors">
               Guides
+            </Link>
+            <Link to="/errors" className="hover:text-[#25B979] dark:hover:text-[#2AC984] transition-colors">
+              Errors
             </Link>
             <Link to="/newsletter" className="hover:text-[#25B979] dark:hover:text-[#2AC984] transition-colors">
               Newsletter

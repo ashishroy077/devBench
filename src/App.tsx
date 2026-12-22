@@ -73,6 +73,21 @@ const CodecPage = lazy(() =>
 const TimeCronPage = lazy(() =>
   import('./pages/TimeCronPage').then((m) => ({ default: m.TimeCronPage }))
 );
+const UuidGeneratorPage = lazy(() =>
+  import('./pages/UuidGeneratorPage').then((m) => ({ default: m.UuidGeneratorPage }))
+);
+const ConfigGeneratorPage = lazy(() =>
+  import('./pages/ConfigGeneratorPage').then((m) => ({ default: m.ConfigGeneratorPage }))
+);
+const ErrorsIndexPage = lazy(() =>
+  import('./pages/ErrorsIndexPage').then((m) => ({ default: m.ErrorsIndexPage }))
+);
+const ErrorDetailPage = lazy(() =>
+  import('./pages/ErrorDetailPage').then((m) => ({ default: m.ErrorDetailPage }))
+);
+const LeaderboardPage = lazy(() =>
+  import('./pages/LeaderboardPage').then((m) => ({ default: m.LeaderboardPage }))
+);
 const PrivacyPage = lazy(() =>
   import('./pages/PrivacyPage').then((m) => ({ default: m.PrivacyPage }))
 );
@@ -108,6 +123,13 @@ export const App: React.FC = () => {
               <Route path="/tools/jwt-decoder" element={<JwtDecoderPage />} />
               <Route path="/tools/base64-url" element={<CodecPage />} />
               <Route path="/tools/time-cron" element={<TimeCronPage />} />
+              <Route path="/tools/uuid-generator" element={<UuidGeneratorPage />} />
+              <Route path="/tools/config-generator" element={<ConfigGeneratorPage />} />
+
+              {/* Error Fixes & Leaderboard */}
+              <Route path="/errors" element={<ErrorsIndexPage />} />
+              <Route path="/errors/:slug" element={<ErrorDetailPage />} />
+              <Route path="/leaderboard" element={<LeaderboardPage />} />
 
               {/* Legacy tool route redirects */}
               <Route path="/json" element={<Navigate to="/tools/json-formatter" replace />} />

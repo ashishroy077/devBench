@@ -109,6 +109,24 @@ export const TOOLS: ToolMeta[] = [
     keywords: ['epoch', 'unix', 'timestamp', 'date', 'iso', 'cron', 'schedule', 'time'],
     shortcut: '0',
   },
+  {
+    id: 'uuid',
+    path: '/tools/uuid-generator',
+    title: 'UUID Generator & Validator',
+    shortTitle: 'UUID Generator',
+    description: 'Generate bulk UUID v4 and time-ordered v7 identifiers locally with format toggles and instant validation.',
+    category: 'encoding',
+    keywords: ['uuid', 'guid', 'v4', 'v7', 'generate', 'random', 'validate', 'id', 'bulk'],
+  },
+  {
+    id: 'config-gen',
+    path: '/tools/config-generator',
+    title: 'Config Generators (.gitignore, Compose, nginx)',
+    shortTitle: 'Config Generator',
+    description: 'Generate ready-to-paste .gitignore, docker-compose.yml, and nginx.conf files 100% locally.',
+    category: 'utilities',
+    keywords: ['gitignore', 'docker-compose', 'compose', 'nginx', 'config', 'generator', 'template', 'spa'],
+  },
 ];
 
 export function getToolByPath(pathname: string): ToolMeta | undefined {

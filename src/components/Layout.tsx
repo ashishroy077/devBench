@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import {
+  AlertTriangle,
   BookOpen,
   Gauge,
   Home,
@@ -12,6 +13,7 @@ import {
   ShieldCheck,
   SlidersHorizontal,
   Sun,
+  Trophy,
   Wrench,
   X,
 } from 'lucide-react';
@@ -46,8 +48,10 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
   const BENCH_NAV = [
     { to: '/', label: 'Home', icon: Home, end: true },
     { to: '/compare', label: 'Compare', icon: Gauge, end: false },
+    { to: '/leaderboard', label: 'Leaderboard', icon: Trophy, end: false },
     { to: '/tools', label: 'Tools', icon: Wrench, end: false },
     { to: '/guides', label: 'Guides', icon: BookOpen, end: false },
+    { to: '/errors', label: 'Errors', icon: AlertTriangle, end: false },
     { to: '/newsletter', label: 'Newsletter', icon: Mail, end: false },
   ];
 
@@ -284,10 +288,10 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
               >
                 {[
                   { to: '/compare', label: 'Compare' },
+                  { to: '/leaderboard', label: 'Leaderboard' },
                   { to: '/tools', label: 'Tools' },
                   { to: '/guides', label: 'Guides' },
-                  { to: '/newsletter', label: 'Newsletter' },
-                  { to: '/about', label: 'About' },
+                  { to: '/errors', label: 'Errors' },
                 ].map((item) => (
                   <NavLink
                     key={item.to}

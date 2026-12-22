@@ -9,7 +9,9 @@ export type ToolId =
   | 'regex'
   | 'jwt'
   | 'codec'
-  | 'time-cron';
+  | 'time-cron'
+  | 'uuid'
+  | 'config-gen';
 
 export type ToolCategory = 'formatters' | 'compare' | 'testing' | 'encoding' | 'utilities';
 

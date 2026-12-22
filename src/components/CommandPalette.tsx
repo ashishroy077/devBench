@@ -1,9 +1,10 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { BookOpen, CornerDownLeft, Gauge, Home, Moon, Search, Sun } from 'lucide-react';
+import { AlertTriangle, BookOpen, CornerDownLeft, Gauge, Home, Moon, Search, Sun, Trophy } from 'lucide-react';
 import { TOOLS } from '../data/tools';
 import { COMPARISONS } from '../data/comparisons';
 import { GUIDES } from '../data/guides';
+import { ERROR_FIXES } from '../data/errors';
 import { usePreferences } from '../contexts/PreferencesContext';
 import { ToolIcon } from './ToolIcon';
 
@@ -80,9 +81,33 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose })
       },
     }));
 
+    const errorItems: PaletteItem[] = ERROR_FIXES.map((e) => ({
+      id: `err-${e.slug}`,
+      title: e.title,
+      subtitle: e.quickFix,
+      keywords: ['error', 'fix', e.slug, e.category],
+      icon: <AlertTriangle className="h-4 w-4" />,
+      action: () => {
+        navigate(`/errors/${e.slug}`);
+        onClose();
+      },
+    }));
+
     return [
+      {
+        id: 'action-leaderboard',
+        title: 'CLI Speed Benchmark Leaderboard',
+        subtitle: 'Verified real-machine medians across comparisons',
+        keywords: ['leaderboard', 'speed', 'benchmark', 'ranking'],
+        icon: <Trophy className="h-4 w-4" />,
+        action: () => {
+          navigate('/leaderboard');
+          onClose();
+        },
+      },
       ...comparisonItems,
       ...guideItems,
+      ...errorItems,
       ...toolItems,
       {
         id: 'action-home',

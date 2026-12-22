@@ -22,6 +22,14 @@
   <url><loc>https://devbench.cv/tools/jwt-decoder</loc></url>
   <url><loc>https://devbench.cv/tools/base64-url</loc></url>
   <url><loc>https://devbench.cv/tools/time-cron</loc></url>
+  <url><loc>https://devbench.cv/tools/uuid-generator</loc></url>
+  <url><loc>https://devbench.cv/tools/config-generator</loc></url>
+  <url><loc>https://devbench.cv/leaderboard</loc></url>
+  <url><loc>https://devbench.cv/errors</loc></url>
+  <url><loc>https://devbench.cv/errors/command-not-found</loc></url>
+  <url><loc>https://devbench.cv/errors/permission-denied</loc></url>
+  <url><loc>https://devbench.cv/errors/port-already-in-use</loc></url>
+  <url><loc>https://devbench.cv/errors/merge-conflict</loc></url>
   <url><loc>https://devbench.cv/guides</loc></url>
   <url><loc>https://devbench.cv/guides/jq-cheat-sheet</loc></url>
   <url><loc>https://devbench.cv/guides/git-cheat-sheet</loc></url>
