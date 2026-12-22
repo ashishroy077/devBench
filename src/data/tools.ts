@@ -11,7 +11,7 @@ export const CATEGORY_LABELS: Record<ToolCategory, string> = {
 export const TOOLS: ToolMeta[] = [
   {
     id: 'json',
-    path: '/json',
+    path: '/tools/json-formatter',
     title: 'JSON Formatter & Validator',
     shortTitle: 'JSON Formatter',
     description: 'Pretty-print, minify, sort keys, and inspect syntax errors with exact line/column pointers.',
@@ -21,7 +21,7 @@ export const TOOLS: ToolMeta[] = [
   },
   {
     id: 'yaml',
-    path: '/yaml',
+    path: '/tools/yaml-formatter',
     title: 'YAML Formatter & Validator',
     shortTitle: 'YAML Formatter',
     description: 'Validate YAML with error pointers, reformat indentation, preserve comments, and export JSON.',
@@ -31,7 +31,7 @@ export const TOOLS: ToolMeta[] = [
   },
   {
     id: 'convert',
-    path: '/convert',
+    path: '/tools/format-converter',
     title: 'JSON ↔ YAML ↔ CSV Converter',
     shortTitle: 'Format Converter',
     description: 'Convert seamlessly between JSON, YAML, and CSV locally with syntax validation.',
@@ -41,7 +41,7 @@ export const TOOLS: ToolMeta[] = [
   },
   {
     id: 'json-diff',
-    path: '/json-diff',
+    path: '/tools/json-diff',
     title: 'JSON Compare / Diff',
     shortTitle: 'JSON Diff',
     description: 'Side-by-side and inline structural JSON diff with ignore key order and copyable JSONPaths.',
@@ -51,7 +51,7 @@ export const TOOLS: ToolMeta[] = [
   },
   {
     id: 'yaml-diff',
-    path: '/yaml-diff',
+    path: '/tools/yaml-diff',
     title: 'YAML Compare / Diff',
     shortTitle: 'YAML Diff',
     description: 'Compare parsed YAML structures semantically or inspect raw line-by-line text differences.',
@@ -61,7 +61,7 @@ export const TOOLS: ToolMeta[] = [
   },
   {
     id: 'text-diff',
-    path: '/text-diff',
+    path: '/tools/text-diff',
     title: 'Text Compare / Diff Checker',
     shortTitle: 'Text Diff',
     description: 'Side-by-side and unified diff with line, word, or character granularity and whitespace/case toggles.',
@@ -71,7 +71,7 @@ export const TOOLS: ToolMeta[] = [
   },
   {
     id: 'regex',
-    path: '/regex',
+    path: '/tools/regex-tester',
     title: 'Regex Tester & Debugger',
     shortTitle: 'Regex Tester',
     description: 'Live match highlighting, capture group inspection, replace preview, quick reference, and ReDoS worker guard.',
@@ -81,7 +81,7 @@ export const TOOLS: ToolMeta[] = [
   },
   {
     id: 'jwt',
-    path: '/jwt',
+    path: '/tools/jwt-decoder',
     title: 'JWT Decoder & Inspector',
     shortTitle: 'JWT Decoder',
     description: 'Decode JWT headers, payloads, and expiration claims locally with optional HMAC signature verification.',
@@ -91,7 +91,7 @@ export const TOOLS: ToolMeta[] = [
   },
   {
     id: 'codec',
-    path: '/codec',
+    path: '/tools/base64-url',
     title: 'Base64 / URL / Escape Codec',
     shortTitle: 'Base64 & URL',
     description: 'Encode and decode Base64, URL query parameters, and escaped JSON strings offline.',
@@ -101,7 +101,7 @@ export const TOOLS: ToolMeta[] = [
   },
   {
     id: 'time-cron',
-    path: '/time-cron',
+    path: '/tools/time-cron',
     title: 'Timestamp & Cron Explainer',
     shortTitle: 'Time & Cron',
     description: 'Convert Unix epoch timestamps and explain cron expressions with next scheduled runs.',

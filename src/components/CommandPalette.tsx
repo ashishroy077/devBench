@@ -1,7 +1,9 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { CornerDownLeft, Home, Moon, Search, Sun } from 'lucide-react';
+import { BookOpen, CornerDownLeft, Gauge, Home, Moon, Search, Sun } from 'lucide-react';
 import { TOOLS } from '../data/tools';
+import { COMPARISONS } from '../data/comparisons';
+import { GUIDES } from '../data/guides';
 import { usePreferences } from '../contexts/PreferencesContext';
 import { ToolIcon } from './ToolIcon';
 
@@ -54,13 +56,39 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose })
       },
     }));
 
+    const comparisonItems: PaletteItem[] = COMPARISONS.map((c) => ({
+      id: `cmp-${c.slug}`,
+      title: c.title,
+      subtitle: `${c.category} · ${c.verdict.oneLiner}`,
+      keywords: ['compare', 'benchmark', c.toolA, c.toolB, c.category, c.slug],
+      icon: <Gauge className="h-4 w-4" />,
+      action: () => {
+        navigate(`/compare/${c.slug}`);
+        onClose();
+      },
+    }));
+
+    const guideItems: PaletteItem[] = GUIDES.map((g) => ({
+      id: `guide-${g.slug}`,
+      title: g.title,
+      subtitle: g.summary,
+      keywords: ['guide', 'cheat-sheet', g.slug, g.category],
+      icon: <BookOpen className="h-4 w-4" />,
+      action: () => {
+        navigate(`/guides/${g.slug}`);
+        onClose();
+      },
+    }));
+
     return [
+      ...comparisonItems,
+      ...guideItems,
       ...toolItems,
       {
         id: 'action-home',
-        title: 'Workbench Dashboard',
-        subtitle: 'Tool selector, activity sparkline, and quick inspector',
-        keywords: ['home', 'overview', 'dashboard', 'start'],
+        title: 'DevBench Home',
+        subtitle: 'Comparisons, free client-side tools, and newsletter',
+        keywords: ['home', 'overview', 'start'],
         icon: <Home className="h-4 w-4" />,
         action: () => {
           navigate('/');

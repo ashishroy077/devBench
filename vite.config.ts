@@ -13,7 +13,7 @@ function productionCspPlugin(): Plugin {
         "img-src 'self' data: blob: https://hits.sh https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://*.gstatic.com",
         "font-src 'self' data:",
         "worker-src 'self' blob:",
-        "frame-src 'self' https://*.doubleclick.net https://*.googlesyndication.com https://*.adtrafficquality.google https://www.google.com",
+        "frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com https://*.doubleclick.net https://*.googlesyndication.com https://*.adtrafficquality.google https://www.google.com",
         "connect-src 'self' https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google",
         "object-src 'none'",
         "base-uri 'self'",

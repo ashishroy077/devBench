@@ -1,11 +1,48 @@
 import React, { Suspense, lazy } from 'react';
-import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { PreferencesProvider } from './contexts/PreferencesContext';
 
 const HomePage = lazy(() =>
   import('./pages/HomePage').then((m) => ({ default: m.HomePage }))
 );
+const CompareIndexPage = lazy(() =>
+  import('./pages/CompareIndexPage').then((m) => ({ default: m.CompareIndexPage }))
+);
+const ComparisonDetailPage = lazy(() =>
+  import('./pages/ComparisonDetailPage').then((m) => ({ default: m.ComparisonDetailPage }))
+);
+const ToolsIndexPage = lazy(() =>
+  import('./pages/ToolsIndexPage').then((m) => ({ default: m.ToolsIndexPage }))
+);
+const GuidesIndexPage = lazy(() =>
+  import('./pages/GuidesIndexPage').then((m) => ({ default: m.GuidesIndexPage }))
+);
+const GuideDetailPage = lazy(() =>
+  import('./pages/GuideDetailPage').then((m) => ({ default: m.GuideDetailPage }))
+);
+const NewsletterPage = lazy(() =>
+  import('./pages/NewsletterPage').then((m) => ({ default: m.NewsletterPage }))
+);
+const AboutPage = lazy(() =>
+  import('./pages/AboutPage').then((m) => ({ default: m.AboutPage }))
+);
+const ContactPage = lazy(() =>
+  import('./pages/ContactPage').then((m) => ({ default: m.ContactPage }))
+);
+const MethodologyPage = lazy(() =>
+  import('./pages/MethodologyPage').then((m) => ({ default: m.MethodologyPage }))
+);
+const AffiliateDisclosurePage = lazy(() =>
+  import('./pages/AffiliateDisclosurePage').then((m) => ({ default: m.AffiliateDisclosurePage }))
+);
+const TermsPage = lazy(() =>
+  import('./pages/TermsPage').then((m) => ({ default: m.TermsPage }))
+);
+const NotFoundPage = lazy(() =>
+  import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage }))
+);
+
 const JsonFormatterPage = lazy(() =>
   import('./pages/JsonFormatterPage').then((m) => ({ default: m.JsonFormatterPage }))
 );
@@ -42,34 +79,65 @@ const PrivacyPage = lazy(() =>
 
 const RouteLoader: React.FC = () => (
   <div className="flex h-full items-center justify-center p-8 text-xs font-mono text-slate-500 dark:text-slate-400">
-    Loading tool...
+    Loading...
   </div>
 );
 
 export const App: React.FC = () => {
   return (
     <PreferencesProvider>
-      <HashRouter>
+      <BrowserRouter>
         <Layout>
           <Suspense fallback={<RouteLoader />}>
             <Routes>
               <Route path="/" element={<HomePage />} />
-              <Route path="/json" element={<JsonFormatterPage />} />
-              <Route path="/json-diff" element={<JsonDiffPage />} />
-              <Route path="/text-diff" element={<TextDiffPage />} />
-              <Route path="/yaml" element={<YamlFormatterPage />} />
-              <Route path="/yaml-diff" element={<YamlDiffPage />} />
-              <Route path="/regex" element={<RegexTesterPage />} />
-              <Route path="/convert" element={<ConverterPage />} />
-              <Route path="/jwt" element={<JwtDecoderPage />} />
-              <Route path="/codec" element={<CodecPage />} />
-              <Route path="/time-cron" element={<TimeCronPage />} />
+
+              {/* Comparisons */}
+              <Route path="/compare" element={<CompareIndexPage />} />
+              <Route path="/compare/:slug" element={<ComparisonDetailPage />} />
+
+              {/* Free Online Tools */}
+              <Route path="/tools" element={<ToolsIndexPage />} />
+              <Route path="/tools/json-formatter" element={<JsonFormatterPage />} />
+              <Route path="/tools/json-diff" element={<JsonDiffPage />} />
+              <Route path="/tools/text-diff" element={<TextDiffPage />} />
+              <Route path="/tools/yaml-formatter" element={<YamlFormatterPage />} />
+              <Route path="/tools/yaml-diff" element={<YamlDiffPage />} />
+              <Route path="/tools/regex-tester" element={<RegexTesterPage />} />
+              <Route path="/tools/format-converter" element={<ConverterPage />} />
+              <Route path="/tools/jwt-decoder" element={<JwtDecoderPage />} />
+              <Route path="/tools/base64-url" element={<CodecPage />} />
+              <Route path="/tools/time-cron" element={<TimeCronPage />} />
+
+              {/* Legacy tool route redirects */}
+              <Route path="/json" element={<Navigate to="/tools/json-formatter" replace />} />
+              <Route path="/json-diff" element={<Navigate to="/tools/json-diff" replace />} />
+              <Route path="/text-diff" element={<Navigate to="/tools/text-diff" replace />} />
+              <Route path="/yaml" element={<Navigate to="/tools/yaml-formatter" replace />} />
+              <Route path="/yaml-diff" element={<Navigate to="/tools/yaml-diff" replace />} />
+              <Route path="/regex" element={<Navigate to="/tools/regex-tester" replace />} />
+              <Route path="/convert" element={<Navigate to="/tools/format-converter" replace />} />
+              <Route path="/jwt" element={<Navigate to="/tools/jwt-decoder" replace />} />
+              <Route path="/codec" element={<Navigate to="/tools/base64-url" replace />} />
+              <Route path="/time-cron" element={<Navigate to="/tools/time-cron" replace />} />
+
+              {/* Guides & Editorial */}
+              <Route path="/guides" element={<GuidesIndexPage />} />
+              <Route path="/guides/:slug" element={<GuideDetailPage />} />
+              <Route path="/newsletter" element={<NewsletterPage />} />
+              <Route path="/about" element={<AboutPage />} />
+              <Route path="/contact" element={<ContactPage />} />
+              <Route path="/methodology" element={<MethodologyPage />} />
+              <Route path="/affiliate-disclosure" element={<AffiliateDisclosurePage />} />
               <Route path="/privacy" element={<PrivacyPage />} />
-              <Route path="*" element={<Navigate to="/" replace />} />
+              <Route path="/terms" element={<TermsPage />} />
+
+              {/* 404 with Search */}
+              <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </Suspense>
         </Layout>
-      </HashRouter>
+      </BrowserRouter>
     </PreferencesProvider>
   );
 };

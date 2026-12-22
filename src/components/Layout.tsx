@@ -1,13 +1,18 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import {
+  BookOpen,
+  Gauge,
   Home,
+  Info,
+  Mail,
   Menu,
   Moon,
   Search,
   ShieldCheck,
   SlidersHorizontal,
   Sun,
+  Wrench,
   X,
 } from 'lucide-react';
 import { TOOLS, getToolByPath } from '../data/tools';
@@ -36,6 +41,15 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
   const settingsRef = useRef<HTMLDivElement | null>(null);
 
   const activeTool = getToolByPath(location.pathname);
+  const isToolsSection = location.pathname.startsWith('/tools');
+
+  const BENCH_NAV = [
+    { to: '/', label: 'Home', icon: Home, end: true },
+    { to: '/compare', label: 'Compare', icon: Gauge, end: false },
+    { to: '/tools', label: 'Tools', icon: Wrench, end: false },
+    { to: '/guides', label: 'Guides', icon: BookOpen, end: false },
+    { to: '/newsletter', label: 'Newsletter', icon: Mail, end: false },
+  ];
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -87,59 +101,110 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
         )}
       </NavLink>
 
-      {/* Home Button */}
-      <div className="w-full px-2.5 mb-3">
-        <NavLink
-          to="/"
-          end
-          onClick={() => setMobileNavOpen(false)}
-          title="Workbench Dashboard"
-          className={({ isActive }) =>
-            `flex items-center ${isMobile ? 'justify-start gap-3 px-3' : 'justify-center'} h-9 w-full rounded-lg transition-all ${
-              isActive
-                ? 'bg-emerald-gradient text-white shadow-emerald-glow'
-                : 'text-[#8C95A6] hover:bg-[#F3F5F8] hover:text-[#111827] dark:text-[#7C8492] dark:hover:bg-[#1E2024] dark:hover:text-white'
-            }`
-          }
-        >
-          <Home className="h-4 w-4 shrink-0" />
-          {isMobile && <span className="text-xs font-medium">Dashboard</span>}
-        </NavLink>
+      {/* Primary Publication Navigation */}
+      <div className="w-full px-2.5 mb-3 space-y-1.5">
+        <div className="text-center text-[9px] font-semibold uppercase tracking-widest text-[#9CA3AF] dark:text-[#555C68]">
+          Bench
+        </div>
+        <nav className="space-y-1" aria-label="Section navigation">
+          {BENCH_NAV.map((item) => {
+            const Icon = item.icon;
+            return (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.end}
+                onClick={() => setMobileNavOpen(false)}
+                title={item.label}
+                className={({ isActive }) =>
+                  `flex items-center ${isMobile ? 'justify-start gap-3 px-3' : 'justify-center'} h-9 w-full rounded-lg transition-all ${
+                    isActive
+                      ? 'bg-emerald-gradient text-white shadow-emerald-glow'
+                      : 'text-[#8C95A6] hover:bg-[#F3F5F8] hover:text-[#111827] dark:text-[#7C8492] dark:hover:bg-[#1E2024] dark:hover:text-white'
+                  }`
+                }
+              >
+                <Icon className="h-4 w-4 shrink-0" />
+                {isMobile && <span className="text-xs font-medium">{item.label}</span>}
+              </NavLink>
+            );
+          })}
+        </nav>
       </div>
 
-      {/* Categorized Icon Groups */}
-      <nav className="flex-1 w-full overflow-y-auto px-2.5 space-y-4" aria-label="Tool navigation">
-        {RAIL_GROUPS.map((group) => {
-          const items = TOOLS.filter((t) => t.category === group.category);
-          return (
-            <div key={group.category} className="space-y-1.5">
-              <div className="text-center text-[9px] font-semibold uppercase tracking-widest text-[#9CA3AF] dark:text-[#555C68]">
-                {group.label}
+      <div className="w-8 h-px bg-[#E8ECF0] dark:bg-[#22252A] mb-3 shrink-0" aria-hidden="true" />
+
+      {/* Contextual Rail Body: Full tool icons inside /tools, subtle editorial links elsewhere */}
+      {isToolsSection || isMobile ? (
+        <nav className="flex-1 w-full overflow-y-auto px-2.5 space-y-4" aria-label="Tool navigation">
+          {RAIL_GROUPS.map((group) => {
+            const items = TOOLS.filter((t) => t.category === group.category);
+            return (
+              <div key={group.category} className="space-y-1.5">
+                <div className="text-center text-[9px] font-semibold uppercase tracking-widest text-[#9CA3AF] dark:text-[#555C68]">
+                  {group.label}
+                </div>
+                <div className="space-y-1">
+                  {items.map((tool) => (
+                    <NavLink
+                      key={tool.id}
+                      to={tool.path}
+                      onClick={() => setMobileNavOpen(false)}
+                      title={`${tool.title} (Alt+${tool.shortcut})`}
+                      className={({ isActive }) =>
+                        `flex items-center ${isMobile ? 'justify-start gap-3 px-3' : 'justify-center'} h-9 w-full rounded-lg transition-all ${
+                          isActive
+                            ? 'bg-emerald-gradient text-white shadow-emerald-glow'
+                            : 'text-[#8C95A6] hover:bg-[#F3F5F8] hover:text-[#111827] dark:text-[#7C8492] dark:hover:bg-[#1E2024] dark:hover:text-white'
+                        }`
+                      }
+                    >
+                      <ToolIcon id={tool.id} className="h-4 w-4 shrink-0" />
+                      {isMobile && <span className="text-xs font-medium">{tool.shortTitle}</span>}
+                    </NavLink>
+                  ))}
+                </div>
               </div>
-              <div className="space-y-1">
-                {items.map((tool) => (
-                  <NavLink
-                    key={tool.id}
-                    to={tool.path}
-                    onClick={() => setMobileNavOpen(false)}
-                    title={`${tool.title} (Alt+${tool.shortcut})`}
-                    className={({ isActive }) =>
-                      `flex items-center ${isMobile ? 'justify-start gap-3 px-3' : 'justify-center'} h-9 w-full rounded-lg transition-all ${
-                        isActive
-                          ? 'bg-emerald-gradient text-white shadow-emerald-glow'
-                          : 'text-[#8C95A6] hover:bg-[#F3F5F8] hover:text-[#111827] dark:text-[#7C8492] dark:hover:bg-[#1E2024] dark:hover:text-white'
-                      }`
-                    }
-                  >
-                    <ToolIcon id={tool.id} className="h-4 w-4 shrink-0" />
-                    {isMobile && <span className="text-xs font-medium">{tool.shortTitle}</span>}
-                  </NavLink>
-                ))}
-              </div>
+            );
+          })}
+        </nav>
+      ) : (
+        <div className="flex-1 w-full px-2.5 flex flex-col items-center">
+          <div className="space-y-1.5 w-full">
+            <div className="text-center text-[9px] font-semibold uppercase tracking-widest text-[#9CA3AF] dark:text-[#555C68]">
+              Info
             </div>
-          );
-        })}
-      </nav>
+            <NavLink
+              to="/about"
+              onClick={() => setMobileNavOpen(false)}
+              title="About DevBench"
+              className={({ isActive }) =>
+                `flex items-center justify-center h-9 w-full rounded-lg transition-all ${
+                  isActive
+                    ? 'bg-emerald-gradient text-white shadow-emerald-glow'
+                    : 'text-[#8C95A6] hover:bg-[#F3F5F8] hover:text-[#111827] dark:text-[#7C8492] dark:hover:bg-[#1E2024] dark:hover:text-white'
+                }`
+              }
+            >
+              <Info className="h-4 w-4 shrink-0" />
+            </NavLink>
+            <NavLink
+              to="/methodology"
+              onClick={() => setMobileNavOpen(false)}
+              title="Benchmark Methodology"
+              className={({ isActive }) =>
+                `flex items-center justify-center h-9 w-full rounded-lg transition-all ${
+                  isActive
+                    ? 'bg-emerald-gradient text-white shadow-emerald-glow'
+                    : 'text-[#8C95A6] hover:bg-[#F3F5F8] hover:text-[#111827] dark:text-[#7C8492] dark:hover:bg-[#1E2024] dark:hover:text-white'
+                }`
+              }
+            >
+              <SlidersHorizontal className="h-4 w-4 shrink-0" />
+            </NavLink>
+          </div>
+        </div>
+      )}
 
       {/* Privacy & Local-Only Status Indicator */}
       <NavLink
@@ -193,43 +258,65 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
       <div className="flex flex-1 flex-col min-w-0 overflow-hidden">
         {/* Clean Dribbble-style Top Bar */}
         <header className="flex h-14 shrink-0 items-center justify-between gap-3 sm:gap-4 border-b border-[#E8ECF0] bg-white px-4 sm:px-6 dark:border-[#22252A] dark:bg-[#151719]">
-          <div className="flex items-center gap-2.5 sm:gap-3.5 flex-1 min-w-0">
-            <button
-              type="button"
-              onClick={() => setMobileNavOpen(true)}
-              className="lg:hidden rounded-lg p-1.5 text-[#8C95A6] hover:bg-[#F3F5F8] dark:hover:bg-[#1E2024]"
-              aria-label="Open navigation menu"
-            >
-              <Menu className="h-4 w-4" />
-            </button>
+            <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
+              <button
+                type="button"
+                onClick={() => setMobileNavOpen(true)}
+                className="lg:hidden rounded-lg p-1.5 text-[#8C95A6] hover:bg-[#F3F5F8] dark:hover:bg-[#1E2024]"
+                aria-label="Open navigation menu"
+              >
+                <Menu className="h-4 w-4" />
+              </button>
 
-            <NavLink
-              to="/"
-              className="flex items-center gap-1.5 shrink-0 group"
-              title="devBench — Developer Workbench"
-            >
-              <span className="text-[15px] sm:text-base font-bold tracking-tight text-[#111827] dark:text-white transition-colors">
-                dev<span className="text-[#2AC984]">Bench</span>
-              </span>
-            </NavLink>
+              <NavLink
+                to="/"
+                className="flex items-center gap-1.5 shrink-0 group"
+                title="DevBench — Developer Tool Benchmarks & Free Tools"
+              >
+                <span className="text-[15px] sm:text-base font-bold tracking-tight text-[#111827] dark:text-white transition-colors">
+                  dev<span className="text-[#2AC984]">Bench</span>
+                </span>
+              </NavLink>
 
-            <span
-              className="hidden sm:block h-4 w-px bg-[#E8ECF0] dark:bg-[#24272C] shrink-0"
-              aria-hidden="true"
-            />
+              <nav
+                aria-label="Primary navigation"
+                className="hidden md:flex items-center gap-1 pl-2 text-xs font-medium"
+              >
+                {[
+                  { to: '/compare', label: 'Compare' },
+                  { to: '/tools', label: 'Tools' },
+                  { to: '/guides', label: 'Guides' },
+                  { to: '/newsletter', label: 'Newsletter' },
+                  { to: '/about', label: 'About' },
+                ].map((item) => (
+                  <NavLink
+                    key={item.to}
+                    to={item.to}
+                    className={({ isActive }) =>
+                      `rounded-lg px-2.5 py-1.5 transition-colors ${
+                        isActive
+                          ? 'bg-[#2AC984]/10 text-[#10844D] dark:text-[#2AC984] font-semibold'
+                          : 'text-[#6B7280] hover:bg-[#F7F8FA] hover:text-[#111827] dark:text-[#9CA3AF] dark:hover:bg-[#1C1E22] dark:hover:text-white'
+                      }`
+                    }
+                  >
+                    {item.label}
+                  </NavLink>
+                ))}
+              </nav>
 
-            <button
-              type="button"
-              onClick={() => setPaletteOpen(true)}
-              className="flex items-center gap-2 rounded-lg bg-[#F7F8FA] px-3 sm:px-3.5 py-2 text-xs text-[#8C95A6] hover:text-[#111827] dark:bg-[#1C1E22] dark:text-[#7C8492] dark:hover:text-white transition-colors flex-1 max-w-md min-w-0 border border-transparent focus:border-[#2AC984]/40"
-            >
-              <Search className="h-3.5 w-3.5 shrink-0" />
-              <span className="flex-1 text-left truncate">Search tools, diffs, regex...</span>
-              <kbd className="hidden sm:inline-block rounded bg-white px-1.5 py-0.5 font-mono text-[10px] text-[#8C95A6] shadow-sm dark:bg-[#151719] dark:text-[#7C8492]">
-                ⌘K
-              </kbd>
-            </button>
-          </div>
+              <button
+                type="button"
+                onClick={() => setPaletteOpen(true)}
+                className="flex items-center gap-2 rounded-lg bg-[#F7F8FA] px-3 sm:px-3.5 py-2 text-xs text-[#8C95A6] hover:text-[#111827] dark:bg-[#1C1E22] dark:text-[#7C8492] dark:hover:text-white transition-colors flex-1 max-w-xs min-w-0 border border-transparent focus:border-[#2AC984]/40"
+              >
+                <Search className="h-3.5 w-3.5 shrink-0" />
+                <span className="flex-1 text-left truncate">Search benchmarks, tools...</span>
+                <kbd className="hidden sm:inline-block rounded bg-white px-1.5 py-0.5 font-mono text-[10px] text-[#8C95A6] shadow-sm dark:bg-[#151719] dark:text-[#7C8492]">
+                  ⌘K
+                </kbd>
+              </button>
+            </div>
 
           <div className="flex items-center gap-2.5">
             {/* Active Context Badge */}
