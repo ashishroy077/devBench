@@ -6,83 +6,99 @@ DevBench (devbench.cv) is an independent developer-tools publication. Not affili
 
 ## Benchmarks & Comparisons
 
-- [CLI Speed Benchmark Leaderboard](https://devbench.cv/leaderboard): Deduplicated real-machine median timings across 12 task pairs, updated monthly, with exact reproducible commands and honest caveats.
-- [All Comparisons](https://devbench.cv/compare): Index of head-to-head developer tool comparisons.
-- [ripgrep vs grep](https://devbench.cv/compare/ripgrep-vs-grep): Verified 5,000-file benchmark (grep 71.9–90 ms vs ripgrep 74–103 ms on flat plain text) and why ripgrep still wins daily repo searches.
-- [fd vs find](https://devbench.cv/compare/fd-vs-find): Verified 20,003-file warm-cache benchmark on Ubuntu 24.04.5 LTS.
-- [uv vs pip](https://devbench.cv/compare/uv-vs-pip): Workflow consolidation, locking (`uv pip compile` vs `pip freeze`), and migration.
-- [fzf vs Ctrl-R](https://devbench.cv/compare/fzf-vs-ctrl-r): Fuzzy history search vs built-in readline reverse-i-search.
-- [zoxide vs cd vs autojump](https://devbench.cv/compare/zoxide-vs-cd): Frecency directory jumping, `zi`, and autojump history import.
-- [bat vs cat](https://devbench.cv/compare/bat-vs-cat): Syntax-highlighted viewing vs byte-safe piping.
-- [eza vs ls](https://devbench.cv/compare/eza-vs-ls): Git-aware listings, built-in `--tree`, and Nerd Font considerations.
-- [GitHub Copilot CLI vs Claude Code](https://devbench.cv/compare/copilot-cli-vs-claude-code): Product comparison (pricing, metering, headless mode, sources) — not a model leaderboard.
-- [delta vs git diff](https://devbench.cv/compare/delta-vs-git-diff): Syntax-highlighting git pager setup and baseline git timings.
+- [CLI Speed Benchmark Leaderboard](https://devbench.cv/leaderboard)
+- [All Comparisons](https://devbench.cv/compare)
+- [ripgrep vs grep: grep won our raw-speed test. Use ripgrep anyway.](https://devbench.cv/compare/ripgrep-vs-grep): Tested on a 5,000-file, 40 MB synthetic corpus across 50 directories — seven runs per command, median reported, identical result counts…
+- [uv vs pip: pip is fine for one package. uv wins when the environment is the project.](https://devbench.cv/compare/uv-vs-pip): pip is fine for one package. uv wins when creating the environment, resolving dependencies, and locking them are one workflow instead of…
+- [fzf vs Ctrl-R: the built-in search is enough — until you can't remember the exact words.](https://devbench.cv/compare/fzf-vs-ctrl-r): This is not really fzf against Ctrl-R. fzf's shell integration replaces what Ctrl-R does, turning a one-line substring search into a…
+- [zoxide vs cd vs autojump: keep cd in scripts, let zoxide drive your terminal, retire autojump gently.](https://devbench.cv/compare/zoxide-vs-cd): Interactively, install zoxide: it learns the directories you use and jumps to them from a fragment. cd remains right in scripts and…
+- [fd vs find: fd Is Nicer to Type, find Is Still the One You Can Rely On Everywhere](https://devbench.cv/compare/fd-vs-find): Tested on a synthetic corpus of 20,003 files across 200 directories (warm cache, median of 11 runs; 7 for batched exec), with identical…
+- [bat vs cat: bat Is a Better Way to Look at Files, cat Is Still the Right Way to Move Them](https://devbench.cv/compare/bat-vs-cat): bat is not really a cat replacement; it is a file viewer that happens to print files. For a human reading code in a terminal,…
+- [eza vs ls: eza Is Prettier and Smarter About Git, ls Is the One That Is Always There](https://devbench.cv/compare/eza-vs-ls): eza is the directory listing most developers wish ls had become: meaningful colour, a git-status column, a built-in tree view, and sane…
+- [Copilot CLI vs Claude Code: Copilot wins on price and GitHub, Claude Code wins as a focused terminal agent](https://devbench.cv/compare/copilot-cli-vs-claude-code): This is a product comparison, not a model benchmark: we ran no coding task set and invent no scores or speed numbers.
+- [delta vs git diff: keep git diff, add delta as its pager — if you read diffs in a terminal](https://devbench.cv/compare/delta-vs-git-diff): This is not really "delta or git diff." Delta does not compute diffs; git still does that. Delta is a syntax-highlighting pager that…
 
 ## Cheat-Sheets & Guides
 
-- [All Guides](https://devbench.cv/guides): Practical copy-paste CLI cheat-sheets.
-- [jq cheat sheet](https://devbench.cv/guides/jq-cheat-sheet): 15 filters verified live on jq-1.7.
-- [Git cheat sheet](https://devbench.cv/guides/git-cheat-sheet): Everyday commands verified live on git 2.43.0.
-- [tmux cheat sheet](https://devbench.cv/guides/tmux-cheat-sheet): Sessions, windows, and panes verified live on tmux 3.4.
-- [Vim cheat sheet](https://devbench.cv/guides/vim-cheat-sheet): Modes, motions, text objects, and starter `.vimrc`.
-- [Docker cheat sheet](https://devbench.cv/guides/docker-cheat-sheet): Containers, images, Dockerfile, and Compose v2.
-- [kubectl cheat sheet](https://devbench.cv/guides/kubectl-cheat-sheet): Contexts, pods, logs, apply/diff, and rollouts.
-- [SSH cheat sheet](https://devbench.cv/guides/ssh-cheat-sheet): Ed25519 keys, `~/.ssh/config`, and tunnels verified on OpenSSH 9.6p1.
-- [Regex cheat sheet](https://devbench.cv/guides/regex-cheat-sheet): Log patterns verified live on GNU grep 3.11 `-P`.
-- [curl cheat sheet](https://devbench.cv/guides/curl-cheat-sheet): 15 API and download commands verified live on curl 8.5.0.
-- [systemd cheat sheet](https://devbench.cv/guides/systemd-cheat-sheet): `systemctl`, `journalctl`, and timers verified on systemd 255.
-- [ffmpeg cheat sheet](https://devbench.cv/guides/ffmpeg-cheat-sheet): 15 video/audio commands verified live on ffmpeg 9.1.
+- [All Guides](https://devbench.cv/guides)
+- [jq cheat sheet: the 15 filters that cover most JSON work, verified live](https://devbench.cv/guides/jq-cheat-sheet): jq is a command-line JSON processor: you give it a filter in single quotes, it prints what the filter picks out. Every command below was…
+- [Git cheat sheet: the everyday commands, verified live](https://devbench.cv/guides/git-cheat-sheet): Git tracks snapshots of a project folder across three places: the working tree (files now), the staging area (what the next commit…
+- [tmux cheat sheet: sessions, windows and panes, verified live](https://devbench.cv/guides/tmux-cheat-sheet): tmux is a terminal multiplexer: one terminal window holds many shells, organised as sessions (a project), windows (tabs inside a session)…
+- [Vim cheat sheet: modes, motions and the commands that cover most editing](https://devbench.cv/guides/vim-cheat-sheet): Vim is modal. In Normal mode keys are commands; in Insert mode keys type text. You live in Normal mode, dip into Insert to type, and press…
+- [Docker cheat sheet: containers, images and Compose, from the official docs](https://devbench.cv/guides/docker-cheat-sheet): Docker packages an app and its dependencies into an image (read-only template) and runs instances as containers (isolated processes).…
+- [kubectl cheat sheet: the commands that cover most cluster work](https://devbench.cv/guides/kubectl-cheat-sheet): kubectl reads a kubeconfig file (usually ~/.kube/config) and follows one grammar — kubectl <verb> <resource> [name] [flags]. Two flags…
+- [SSH cheat sheet: keys, config and tunnels, verified live](https://devbench.cv/guides/ssh-cheat-sheet): Generate one Ed25519 key, copy the public half to each server, give each server a short name in ~/.ssh/config, and from then on ssh prod…
+- [Regex cheat sheet: the patterns that cover most log work, verified live](https://devbench.cv/guides/regex-cheat-sheet): A regular expression describes a text pattern — "an email", "a 5xx status", "the same word twice". This page standardises on grep -P…
+- [curl cheat sheet: the 15 commands that cover most API and download work, verified live](https://devbench.cv/guides/curl-cheat-sheet): curl transfers data to and from a URL from the command line. Every command below was verified live against a throwaway echo server on…
+- [systemd cheat sheet: the 15 commands that cover most service work, verified live](https://devbench.cv/guides/systemd-cheat-sheet): systemd is the init system and service manager on most Linux distributions: systemctl controls services, journalctl reads logs. Reading…
+- [ffmpeg cheat sheet: the 15 commands that cover most video work, verified live](https://devbench.cv/guides/ffmpeg-cheat-sheet): ffmpeg converts, trims, resizes, and extracts from audio/video files; ffprobe inspects them. Mental model: stream copy (-c copy) is…
 
 ## GitHub Repo Explainers
 
-- [All Repo Explainers](https://devbench.cv/repos): Plain-English explainers for popular developer GitHub repositories — what each does, who should skip it, 5-step setup, and honest limits.
-- [Repo of the Week Archive](https://devbench.cv/repos/repo-of-the-week): Weekly editorial picks, newest first, starting with uv (Week of 22 Dec 2026).
-- [ripgrep (BurntSushi/ripgrep)](https://devbench.cv/repos/ripgrep): Fast code search that respects `.gitignore`. Verified live (ripgrep 14.1.0).
-- [fd (sharkdp/fd)](https://devbench.cv/repos/fd): Simpler file finder with smart defaults. Verified live (fd 9.0.0).
-- [fzf (junegunn/fzf)](https://devbench.cv/repos/fzf): General-purpose command-line fuzzy finder. Docs-based.
-- [bat (sharkdp/bat)](https://devbench.cv/repos/bat): Syntax-highlighted file viewer with git markers. Docs-based.
-- [eza (eza-community/eza)](https://devbench.cv/repos/eza): Maintained fork of exa with git-aware listings and built-in `--tree`. Docs-based.
-- [zoxide (ajeetdsouza/zoxide)](https://devbench.cv/repos/zoxide): Smarter `cd` using frecency ranking. Docs-based.
-- [delta (dandavison/delta)](https://devbench.cv/repos/delta): Syntax-highlighting pager for `git diff`. Docs-based.
-- [lazygit (jesseduffield/lazygit)](https://devbench.cv/repos/lazygit): Terminal UI for staging hunks, rebasing, and resolving conflicts. Docs-based.
-- [jq (jqlang/jq)](https://devbench.cv/repos/jq): Command-line JSON processor. Verified live (jq-1.7).
-- [uv (astral-sh/uv)](https://devbench.cv/repos/uv): Fast Rust-based Python package and project manager. Docs-based.
-
-## Error Fixes
-
-- [All Error Fixes](https://devbench.cv/errors): Answer-first diagnostics for common terminal, Git, Python, Docker, and Kubernetes errors.
-- [command not found](https://devbench.cv/errors/command-not-found)
-- [Permission denied](https://devbench.cv/errors/permission-denied)
-- [Port already in use (EADDRINUSE)](https://devbench.cv/errors/port-already-in-use)
-- [Git merge conflict](https://devbench.cv/errors/git-merge-conflict)
-- [SSH Permission denied (publickey)](https://devbench.cv/errors/ssh-permission-denied-publickey)
-- [Python ModuleNotFoundError](https://devbench.cv/errors/python-modulenotfounderror)
-- [Docker daemon not running](https://devbench.cv/errors/docker-daemon-not-running)
-- [Git local changes would be overwritten](https://devbench.cv/errors/git-local-changes-overwritten)
-- [No space left on device (ENOSPC)](https://devbench.cv/errors/no-space-left-on-device)
-- [Kubernetes CrashLoopBackOff](https://devbench.cv/errors/kubectl-crashloopbackoff)
-
-## Free Client-Side Developer Tools
-
-- [All Tools](https://devbench.cv/tools): Every tool runs 100% locally in your browser.
-- [JSON Formatter & Validator](https://devbench.cv/tools/json-formatter)
-- [YAML Formatter & Validator](https://devbench.cv/tools/yaml-formatter)
-- [JSON / YAML / CSV Converter](https://devbench.cv/tools/format-converter)
-- [JSON Compare / Diff](https://devbench.cv/tools/json-diff)
-- [YAML Compare / Diff](https://devbench.cv/tools/yaml-diff)
-- [Text Compare / Diff](https://devbench.cv/tools/text-diff)
-- [Regex Tester & Debugger](https://devbench.cv/tools/regex-tester)
-- [JWT Decoder & Inspector](https://devbench.cv/tools/jwt-decoder)
-- [Base64 / URL / Escape Codec](https://devbench.cv/tools/base64-url)
-- [Timestamp & Cron Explainer](https://devbench.cv/tools/time-cron)
-- [UUID Generator & Validator](https://devbench.cv/tools/uuid-generator)
-- [Config Generators (.gitignore, compose.yaml, nginx.conf)](https://devbench.cv/tools/config-generator)
-- [QR Code & Barcode Generator](https://devbench.cv/tools/qr-barcode-generator): Generate QR codes (URL, text, WiFi, vCard, email, SMS, phone) and barcodes (Code 128, EAN-13, UPC-A, Code 39, ITF-14) 100% locally with PNG/SVG download.
+- [All Repo Explainers](https://devbench.cv/repos)
+- [Repo of the Week Archive](https://devbench.cv/repos/repo-of-the-week)
+- [ripgrep (rg) (BurntSushi/ripgrep) ★71,248](https://devbench.cv/repos/ripgrep): Searches every file in a folder for a word or pattern, respecting .gitignore.
+- [fd (sharkdp/fd) ★45,521](https://devbench.cv/repos/fd): Finds files and directories using short syntax, skipping hidden and gitignored paths.
+- [fzf (junegunn/fzf) ★85,031](https://devbench.cv/repos/fzf): Type a few letters in any order to pick from history, files, branches, or any piped list.
+- [bat (sharkdp/bat) ★61,928](https://devbench.cv/repos/bat): cat with syntax highlighting, line numbers, paging, and git change markers.
+- [eza (eza-community/eza) ★24,383](https://devbench.cv/repos/eza): Modern ls with colours, icons, git status, and tree view; maintained fork of exa.
+- [zoxide (ajeetdsouza/zoxide) ★41,198](https://devbench.cv/repos/zoxide): Smarter cd that remembers folders you visit and jumps by partial name.
+- [delta (git-delta) (dandavison/delta) ★33,130](https://devbench.cv/repos/delta): Syntax-highlighting git pager with word-level emphasis, line numbers, and side-by-side view.
+- [lazygit (jesseduffield/lazygit) ★84,599](https://devbench.cv/repos/lazygit): Keyboard-driven terminal UI for git: stage lines, rebase, cherry-pick without memorising commands.
+- [jq (jqlang/jq) ★36,640](https://devbench.cv/repos/jq): Slice, filter, and reshape JSON from APIs, logs, and files straight from the terminal.
+- [uv (astral-sh/uv) ★93,627](https://devbench.cv/repos/uv): One fast tool for Python packages, environments, lockfiles, and Python versions.
 
 ## Articles
 
-- [All Articles](https://devbench.cv/articles): Evergreen explainers and hands-on tech news, every article with a demo actually run.
-- [The Year 2038 problem](https://devbench.cv/articles/year-2038-problem): 2147483647 + 1 wraps to 1901; verified overflow demo, who breaks (MySQL TIMESTAMP, embedded, 32-bit), stack checks.
+- [All Articles](https://devbench.cv/articles)
+- [The Year 2038 problem: 2147483647 + 1 = 1901?](https://devbench.cv/articles/year-2038-problem): Explainers. Unix time counts seconds since 1 January 1970. Store that count in a signed 32-bit integer and it runs out on 19 January 2038…
+- [Why 0.1 + 0.2 ≠ 0.3 in JavaScript and Python](https://devbench.cv/articles/why-0-1-plus-0-2-is-not-0-3): Explainers. Type 0.1 + 0.2 into JavaScript or Python and you get 0.30000000000000004, and 0.1 + 0.2 === 0.3 is false. This is IEEE 754…
+- [Claude Code 2.1.354: Opus 5.6 is now the default — what to check](https://devbench.cv/articles/claude-code-2-1-354-defaults): Hands-on news. Claude Code 2.1.354, released 21 December 2026, adds Claude Opus 5.6 (claude-opus-5-6, $4/$20 per million tokens) and…
+- [Null vs undefined vs empty: three different kinds of nothing](https://devbench.cv/articles/null-vs-undefined-vs-empty): Explainers. APIs return null, missing keys, empty strings and empty arrays interchangeably in casual code, then a consumer crashes three…
+- [Your password hash is not encryption](https://devbench.cv/articles/hashing-vs-encryption-passwords): Explainers. If a database leaks, attackers guess passwords offline at billions per second against fast hashes. Salted slow hashing…
+- [It's always DNS: tracing a lookup with dig](https://devbench.cv/articles/dns-how-it-works-dig): Explainers. A name lookup walks root → TLD → authoritative servers, then caches at every layer for the record's TTL. Understanding that…
+- [HTTP status codes that lie: 429 vs 503 and retry rules](https://devbench.cv/articles/http-status-codes-retry): Explainers. Status codes are a contract for clients and load balancers. Misusing them breaks retries, monitoring, and every SDK your users…
+- [Git is not GitHub: what .git actually stores](https://devbench.cv/articles/what-git-actually-stores): Explainers. Every file version is a blob named by its hash; a tree maps names to blobs; a commit points to a tree and its parents. Nothing…
+- [Why Docker images are huge (and layers lie)](https://devbench.cv/articles/docker-image-layers-size): Explainers. Images are stacks of filesystem layers. A 500MB build toolchain copied in layer 3 stays in the image even if layer 9 deletes…
+- [Regex catastrophic backtracking: one pattern that hangs your server](https://devbench.cv/articles/regex-catastrophic-backtracking): Explainers. Backtracking regex engines try every way to split input among quantifiers. On a near-miss string, that search tree doubles…
+- [UUID v4 vs v7 and your database index](https://devbench.cv/articles/uuid-v4-vs-v7-database): Explainers. UUIDv4 is 122 random bits — great uniqueness, terrible index locality. UUIDv7 puts a millisecond timestamp first, so new rows…
+- [Cron expressions that run at the wrong time](https://devbench.cv/articles/cron-timezone-dst): Explainers. A daily 02:30 job in America/New_York hits a nonexistent time at spring-forward and an ambiguous time at fall-back. Different…
+- [Base64 is not compression or encryption](https://devbench.cv/articles/base64-is-not-encryption): Explainers. Base64 encodes 3 bytes into 4 ASCII characters. Anyone can decode it instantly; its job is transport safety, not secrecy.
+- [Copilot Fusion: does model routing actually cut cost?](https://devbench.cv/articles/copilot-fusion-model-routing): Hands-on news. Copilot Fusion (GA 28 Oct 2026, engineering writeup 7 Dec) picks model, workflow and effort per turn instead of one model…
+- [OpenCode plugins: install-and-break test notes](https://devbench.cv/articles/opencode-plugins): Hands-on news. OpenCode (npm opencode-ai) supports provider, TUI and server plugins; community catalogues list thousands. That breadth is…
+- [Agent skills, hooks and MCP explained](https://devbench.cv/articles/agent-skills-hooks-mcp-explained): Hands-on news. Coding agents converged on three extension points. A skill is a markdown playbook loaded when relevant; a hook runs your…
+- [Context-saving plugins: testing the token claims](https://devbench.cv/articles/context-saving-plugins-claim-test): Hands-on news. Plugins in the context-mode family intercept verbose tool output (logs, file dumps, test runs) and feed the model summaries…
+
+## Error Fixes
+
+- [All Error Fixes](https://devbench.cv/errors)
+- ["command not found" in bash and zsh: what it means and how to fix it](https://devbench.cv/errors/command-not-found)
+- ["Permission denied" when running a script: chmod, ownership, and when sudo is not the fix](https://devbench.cv/errors/permission-denied)
+- [EADDRINUSE: "address already in use" — find the process, kill it safely, or move ports](https://devbench.cv/errors/port-already-in-use)
+- [CONFLICT (content): Merge conflict in <file> — how to fix a git merge conflict](https://devbench.cv/errors/git-merge-conflict)
+- [Permission denied (publickey): how to fix SSH key authentication](https://devbench.cv/errors/ssh-permission-denied-publickey)
+- ["ModuleNotFoundError: No module named 'x'" in Python — fix](https://devbench.cv/errors/python-modulenotfounderror)
+- ["Cannot connect to the Docker daemon at unix:///var/run/docker.sock" — fix](https://devbench.cv/errors/docker-daemon-not-running)
+- [error: Your local changes to the following files would be overwritten by merge (or checkout)](https://devbench.cv/errors/git-local-changes-overwritten)
+- ["No space left on device": find what filled the disk and reclaim it safely](https://devbench.cv/errors/no-space-left-on-device)
+- [CrashLoopBackOff in Kubernetes: what it means and how to find the real error](https://devbench.cv/errors/kubectl-crashloopbackoff)
+
+## Free Client-Side Developer Tools
+
+- [All Tools](https://devbench.cv/tools)
+- [JSON Formatter & Validator](https://devbench.cv/tools/json-formatter): Pretty-print, minify, sort keys, and inspect syntax errors with exact line/column pointers.
+- [YAML Formatter & Validator](https://devbench.cv/tools/yaml-formatter): Validate YAML with error pointers, reformat indentation, preserve comments, and export JSON.
+- [JSON ↔ YAML ↔ CSV Converter](https://devbench.cv/tools/format-converter): Convert seamlessly between JSON, YAML, and CSV locally with syntax validation.
+- [JSON Compare / Diff](https://devbench.cv/tools/json-diff): Side-by-side and inline structural JSON diff with ignore key order and copyable JSONPaths.
+- [YAML Compare / Diff](https://devbench.cv/tools/yaml-diff): Compare parsed YAML structures semantically or inspect raw line-by-line text differences.
+- [Text Compare / Diff Checker](https://devbench.cv/tools/text-diff): Side-by-side and unified diff with line, word, or character granularity and whitespace/case toggles.
+- [Regex Tester & Debugger](https://devbench.cv/tools/regex-tester): Live match highlighting, capture group inspection, replace preview, quick reference, and ReDoS worker guard.
+- [JWT Decoder & Inspector](https://devbench.cv/tools/jwt-decoder): Decode JWT headers, payloads, and expiration claims locally with optional HMAC signature verification.
+- [Base64 / URL / Escape Codec](https://devbench.cv/tools/base64-url): Encode and decode Base64, URL query parameters, and escaped JSON strings offline.
+- [Timestamp & Cron Explainer](https://devbench.cv/tools/time-cron): Convert Unix epoch timestamps and explain cron expressions with next scheduled runs.
+- [UUID Generator & Validator](https://devbench.cv/tools/uuid-generator): Generate bulk UUID v4 and time-ordered v7 identifiers locally with format toggles and instant validation.
+- [Config Generators (.gitignore, Compose, nginx)](https://devbench.cv/tools/config-generator): Generate ready-to-paste .gitignore, docker-compose.yml, and nginx.conf files 100% locally.
+- [QR Code & Barcode Generator](https://devbench.cv/tools/qr-barcode-generator): Generate QR codes (URL, text, WiFi, vCard, email, SMS, phone) and barcodes (Code 128, EAN-13, UPC-A, Code 39, ITF-14) locally with PNG/SVG…
 
 ## Policies & Editorial
 
@@ -92,20 +108,5 @@ DevBench (devbench.cv) is an independent developer-tools publication. Not affili
 - [Contact](https://devbench.cv/contact)
 - [Privacy Policy](https://devbench.cv/privacy)
 - [Terms of Use](https://devbench.cv/terms)
+- [Newsletter](https://devbench.cv/newsletter)
 - [Sitemap](https://devbench.cv/sitemap.xml)
-- [Why 0.1 + 0.2 ≠ 0.3](https://devbench.cv/articles/why-0-1-plus-0-2-is-not-0-3): Floating point explained, verified Python/JS demo, Decimal money fix.
-- [Claude Code 2.1.354 defaults](https://devbench.cv/articles/claude-code-2-1-354-defaults): Opus 5.6/Sonnet 5.6 default, effort reset, retention caveats, pinning 5.5. Docs-based, npm version verified.
-- [Null vs undefined vs empty: three different kinds of nothing](https://devbench.cv/articles/null-vs-undefined-vs-empty): Explainers.
-- [Your password hash is not encryption](https://devbench.cv/articles/hashing-vs-encryption-passwords): Explainers.
-- [It's always DNS: tracing a lookup with dig](https://devbench.cv/articles/dns-how-it-works-dig): Explainers.
-- [HTTP status codes that lie: 429 vs 503 and retry rules](https://devbench.cv/articles/http-status-codes-retry): Explainers.
-- [Git is not GitHub: what .git actually stores](https://devbench.cv/articles/what-git-actually-stores): Explainers.
-- [Why Docker images are huge (and layers lie)](https://devbench.cv/articles/docker-image-layers-size): Explainers.
-- [Regex catastrophic backtracking: one pattern that hangs your server](https://devbench.cv/articles/regex-catastrophic-backtracking): Explainers.
-- [UUID v4 vs v7 and your database index](https://devbench.cv/articles/uuid-v4-vs-v7-database): Explainers.
-- [Cron expressions that run at the wrong time](https://devbench.cv/articles/cron-timezone-dst): Explainers.
-- [Base64 is not compression or encryption](https://devbench.cv/articles/base64-is-not-encryption): Explainers.
-- [Copilot Fusion: does model routing actually cut cost?](https://devbench.cv/articles/copilot-fusion-model-routing): Hands-on news.
-- [OpenCode plugins: install-and-break test notes](https://devbench.cv/articles/opencode-plugins): Hands-on news.
-- [Agent skills, hooks and MCP explained](https://devbench.cv/articles/agent-skills-hooks-mcp-explained): Hands-on news.
-- [Context-saving plugins: testing the token claims](https://devbench.cv/articles/context-saving-plugins-claim-test): Hands-on news.

@@ -2,6 +2,20 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://devbench.cv/</loc></url>
   <url><loc>https://devbench.cv/compare</loc></url>
+  <url><loc>https://devbench.cv/guides</loc></url>
+  <url><loc>https://devbench.cv/repos</loc></url>
+  <url><loc>https://devbench.cv/articles</loc></url>
+  <url><loc>https://devbench.cv/errors</loc></url>
+  <url><loc>https://devbench.cv/tools</loc></url>
+  <url><loc>https://devbench.cv/leaderboard</loc></url>
+  <url><loc>https://devbench.cv/repos/repo-of-the-week</loc></url>
+  <url><loc>https://devbench.cv/newsletter</loc></url>
+  <url><loc>https://devbench.cv/privacy</loc></url>
+  <url><loc>https://devbench.cv/contact</loc></url>
+  <url><loc>https://devbench.cv/about</loc></url>
+  <url><loc>https://devbench.cv/methodology</loc></url>
+  <url><loc>https://devbench.cv/affiliate-disclosure</loc></url>
+  <url><loc>https://devbench.cv/terms</loc></url>
   <url><loc>https://devbench.cv/compare/ripgrep-vs-grep</loc></url>
   <url><loc>https://devbench.cv/compare/uv-vs-pip</loc></url>
   <url><loc>https://devbench.cv/compare/fzf-vs-ctrl-r</loc></url>
@@ -11,33 +25,6 @@
   <url><loc>https://devbench.cv/compare/eza-vs-ls</loc></url>
   <url><loc>https://devbench.cv/compare/copilot-cli-vs-claude-code</loc></url>
   <url><loc>https://devbench.cv/compare/delta-vs-git-diff</loc></url>
-  <url><loc>https://devbench.cv/tools</loc></url>
-  <url><loc>https://devbench.cv/tools/json-formatter</loc></url>
-  <url><loc>https://devbench.cv/tools/yaml-formatter</loc></url>
-  <url><loc>https://devbench.cv/tools/format-converter</loc></url>
-  <url><loc>https://devbench.cv/tools/json-diff</loc></url>
-  <url><loc>https://devbench.cv/tools/yaml-diff</loc></url>
-  <url><loc>https://devbench.cv/tools/text-diff</loc></url>
-  <url><loc>https://devbench.cv/tools/regex-tester</loc></url>
-  <url><loc>https://devbench.cv/tools/jwt-decoder</loc></url>
-  <url><loc>https://devbench.cv/tools/base64-url</loc></url>
-  <url><loc>https://devbench.cv/tools/time-cron</loc></url>
-  <url><loc>https://devbench.cv/tools/uuid-generator</loc></url>
-  <url><loc>https://devbench.cv/tools/config-generator</loc></url>
-  <url><loc>https://devbench.cv/tools/qr-barcode-generator</loc></url>
-  <url><loc>https://devbench.cv/leaderboard</loc></url>
-  <url><loc>https://devbench.cv/errors</loc></url>
-  <url><loc>https://devbench.cv/errors/command-not-found</loc></url>
-  <url><loc>https://devbench.cv/errors/permission-denied</loc></url>
-  <url><loc>https://devbench.cv/errors/port-already-in-use</loc></url>
-  <url><loc>https://devbench.cv/errors/git-merge-conflict</loc></url>
-  <url><loc>https://devbench.cv/errors/ssh-permission-denied-publickey</loc></url>
-  <url><loc>https://devbench.cv/errors/python-modulenotfounderror</loc></url>
-  <url><loc>https://devbench.cv/errors/docker-daemon-not-running</loc></url>
-  <url><loc>https://devbench.cv/errors/git-local-changes-overwritten</loc></url>
-  <url><loc>https://devbench.cv/errors/no-space-left-on-device</loc></url>
-  <url><loc>https://devbench.cv/errors/kubectl-crashloopbackoff</loc></url>
-  <url><loc>https://devbench.cv/guides</loc></url>
   <url><loc>https://devbench.cv/guides/jq-cheat-sheet</loc></url>
   <url><loc>https://devbench.cv/guides/git-cheat-sheet</loc></url>
   <url><loc>https://devbench.cv/guides/tmux-cheat-sheet</loc></url>
@@ -49,8 +36,6 @@
   <url><loc>https://devbench.cv/guides/curl-cheat-sheet</loc></url>
   <url><loc>https://devbench.cv/guides/systemd-cheat-sheet</loc></url>
   <url><loc>https://devbench.cv/guides/ffmpeg-cheat-sheet</loc></url>
-  <url><loc>https://devbench.cv/repos</loc></url>
-  <url><loc>https://devbench.cv/repos/repo-of-the-week</loc></url>
   <url><loc>https://devbench.cv/repos/ripgrep</loc></url>
   <url><loc>https://devbench.cv/repos/fd</loc></url>
   <url><loc>https://devbench.cv/repos/fzf</loc></url>
@@ -61,15 +46,7 @@
   <url><loc>https://devbench.cv/repos/lazygit</loc></url>
   <url><loc>https://devbench.cv/repos/jq</loc></url>
   <url><loc>https://devbench.cv/repos/uv</loc></url>
-  <url><loc>https://devbench.cv/articles</loc></url>
   <url><loc>https://devbench.cv/articles/year-2038-problem</loc></url>
-  <url><loc>https://devbench.cv/newsletter</loc></url>
-  <url><loc>https://devbench.cv/about</loc></url>
-  <url><loc>https://devbench.cv/contact</loc></url>
-  <url><loc>https://devbench.cv/methodology</loc></url>
-  <url><loc>https://devbench.cv/affiliate-disclosure</loc></url>
-  <url><loc>https://devbench.cv/privacy</loc></url>
-  <url><loc>https://devbench.cv/terms</loc></url>
   <url><loc>https://devbench.cv/articles/why-0-1-plus-0-2-is-not-0-3</loc></url>
   <url><loc>https://devbench.cv/articles/claude-code-2-1-354-defaults</loc></url>
   <url><loc>https://devbench.cv/articles/null-vs-undefined-vs-empty</loc></url>
@@ -86,4 +63,27 @@
   <url><loc>https://devbench.cv/articles/opencode-plugins</loc></url>
   <url><loc>https://devbench.cv/articles/agent-skills-hooks-mcp-explained</loc></url>
   <url><loc>https://devbench.cv/articles/context-saving-plugins-claim-test</loc></url>
+  <url><loc>https://devbench.cv/errors/command-not-found</loc></url>
+  <url><loc>https://devbench.cv/errors/permission-denied</loc></url>
+  <url><loc>https://devbench.cv/errors/port-already-in-use</loc></url>
+  <url><loc>https://devbench.cv/errors/git-merge-conflict</loc></url>
+  <url><loc>https://devbench.cv/errors/ssh-permission-denied-publickey</loc></url>
+  <url><loc>https://devbench.cv/errors/python-modulenotfounderror</loc></url>
+  <url><loc>https://devbench.cv/errors/docker-daemon-not-running</loc></url>
+  <url><loc>https://devbench.cv/errors/git-local-changes-overwritten</loc></url>
+  <url><loc>https://devbench.cv/errors/no-space-left-on-device</loc></url>
+  <url><loc>https://devbench.cv/errors/kubectl-crashloopbackoff</loc></url>
+  <url><loc>https://devbench.cv/tools/json-formatter</loc></url>
+  <url><loc>https://devbench.cv/tools/yaml-formatter</loc></url>
+  <url><loc>https://devbench.cv/tools/format-converter</loc></url>
+  <url><loc>https://devbench.cv/tools/json-diff</loc></url>
+  <url><loc>https://devbench.cv/tools/yaml-diff</loc></url>
+  <url><loc>https://devbench.cv/tools/text-diff</loc></url>
+  <url><loc>https://devbench.cv/tools/regex-tester</loc></url>
+  <url><loc>https://devbench.cv/tools/jwt-decoder</loc></url>
+  <url><loc>https://devbench.cv/tools/base64-url</loc></url>
+  <url><loc>https://devbench.cv/tools/time-cron</loc></url>
+  <url><loc>https://devbench.cv/tools/uuid-generator</loc></url>
+  <url><loc>https://devbench.cv/tools/config-generator</loc></url>
+  <url><loc>https://devbench.cv/tools/qr-barcode-generator</loc></url>
 </urlset>
