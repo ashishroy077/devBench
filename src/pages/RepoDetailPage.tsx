@@ -15,6 +15,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { getRepoBySlug } from '../data/repos';
+import { formatWeekDate, getRepoWeekStatus } from '../utils/weeklyRotation';
 import { getComparisonBySlug } from '../data/comparisons';
 import { getGuideBySlug } from '../data/guides';
 import { getErrorFixBySlug } from '../data/errors';
@@ -68,6 +69,8 @@ export const RepoDetailPage: React.FC = () => {
   if (!entry) {
     return <NotFoundPage />;
   }
+
+  const weekStatus = getRepoWeekStatus(entry.slug);
 
   const relatedRepos = entry.relatedRepos
     .map((s) => getRepoBySlug(s))
@@ -127,6 +130,35 @@ export const RepoDetailPage: React.FC = () => {
         <p className="text-sm sm:text-base leading-relaxed text-[#4B5563] dark:text-[#9CA3AF]">
           {entry.oneLiner}
         </p>
+        {weekStatus?.isCurrent && (
+          <div className="rounded-xl border border-[#2AC984]/35 bg-[#2AC984]/8 p-4 dark:bg-[#2AC984]/10 space-y-1.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-[#0F7648] dark:text-[#6EE7B7]">
+                Repo of the Week · Week of {formatWeekDate(weekStatus.weekOf)}
+              </span>
+              <Link
+                to="/repos/repo-of-the-week"
+                className="text-[11px] font-semibold text-[#0F7648] hover:underline dark:text-[#6EE7B7]"
+              >
+                Past picks →
+              </Link>
+            </div>
+            <p className="text-xs leading-relaxed text-[#111827] dark:text-[#E5E7EB]">
+              <strong>Why this week:</strong> {weekStatus.whyThisWeek}
+            </p>
+          </div>
+        )}
+        {weekStatus && !weekStatus.isCurrent && (
+          <p className="text-[11px] font-mono text-[#6B7280] dark:text-[#9CA3AF]">
+            Repo of the Week, week of {formatWeekDate(weekStatus.weekOf)} ·{' '}
+            <Link
+              to="/repos/repo-of-the-week"
+              className="font-semibold text-[#25B979] hover:underline dark:text-[#2AC984]"
+            >
+              Archive
+            </Link>
+          </p>
+        )}
       </header>
 
       {/* Verdict box */}

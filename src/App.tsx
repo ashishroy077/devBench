@@ -25,6 +25,9 @@ const ReposIndexPage = lazy(() =>
 const RepoDetailPage = lazy(() =>
   import('./pages/RepoDetailPage').then((m) => ({ default: m.RepoDetailPage }))
 );
+const RepoOfTheWeekPage = lazy(() =>
+  import('./pages/RepoOfTheWeekPage').then((m) => ({ default: m.RepoOfTheWeekPage }))
+);
 const NewsletterPage = lazy(() =>
   import('./pages/NewsletterPage').then((m) => ({ default: m.NewsletterPage }))
 );
@@ -157,6 +160,7 @@ export const App: React.FC = () => {
               <Route path="/guides" element={<GuidesIndexPage />} />
               <Route path="/guides/:slug" element={<GuideDetailPage />} />
               <Route path="/repos" element={<ReposIndexPage />} />
+              <Route path="/repos/repo-of-the-week" element={<RepoOfTheWeekPage />} />
               <Route path="/repos/:slug" element={<RepoDetailPage />} />
               <Route path="/newsletter" element={<NewsletterPage />} />
               <Route path="/about" element={<AboutPage />} />

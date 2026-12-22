@@ -1,0 +1,56 @@
+{
+  "repoOfTheWeek": {
+    "slug": "uv",
+    "weekOf": "2026-12-22",
+    "hook": "One tool that replaces pip, venv and pyenv for Python projects.",
+    "whyThisWeek": "First pick of the series — if you still juggle python -m venv, pip install, pip-tools, and separate Python version installers, uv puts all of them behind one Rust binary. It is the clearest example of what DevBench covers: a tool that quietly removes five everyday steps.",
+    "category": "Python & language tooling",
+    "licence": "MIT OR Apache-2.0 (dual)",
+    "replaces": "pip + venv + pyenv",
+    "honesty": "docs-based"
+  },
+  "queue": [
+    "lazygit",
+    "fzf",
+    "delta",
+    "ripgrep",
+    "zoxide",
+    "bat",
+    "fd"
+  ],
+  "archive": [
+    {
+      "slug": "uv",
+      "weekOf": "2026-12-22",
+      "whyThisWeek": "First pick of the series — if you still juggle python -m venv, pip install, pip-tools, and separate Python version installers, uv puts all of them behind one Rust binary. It is the clearest example of what DevBench covers: a tool that quietly removes five everyday steps.",
+      "category": "Python & language tooling",
+      "licence": "MIT OR Apache-2.0 (dual)",
+      "replaces": "pip + venv + pyenv",
+      "honesty": "docs-based"
+    }
+  ],
+  "featuredCheatSheet": {
+    "slug": "git",
+    "weekOf": "2026-12-22",
+    "teaser": "Undo, branches, stash and merge conflicts — copy-paste ready.",
+    "sampleCommands": [
+      "git switch -c feature",
+      "git restore --staged <file>",
+      "git reset --soft HEAD~1"
+    ]
+  },
+  "cheatSheetCycle": [
+    "git",
+    "docker",
+    "regex",
+    "tmux",
+    "jq",
+    "ssh",
+    "vim",
+    "curl",
+    "ffmpeg",
+    "kubectl",
+    "systemd"
+  ],
+  "cheatSheetOverrides": {}
+}
