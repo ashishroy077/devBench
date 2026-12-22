@@ -164,15 +164,15 @@ export const COMPARISONS: ComparisonEntry[] = [
     benchmarks: [
       {
         task: 'Cold install of a real project (delete .venv first, 5+ runs, median)',
-        toolATime: 'Pending real run',
-        toolBTime: 'Pending real run',
+        toolATime: 'Not benchmarked — see methodology',
+        toolBTime: 'Not benchmarked — see methodology',
         command: 'uv venv && uv pip install -r requirements.txt  # vs  python3 -m venv .venv && .venv/bin/pip install -r requirements.txt',
         notes: 'Check both environments pass the same test suite.',
       },
       {
         task: 'Warm-cache reinstall into fresh .venv (5+ runs, median)',
-        toolATime: 'Pending real run',
-        toolBTime: 'Pending real run',
+        toolATime: 'Not benchmarked — see methodology',
+        toolBTime: 'Not benchmarked — see methodology',
         command: 'hyperfine --warmup 1 --prepare "rm -rf .venv" "uv venv && uv pip install -r requirements.txt" "python3 -m venv .venv && .venv/bin/pip install -r requirements.txt"',
       },
     ],
@@ -292,8 +292,8 @@ export const COMPARISONS: ComparisonEntry[] = [
     benchmarks: [
       {
         task: 'Personal 1-week recall test: count wrong first matches or missed fragments',
-        toolATime: 'Pending real run',
-        toolBTime: 'Pending real run',
+        toolATime: 'Not benchmarked — see methodology',
+        toolBTime: 'Not benchmarked — see methodology',
         command: 'history | fzf --filter="docker prune" > /dev/null',
         notes: 'Measures recall ergonomics & fuzzy filtering rather than raw milliseconds.',
       },
@@ -415,8 +415,8 @@ export const COMPARISONS: ComparisonEntry[] = [
     benchmarks: [
       {
         task: 'Directory query lookup latency (depends on your database & hardware)',
-        toolATime: 'Pending real run',
-        toolBTime: 'Pending real run',
+        toolATime: 'Not benchmarked — see methodology',
+        toolBTime: 'Not benchmarked — see methodology',
         command: 'hyperfine --warmup 5 "zoxide query billing"',
         notes: 'cd is a shell built-in; zoxide vs autojump mostly compares Rust vs Python startup.',
       },
@@ -674,8 +674,8 @@ export const COMPARISONS: ComparisonEntry[] = [
     benchmarks: [
       {
         task: 'Print a large file (bat --plain vs cat) to quantify viewer overhead',
-        toolATime: 'Pending real run',
-        toolBTime: 'Pending real run',
+        toolATime: 'Not benchmarked — see methodology',
+        toolBTime: 'Not benchmarked — see methodology',
         command: 'hyperfine --warmup 3 "bat --plain --paging=never large.ts > /dev/null" "cat large.ts > /dev/null"',
       },
     ],
@@ -791,8 +791,8 @@ export const COMPARISONS: ComparisonEntry[] = [
     benchmarks: [
       {
         task: 'List a directory (plain, --long, and --git measured separately)',
-        toolATime: 'Pending real run',
-        toolBTime: 'Pending real run',
+        toolATime: 'Not benchmarked — see methodology',
+        toolBTime: 'Not benchmarked — see methodology',
         command: 'hyperfine --warmup 3 "eza -la" "ls -la"',
       },
     ],
@@ -905,8 +905,8 @@ export const COMPARISONS: ComparisonEntry[] = [
     benchmarks: [
       {
         task: 'CLI cold startup or task run (run on your own repo branch)',
-        toolATime: 'Pending real run',
-        toolBTime: 'Pending real run',
+        toolATime: 'Not benchmarked — see methodology',
+        toolBTime: 'Not benchmarked — see methodology',
         command: 'copilot -p "Explain what this repo does and where tests live"  # vs  claude -p "Explain what this repo does and where tests live"',
       },
     ],
@@ -1043,13 +1043,13 @@ export const COMPARISONS: ComparisonEntry[] = [
     benchmarks: [
       {
         task: 'Small diff (git 2.43.0 baseline, 20 runs total: 0.487 s / ~24 ms per run)',
-        toolATime: 'Pending real run',
+        toolATime: 'Not benchmarked — see methodology',
         toolBTime: '~24 ms',
         command: 'git --no-pager diff',
       },
       {
         task: 'Larger diff — 205 ins / 204 del / 1,817 lines (20 runs total: 0.494 s / ~25 ms per run)',
-        toolATime: 'Pending real run',
+        toolATime: 'Not benchmarked — see methodology',
         toolBTime: '~25 ms',
         command: 'git --no-pager diff HEAD~1',
       },

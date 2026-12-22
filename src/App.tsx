@@ -1,6 +1,7 @@
 import React, { Suspense, lazy } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout';
+import { ToolSeoContent } from './components/ToolSeoContent';
 import { PreferencesProvider } from './contexts/PreferencesContext';
 
 const HomePage = lazy(() =>
@@ -113,16 +114,16 @@ export const App: React.FC = () => {
 
               {/* Free Online Tools */}
               <Route path="/tools" element={<ToolsIndexPage />} />
-              <Route path="/tools/json-formatter" element={<JsonFormatterPage />} />
-              <Route path="/tools/json-diff" element={<JsonDiffPage />} />
-              <Route path="/tools/text-diff" element={<TextDiffPage />} />
-              <Route path="/tools/yaml-formatter" element={<YamlFormatterPage />} />
-              <Route path="/tools/yaml-diff" element={<YamlDiffPage />} />
-              <Route path="/tools/regex-tester" element={<RegexTesterPage />} />
-              <Route path="/tools/format-converter" element={<ConverterPage />} />
-              <Route path="/tools/jwt-decoder" element={<JwtDecoderPage />} />
-              <Route path="/tools/base64-url" element={<CodecPage />} />
-              <Route path="/tools/time-cron" element={<TimeCronPage />} />
+              <Route path="/tools/json-formatter" element={<><JsonFormatterPage /><ToolSeoContent toolId="json" /></>} />
+              <Route path="/tools/json-diff" element={<><JsonDiffPage /><ToolSeoContent toolId="json-diff" /></>} />
+              <Route path="/tools/text-diff" element={<><TextDiffPage /><ToolSeoContent toolId="text-diff" /></>} />
+              <Route path="/tools/yaml-formatter" element={<><YamlFormatterPage /><ToolSeoContent toolId="yaml" /></>} />
+              <Route path="/tools/yaml-diff" element={<><YamlDiffPage /><ToolSeoContent toolId="yaml-diff" /></>} />
+              <Route path="/tools/regex-tester" element={<><RegexTesterPage /><ToolSeoContent toolId="regex" /></>} />
+              <Route path="/tools/format-converter" element={<><ConverterPage /><ToolSeoContent toolId="convert" /></>} />
+              <Route path="/tools/jwt-decoder" element={<><JwtDecoderPage /><ToolSeoContent toolId="jwt" /></>} />
+              <Route path="/tools/base64-url" element={<><CodecPage /><ToolSeoContent toolId="codec" /></>} />
+              <Route path="/tools/time-cron" element={<><TimeCronPage /><ToolSeoContent toolId="time-cron" /></>} />
               <Route path="/tools/uuid-generator" element={<UuidGeneratorPage />} />
               <Route path="/tools/config-generator" element={<ConfigGeneratorPage />} />
 

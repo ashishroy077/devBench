@@ -1,0 +1,380 @@
+import type { ToolId } from '../types/tools';
+import type { FaqItem } from '../types/content';
+
+export interface ToolSeoGuide {
+  seoTitle: string;
+  metaDescription: string;
+  canonicalPath: string;
+  what: string;
+  howToUse: string[];
+  example: {
+    label: string;
+    input: string;
+    output: string;
+  };
+  limitations: string[];
+  faqs: FaqItem[];
+  relatedLinks: { label: string; to: string }[];
+}
+
+export const TOOL_SEO_GUIDES: Partial<Record<Exclude<ToolId, 'home'>, ToolSeoGuide>> = {
+  json: {
+    seoTitle: 'JSON Formatter & Validator (Client-Side, No Uploads) | DevBench',
+    metaDescription:
+      'Format, minify, sort keys, and validate JSON entirely in your browser with exact line/column error pointers. Zero server uploads.',
+    canonicalPath: '/tools/json-formatter',
+    what:
+      'This formatter parses, validates, pretty-prints (2 spaces, 4 spaces, or tabs), minifies, and recursively sorts object keys in JSON payloads. Every operation runs locally in JavaScript and an isolated Web Worker so sensitive API responses or config files never leave your machine.',
+    howToUse: [
+      'Paste or drop a JSON string into the editor pane.',
+      'Choose Pretty, Minify, indentation width, or Sort Keys.',
+      'If syntax is invalid, click the error banner to jump straight to the failing line and column, then copy or download the cleaned result.',
+    ],
+    example: {
+      label: 'Minify → Pretty (2 spaces, sorted keys)',
+      input: '{"z":1,"a":{"d":4,"c":3}}',
+      output: '{\n  "a": {\n    "c": 3,\n    "d": 4\n  },\n  "z": 1\n}',
+    },
+    limitations: [
+      'Strict RFC 8259 JSON only — comments, trailing commas, and single-quoted keys are rejected by design.',
+      'Very large payloads (tens of MB) are bounded by your browser tab’s memory; for huge files in the terminal, prefer `jq`.',
+    ],
+    faqs: [
+      {
+        question: 'Is my JSON sent to a server?',
+        answer: 'No. Formatting and validation run 100% locally in your browser; Share links compress state into the URL hash fragment (#/...), which is never transmitted to a server.',
+      },
+      {
+        question: 'Why did JSON validation fail on a trailing comma?',
+        answer: 'Standard JSON forbids trailing commas after the last property or array item. Remove the extra comma and re-run.',
+      },
+    ],
+    relatedLinks: [
+      { label: 'jq cheat sheet (15 verified filters)', to: '/guides/jq-cheat-sheet' },
+      { label: 'JSON Compare / Diff', to: '/tools/json-diff' },
+    ],
+  },
+  yaml: {
+    seoTitle: 'YAML Formatter & Validator (Comment-Preserving, Local) | DevBench',
+    metaDescription:
+      'Validate and reformat YAML locally while preserving comments, inspect line/column errors, and convert to JSON with zero server uploads.',
+    canonicalPath: '/tools/yaml-formatter',
+    what:
+      'A browser-local YAML formatter and syntax validator built for Kubernetes manifests, GitHub Actions workflows, Docker Compose files, and app configs. It preserves comments via CST/AST parsing and lets you export the parsed structure as JSON.',
+    howToUse: [
+      'Paste or upload a YAML document.',
+      'Fix any indentation or tab errors highlighted with line/column pointers.',
+      'Reformat spacing, keep comments intact, or copy the equivalent JSON output.',
+    ],
+    example: {
+      label: 'Normalized indentation with comment preserved',
+      input: '# API service\nservice:  api\nports:\n- 8080',
+      output: '# API service\nservice: api\nports:\n  - 8080',
+    },
+    limitations: [
+      'Multi-document YAML streams (`---`) are best checked document by document for JSON export.',
+      'Custom YAML tags (like CloudFormation `!Ref`) may need schema-specific validation in your target CLI.',
+    ],
+    faqs: [
+      {
+        question: 'Are tabs allowed for indentation in YAML?',
+        answer: 'No. YAML strictly requires spaces for indentation; tabs trigger a syntax error immediately.',
+      },
+      {
+        question: 'Does reformatting delete my comments?',
+        answer: 'No. Comments are preserved in standard formatting mode.',
+      },
+    ],
+    relatedLinks: [
+      { label: 'Docker cheat sheet (Compose v2)', to: '/guides/docker-cheat-sheet' },
+      { label: 'Config Generators (compose.yaml)', to: '/tools/config-generator' },
+    ],
+  },
+  convert: {
+    seoTitle: 'JSON ↔ YAML ↔ CSV Converter (100% Client-Side) | DevBench',
+    metaDescription:
+      'Convert between JSON, YAML, and CSV offline inside your browser with syntax validation and instant copy/download.',
+    canonicalPath: '/tools/format-converter',
+    what:
+      'Converts structured data between JSON, YAML, and CSV locally in one pane — useful when moving API responses into spreadsheets, config files, or fixtures without installing a CLI tool.',
+    howToUse: [
+      'Select your source format (JSON, YAML, or CSV) and target format.',
+      'Paste or drop your input data.',
+      'Copy or download the converted output immediately.',
+    ],
+    example: {
+      label: 'JSON array → CSV',
+      input: '[{"name":"api","port":8080}]',
+      output: 'name,port\napi,8080',
+    },
+    limitations: [
+      'CSV is flat (rows and columns), so deeply nested JSON/YAML objects require flattening before exporting to CSV.',
+      'CSV values are parsed as strings when converting back to JSON unless cast downstream.',
+    ],
+    faqs: [
+      {
+        question: 'What JSON shape converts cleanly to CSV?',
+        answer: 'An array of flat objects sharing the same keys works best, producing one header row plus one row per object.',
+      },
+      {
+        question: 'Does any data leave my browser?',
+        answer: 'No. All conversions run locally in JavaScript.',
+      },
+    ],
+    relatedLinks: [
+      { label: 'jq cheat sheet (CSV export with @csv)', to: '/guides/jq-cheat-sheet' },
+      { label: 'JSON Formatter', to: '/tools/json-formatter' },
+    ],
+  },
+  'json-diff': {
+    seoTitle: 'JSON Compare & Structural Diff (JSONPath, Client-Side) | DevBench',
+    metaDescription:
+      'Compare two JSON documents structurally with ignore-key-order toggle, colorblind-accessible badges, and copyable JSONPaths — 100% offline.',
+    canonicalPath: '/tools/json-diff',
+    what:
+      'Performs a semantic, structural diff between two JSON payloads instead of a noisy line-by-line text comparison. Added, removed, modified, and reordered fields are surfaced with copyable JSONPaths (e.g. `$.items[1]`).',
+    howToUse: [
+      'Paste the baseline JSON on the left and the updated JSON on the right.',
+      'Toggle Ignore Key Order to focus only on real value or schema changes.',
+      'Filter differences and copy the exact JSONPath of any changed field.',
+    ],
+    example: {
+      label: 'Semantic equivalence check',
+      input: 'Left: {"a":1,"b":2}  |  Right: {"b":2,"a":1}',
+      output: '0 differences (with Ignore Key Order enabled)',
+    },
+    limitations: [
+      'Both inputs must be valid JSON before structural comparison can run.',
+      'Very large arrays are compared by index position, so inserting an element at index 0 marks subsequent indices as modified.',
+    ],
+    faqs: [
+      {
+        question: 'Why use structural JSON diff instead of text diff?',
+        answer: 'Whitespace, indentation, and key reordering create noisy false positives in text diff. Structural diff compares the parsed values.',
+      },
+      {
+        question: 'Are secrets or API payloads uploaded?',
+        answer: 'Never. Parsing and diffing run locally inside your browser.',
+      },
+    ],
+    relatedLinks: [
+      { label: 'delta vs git diff', to: '/compare/delta-vs-git-diff' },
+      { label: 'YAML Compare / Diff', to: '/tools/yaml-diff' },
+    ],
+  },
+  'yaml-diff': {
+    seoTitle: 'YAML Compare & Structural Diff (K8s & Configs) | DevBench',
+    metaDescription:
+      'Compare two YAML files semantically ignoring formatting and comments, or inspect raw line-by-line differences locally in your browser.',
+    canonicalPath: '/tools/yaml-diff',
+    what:
+      'Compares two YAML documents either semantically (parsing both structures to ignore formatting, blank lines, and comment noise) or as raw text. Ideal for reviewing Kubernetes manifests, CI pipelines, and Docker Compose updates.',
+    howToUse: [
+      'Paste the original YAML on the left and the edited YAML on the right.',
+      'Switch between Semantic and Raw diff modes.',
+      'Toggle Ignore Key Order to isolate true configuration changes.',
+    ],
+    example: {
+      label: 'Semantic YAML equivalence',
+      input: 'Left: # comment\\na: 1\\nb: 2  |  Right: b: 2\\na: 1',
+      output: '0 structural differences',
+    },
+    limitations: [
+      'Comments are ignored in Semantic mode; switch to Raw mode when comment diffs matter.',
+      'Both inputs must parse cleanly as valid YAML for semantic mode.',
+    ],
+    faqs: [
+      {
+        question: 'Can I compare Kubernetes manifests safely?',
+        answer: 'Yes — everything runs locally in your browser so internal hostnames and configs never leave your machine.',
+      },
+      {
+        question: 'When should I use Raw mode instead?',
+        answer: 'When you want to verify formatting, quoting style, or comment edits verbatim.',
+      },
+    ],
+    relatedLinks: [
+      { label: 'kubectl cheat sheet', to: '/guides/kubectl-cheat-sheet' },
+      { label: 'YAML Formatter', to: '/tools/yaml-formatter' },
+    ],
+  },
+  'text-diff': {
+    seoTitle: 'Text Compare & Diff Checker (Line, Word, Char) | DevBench',
+    metaDescription:
+      'Side-by-side and unified text diff checker with line, word, and character granularity, ignore-whitespace and ignore-case toggles — 100% client-side.',
+    canonicalPath: '/tools/text-diff',
+    what:
+      'A fast, privacy-first text comparison tool supporting side-by-side and unified diff views with line, word, and character granularity plus whitespace and case-sensitivity toggles.',
+    howToUse: [
+      'Paste original text on the left and modified text on the right.',
+      'Select Line, Word, or Char granularity and toggle Ignore Whitespace or Ignore Case.',
+      'Switch between side-by-side and unified view for reading or copy-paste.',
+    ],
+    example: {
+      label: 'Word-level diff',
+      input: 'Left: hello world  |  Right: hello devbench',
+      output: 'Changed token: world → devbench',
+    },
+    limitations: [
+      'Character-level diff on multi-megabyte logs can be slow in any browser; use Line mode for large files.',
+      'Does not perform semantic AST diffing for code.',
+    ],
+    faqs: [
+      {
+        question: 'When is word or char granularity better than line?',
+        answer: 'When comparing long single-line JSON, SQL queries, URLs, or prose sentences where only one word changed.',
+      },
+      {
+        question: 'Do my pasted snippets leave my machine?',
+        answer: 'No. Diffs run entirely inside your browser.',
+      },
+    ],
+    relatedLinks: [
+      { label: 'delta vs git diff', to: '/compare/delta-vs-git-diff' },
+      { label: 'Fix Git Merge Conflicts', to: '/errors/git-merge-conflict' },
+    ],
+  },
+  regex: {
+    seoTitle: 'Regex Tester & Debugger (ReDoS Safe Worker) | DevBench',
+    metaDescription:
+      'Test regular expressions locally with live match highlighting, capture groups, replace preview, flags (g/i/m/s/u), and a 2-second Web Worker ReDoS timeout guard.',
+    canonicalPath: '/tools/regex-tester',
+    what:
+      'Evaluates JavaScript regular expressions off the main thread in an isolated Web Worker with a 2-second timeout guard against catastrophic backtracking (ReDoS). Displays live match highlights, numbered and named capture groups, flags, and replace previews.',
+    howToUse: [
+      'Enter your regex pattern and toggle flags (g, i, m, s, u).',
+      'Paste sample text or log lines into the test box.',
+      'Inspect matched groups or enter a replacement template (e.g. `$<name>:$2`).',
+    ],
+    example: {
+      label: 'Named capture group + replace preview',
+      input: 'Pattern: (?<name>[a-z]+)=(\\d+)  |  Text: a=10 b=20  |  Replace: $<name>:$2',
+      output: 'a:10 b:20',
+    },
+    limitations: [
+      'Uses JavaScript’s ECMAScript regex engine — some PCRE-only syntax (like atomic groups or recursion) is not supported.',
+      'Patterns running longer than 2 seconds are terminated automatically by the worker guard to keep the tab responsive.',
+    ],
+    faqs: [
+      {
+        question: 'Why does a pattern work here but not in plain grep?',
+        answer: 'Plain grep uses Basic Regular Expressions (BRE). Use `grep -P` (GNU grep) for PCRE-style `\\d`, `\\w`, `\\b`, and lookarounds.',
+      },
+      {
+        question: 'What is ReDoS protection?',
+        answer: 'Exponential backtracking (like `(a+)+$`) can freeze a browser tab. Running evaluation in a Web Worker with a 2-second timeout prevents lockups.',
+      },
+    ],
+    relatedLinks: [
+      { label: 'Regex cheat sheet (verified on grep -P)', to: '/guides/regex-cheat-sheet' },
+      { label: 'ripgrep vs grep benchmark', to: '/compare/ripgrep-vs-grep' },
+    ],
+  },
+  jwt: {
+    seoTitle: 'JWT Decoder & Inspector (Offline, Optional HMAC Verify) | DevBench',
+    metaDescription:
+      'Decode JWT headers, payloads, and exp/iat/nbf timestamps locally in your browser with optional HS256/HMAC signature verification. Never upload tokens.',
+    canonicalPath: '/tools/jwt-decoder',
+    what:
+      'Inspects JSON Web Tokens (JWT) by Base64URL-decoding the header and payload, checking expiration status (`exp`), and optionally verifying HMAC signatures locally via the Web Crypto API.',
+    howToUse: [
+      'Paste a JWT (`header.payload.signature`) into the input box.',
+      'Review decoded JSON claims and human-readable expiration status.',
+      'Optionally enter an HMAC secret to verify the signature locally.',
+    ],
+    example: {
+      label: 'Header & claim inspection',
+      input: '<base64url-header>.<base64url-payload>.<signature>',
+      output: 'alg: HS256 · status: valid-time / expired',
+    },
+    limitations: [
+      'Never paste live production secrets into untrusted sites; DevBench runs 100% locally, yet rotating compromised tokens is always safest.',
+      'Decoding reveals claims without proving authenticity — always verify signatures on your backend before trusting a token.',
+    ],
+    faqs: [
+      {
+        question: 'Does decoding a JWT verify that it is valid?',
+        answer: 'No. Anyone can Base64-decode a JWT. Verification requires checking the signature against the issuer’s secret or public key.',
+      },
+      {
+        question: 'Is my token sent anywhere?',
+        answer: 'Never. Decoding and optional HMAC checks execute locally in your browser.',
+      },
+    ],
+    relatedLinks: [
+      { label: 'Base64 & URL Codec', to: '/tools/base64-url' },
+      { label: 'curl cheat sheet (Bearer auth)', to: '/guides/curl-cheat-sheet' },
+    ],
+  },
+  codec: {
+    seoTitle: 'Base64, URL & Escape Codec (UTF-8 Safe, Local) | DevBench',
+    metaDescription:
+      'Encode and decode Base64 (standard & URL-safe), URL query parameters, and escaped JSON strings offline inside your browser.',
+    canonicalPath: '/tools/base64-url',
+    what:
+      'A multi-mode browser codec for UTF-8-safe Base64 (standard and URL-safe without padding), URL encoding/decoding with query parameter parsing, and JSON string escaping/unescaping.',
+    howToUse: [
+      'Select Base64, URL, or Escape mode and Encode/Decode direction.',
+      'Toggle URL-safe Base64 when working with JWTs or query strings.',
+      'Paste your string and copy the instant result.',
+    ],
+    example: {
+      label: 'UTF-8 Base64URL round-trip',
+      input: 'hello devBench',
+      output: 'aGVsbG8gZGV2QmVuY2g',
+    },
+    limitations: [
+      'Base64 is encoding, not encryption — anyone can decode it instantly.',
+      'Binary file uploads are not handled here; this tool targets text and UTF-8 payloads.',
+    ],
+    faqs: [
+      {
+        question: 'What is the difference between Base64 and Base64URL?',
+        answer: 'Base64URL swaps `+` and `/` for `-` and `_` and omits `=` padding so strings stay safe inside URLs and filenames.',
+      },
+      {
+        question: 'Does it handle emoji and non-ASCII text?',
+        answer: 'Yes. Encoding uses UTF-8 byte conversion instead of raw `btoa` ASCII-only calls.',
+      },
+    ],
+    relatedLinks: [
+      { label: 'JWT Decoder', to: '/tools/jwt-decoder' },
+      { label: 'SSH cheat sheet', to: '/guides/ssh-cheat-sheet' },
+    ],
+  },
+  'time-cron': {
+    seoTitle: 'Unix Timestamp Converter & Cron Explainer | DevBench',
+    metaDescription:
+      'Convert Unix epoch seconds/milliseconds to ISO 8601 UTC & local time, and explain 5-field cron expressions with upcoming run times offline.',
+    canonicalPath: '/tools/time-cron',
+    what:
+      'Two everyday scheduling helpers in one local page: a Unix epoch converter (auto-detecting seconds vs milliseconds and ISO timestamps) and a 5-field cron expression explainer that prints plain-English meaning and upcoming scheduled runs.',
+    howToUse: [
+      'Paste a Unix timestamp (seconds or ms) or ISO date to convert between UTC and local time.',
+      'Or enter a 5-field cron expression (e.g. `0 9 * * 1-5`) to see its explanation and next run times.',
+    ],
+    example: {
+      label: 'Weekday morning cron',
+      input: '0 9 * * 1-5',
+      output: 'At 09:00 on Monday through Friday (lists next upcoming UTC/local runs)',
+    },
+    limitations: [
+      'Supports standard 5-field cron syntax (`min hour dom mon dow`); Quartz 6/7-field expressions with seconds or year are not parsed.',
+      'Remember server cron jobs often run in UTC, not your laptop’s local timezone.',
+    ],
+    faqs: [
+      {
+        question: 'Why does a 13-digit timestamp give the wrong year in some tools?',
+        answer: '13 digits is milliseconds since epoch; 10 digits is seconds. This tool auto-detects both.',
+      },
+      {
+        question: 'Should I use cron or systemd timers on Linux?',
+        answer: 'systemd timers give you journal logging and dependency handling out of the box; classic cron is simpler for quick one-liners.',
+      },
+    ],
+    relatedLinks: [
+      { label: 'systemd cheat sheet (timers & calendar)', to: '/guides/systemd-cheat-sheet' },
+      { label: 'Fix "No space left on device"', to: '/errors/no-space-left-on-device' },
+    ],
+  },
+};

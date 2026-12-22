@@ -48,11 +48,17 @@ describe('pivot content integrity', () => {
     expect(SITE.disambiguation).toContain('open-compass DevBench');
   });
 
-  it('does not contain fabricated timing values on pending benchmarks', () => {
+  it('does not contain fabricated timing values on unbenchmarked pages', () => {
     for (const comp of COMPARISONS) {
       if (comp.benchmarkStatus === 'pending') {
         for (const row of comp.benchmarks) {
           expect(row.toolATime).toBe('Pending real run');
+          expect(row.command.length).toBeGreaterThan(0);
+        }
+      }
+      if (comp.benchmarkStatus === 'editorial') {
+        for (const row of comp.benchmarks) {
+          expect(row.toolATime).toBe('Not benchmarked — see methodology');
           expect(row.command.length).toBeGreaterThan(0);
         }
       }
