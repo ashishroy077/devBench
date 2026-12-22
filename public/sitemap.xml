@@ -48,6 +48,17 @@
   <url><loc>https://devbench.cv/guides/curl-cheat-sheet</loc></url>
   <url><loc>https://devbench.cv/guides/systemd-cheat-sheet</loc></url>
   <url><loc>https://devbench.cv/guides/ffmpeg-cheat-sheet</loc></url>
+  <url><loc>https://devbench.cv/repos</loc></url>
+  <url><loc>https://devbench.cv/repos/ripgrep</loc></url>
+  <url><loc>https://devbench.cv/repos/fd</loc></url>
+  <url><loc>https://devbench.cv/repos/fzf</loc></url>
+  <url><loc>https://devbench.cv/repos/bat</loc></url>
+  <url><loc>https://devbench.cv/repos/eza</loc></url>
+  <url><loc>https://devbench.cv/repos/zoxide</loc></url>
+  <url><loc>https://devbench.cv/repos/delta</loc></url>
+  <url><loc>https://devbench.cv/repos/lazygit</loc></url>
+  <url><loc>https://devbench.cv/repos/jq</loc></url>
+  <url><loc>https://devbench.cv/repos/uv</loc></url>
   <url><loc>https://devbench.cv/newsletter</loc></url>
   <url><loc>https://devbench.cv/about</loc></url>
   <url><loc>https://devbench.cv/contact</loc></url>

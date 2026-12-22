@@ -19,6 +19,12 @@ const GuidesIndexPage = lazy(() =>
 const GuideDetailPage = lazy(() =>
   import('./pages/GuideDetailPage').then((m) => ({ default: m.GuideDetailPage }))
 );
+const ReposIndexPage = lazy(() =>
+  import('./pages/ReposIndexPage').then((m) => ({ default: m.ReposIndexPage }))
+);
+const RepoDetailPage = lazy(() =>
+  import('./pages/RepoDetailPage').then((m) => ({ default: m.RepoDetailPage }))
+);
 const NewsletterPage = lazy(() =>
   import('./pages/NewsletterPage').then((m) => ({ default: m.NewsletterPage }))
 );
@@ -143,9 +149,11 @@ export const App: React.FC = () => {
               <Route path="/codec" element={<Navigate to="/tools/base64-url" replace />} />
               <Route path="/time-cron" element={<Navigate to="/tools/time-cron" replace />} />
 
-              {/* Guides & Editorial */}
+              {/* Guides, Repos & Editorial */}
               <Route path="/guides" element={<GuidesIndexPage />} />
               <Route path="/guides/:slug" element={<GuideDetailPage />} />
+              <Route path="/repos" element={<ReposIndexPage />} />
+              <Route path="/repos/:slug" element={<RepoDetailPage />} />
               <Route path="/newsletter" element={<NewsletterPage />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/contact" element={<ContactPage />} />

@@ -1,10 +1,11 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { AlertTriangle, BookOpen, CornerDownLeft, Gauge, Home, Moon, Search, Sun, Trophy } from 'lucide-react';
+import { AlertTriangle, BookOpen, CornerDownLeft, Gauge, GitBranch, Home, Moon, Search, Sun, Trophy } from 'lucide-react';
 import { TOOLS } from '../data/tools';
 import { COMPARISONS } from '../data/comparisons';
 import { GUIDES } from '../data/guides';
 import { ERROR_FIXES } from '../data/errors';
+import { REPOS } from '../data/repos';
 import { usePreferences } from '../contexts/PreferencesContext';
 import { ToolIcon } from './ToolIcon';
 
@@ -93,6 +94,18 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose })
       },
     }));
 
+    const repoItems: PaletteItem[] = REPOS.map((r) => ({
+      id: `repo-${r.slug}`,
+      title: `${r.name} (${r.repo})`,
+      subtitle: `${r.replaces ? `Replaces ${r.replaces} · ` : ''}${r.oneLiner}`,
+      keywords: ['repo', 'github', r.slug, r.repo, r.owner, r.replaces, r.language, ...r.categories],
+      icon: <GitBranch className="h-4 w-4" />,
+      action: () => {
+        navigate(`/repos/${r.slug}`);
+        onClose();
+      },
+    }));
+
     return [
       {
         id: 'action-leaderboard',
@@ -107,6 +120,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose })
       },
       ...comparisonItems,
       ...guideItems,
+      ...repoItems,
       ...errorItems,
       ...toolItems,
       {

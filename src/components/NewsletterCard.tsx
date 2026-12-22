@@ -4,9 +4,17 @@ import { SITE } from '../data/site';
 
 interface NewsletterCardProps {
   compact?: boolean;
+  badge?: string;
+  heading?: string;
+  subtitle?: string;
 }
 
-export const NewsletterCard: React.FC<NewsletterCardProps> = ({ compact = false }) => {
+export const NewsletterCard: React.FC<NewsletterCardProps> = ({
+  compact = false,
+  badge = 'Weekly Benchmark Digest',
+  heading = 'One tool benchmark a week',
+  subtitle = SITE.newsletterCadence,
+}) => {
   const [email, setEmail] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
@@ -27,13 +35,13 @@ export const NewsletterCard: React.FC<NewsletterCardProps> = ({ compact = false 
         <div className="space-y-1 max-w-xl">
           <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#25B979] dark:text-[#2AC984]">
             <Mail className="h-3.5 w-3.5" />
-            <span>Weekly Benchmark Digest</span>
+            <span>{badge}</span>
           </div>
           <h2 className={`${compact ? 'text-sm' : 'text-base'} font-bold text-[#111827] dark:text-white`}>
-            One tool benchmark a week
+            {heading}
           </h2>
           <p className="text-xs text-[#6B7280] dark:text-[#9CA3AF]">
-            {SITE.newsletterCadence}
+            {subtitle}
           </p>
         </div>
 

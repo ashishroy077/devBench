@@ -123,3 +123,69 @@ export interface GuideEntry {
   relatedComparisons: string[];
   relatedToolPath?: string;
 }
+
+export type RepoCategory =
+  | 'Search & navigation'
+  | 'Reading & viewing'
+  | 'Git'
+  | 'Data & text'
+  | 'Python & language tooling';
+
+export interface RepoSetupStep {
+  title: string;
+  command: string;
+  note?: string;
+}
+
+export interface RepoEntry {
+  slug: string;
+  name: string;
+  repo: string;
+  repoUrl: string;
+  docsUrl: string;
+  owner: string;
+  language: string;
+  license: string;
+  categories: RepoCategory[];
+  replaces: string;
+  bestFor: string;
+  oneLiner: string;
+  seoTitle: string;
+  metaDescription: string;
+  h1: string;
+  editorPick: boolean;
+  verified: 'live' | 'docs-based';
+  versionTested?: string;
+  osTested?: string;
+  lastChecked: string;
+  datePublished: string;
+  dateUpdated: string;
+  verdict: {
+    useIf: string;
+    skipIf: string;
+  };
+  plainEnglish: string;
+  whoFor: string[];
+  whoNotFor: string[];
+  benefits: string[];
+  setupSteps: RepoSetupStep[];
+  workedExample: {
+    label: string;
+    input?: string;
+    command: string;
+    output: string;
+    disclosure: string;
+  };
+  limits: string[];
+  alternatives: {
+    name: string;
+    whenItWins: string;
+    compareSlug?: string;
+  }[];
+  faqs: FaqItem[];
+  relatedRepos: string[];
+  relatedCompare: string[];
+  relatedGuides: string[];
+  relatedTools: string[];
+  relatedErrors: string[];
+}

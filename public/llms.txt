@@ -33,6 +33,20 @@ DevBench (devbench.cv) is an independent developer-tools publication. Not affili
 - [systemd cheat sheet](https://devbench.cv/guides/systemd-cheat-sheet): `systemctl`, `journalctl`, and timers verified on systemd 255.
 - [ffmpeg cheat sheet](https://devbench.cv/guides/ffmpeg-cheat-sheet): 15 video/audio commands verified live on ffmpeg 9.1.
 
+## GitHub Repo Explainers
+
+- [All Repo Explainers](https://devbench.cv/repos): Plain-English explainers for popular developer GitHub repositories — what each does, who should skip it, 5-step setup, and honest limits.
+- [ripgrep (BurntSushi/ripgrep)](https://devbench.cv/repos/ripgrep): Fast code search that respects `.gitignore`. Verified live (ripgrep 14.1.0).
+- [fd (sharkdp/fd)](https://devbench.cv/repos/fd): Simpler file finder with smart defaults. Verified live (fd 9.0.0).
+- [fzf (junegunn/fzf)](https://devbench.cv/repos/fzf): General-purpose command-line fuzzy finder. Docs-based.
+- [bat (sharkdp/bat)](https://devbench.cv/repos/bat): Syntax-highlighted file viewer with git markers. Docs-based.
+- [eza (eza-community/eza)](https://devbench.cv/repos/eza): Maintained fork of exa with git-aware listings and built-in `--tree`. Docs-based.
+- [zoxide (ajeetdsouza/zoxide)](https://devbench.cv/repos/zoxide): Smarter `cd` using frecency ranking. Docs-based.
+- [delta (dandavison/delta)](https://devbench.cv/repos/delta): Syntax-highlighting pager for `git diff`. Docs-based.
+- [lazygit (jesseduffield/lazygit)](https://devbench.cv/repos/lazygit): Terminal UI for staging hunks, rebasing, and resolving conflicts. Docs-based.
+- [jq (jqlang/jq)](https://devbench.cv/repos/jq): Command-line JSON processor. Verified live (jq-1.7).
+- [uv (astral-sh/uv)](https://devbench.cv/repos/uv): Fast Rust-based Python package and project manager. Docs-based.
+
 ## Error Fixes
 
 - [All Error Fixes](https://devbench.cv/errors): Answer-first diagnostics for common terminal, Git, Python, Docker, and Kubernetes errors.
