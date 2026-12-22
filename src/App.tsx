@@ -83,6 +83,9 @@ const UuidGeneratorPage = lazy(() =>
 const ConfigGeneratorPage = lazy(() =>
   import('./pages/ConfigGeneratorPage').then((m) => ({ default: m.ConfigGeneratorPage }))
 );
+const QrBarcodeGeneratorPage = lazy(() =>
+  import('./pages/QrBarcodeGeneratorPage').then((m) => ({ default: m.QrBarcodeGeneratorPage }))
+);
 const ErrorsIndexPage = lazy(() =>
   import('./pages/ErrorsIndexPage').then((m) => ({ default: m.ErrorsIndexPage }))
 );
@@ -129,6 +132,7 @@ export const App: React.FC = () => {
               <Route path="/tools/time-cron" element={<><TimeCronPage /><ToolSeoContent toolId="time-cron" /></>} />
               <Route path="/tools/uuid-generator" element={<><UuidGeneratorPage /><ToolSeoContent toolId="uuid" /></>} />
               <Route path="/tools/config-generator" element={<><ConfigGeneratorPage /><ToolSeoContent toolId="config-gen" /></>} />
+              <Route path="/tools/qr-barcode-generator" element={<><QrBarcodeGeneratorPage /><ToolSeoContent toolId="qr-barcode" /></>} />
 
               {/* Error Fixes & Leaderboard */}
               <Route path="/errors" element={<ErrorsIndexPage />} />

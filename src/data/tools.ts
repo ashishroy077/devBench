@@ -127,6 +127,15 @@ export const TOOLS: ToolMeta[] = [
     category: 'utilities',
     keywords: ['gitignore', 'docker-compose', 'compose', 'nginx', 'config', 'generator', 'template', 'spa'],
   },
+  {
+    id: 'qr-barcode',
+    path: '/tools/qr-barcode-generator',
+    title: 'QR Code & Barcode Generator',
+    shortTitle: 'QR & Barcode',
+    description: 'Generate QR codes (URL, text, WiFi, vCard, email, SMS, phone) and barcodes (Code 128, EAN-13, UPC-A, Code 39, ITF-14) locally with PNG/SVG export.',
+    category: 'utilities',
+    keywords: ['qr', 'qrcode', 'barcode', 'ean13', 'ean-13', 'upc', 'code128', 'wifi', 'vcard', 'svg', 'png'],
+  },
 ];
 
 export function getToolByPath(pathname: string): ToolMeta | undefined {

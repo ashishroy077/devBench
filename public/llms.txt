@@ -76,6 +76,7 @@ DevBench (devbench.cv) is an independent developer-tools publication. Not affili
 - [Timestamp & Cron Explainer](https://devbench.cv/tools/time-cron)
 - [UUID Generator & Validator](https://devbench.cv/tools/uuid-generator)
 - [Config Generators (.gitignore, compose.yaml, nginx.conf)](https://devbench.cv/tools/config-generator)
+- [QR Code & Barcode Generator](https://devbench.cv/tools/qr-barcode-generator): Generate QR codes (URL, text, WiFi, vCard, email, SMS, phone) and barcodes (Code 128, EAN-13, UPC-A, Code 39, ITF-14) 100% locally with PNG/SVG download.
 
 ## Policies & Editorial
 

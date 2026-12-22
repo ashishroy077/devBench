@@ -11,7 +11,8 @@ export type ToolId =
   | 'codec'
   | 'time-cron'
   | 'uuid'
-  | 'config-gen';
+  | 'config-gen'
+  | 'qr-barcode';
 
 export type ToolCategory = 'formatters' | 'compare' | 'testing' | 'encoding' | 'utilities';
 
