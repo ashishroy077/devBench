@@ -6,5 +6,11 @@
     "directory": "./dist",
     "not_found_handling": "single-page-application",
     "binding": "ASSETS"
-  }
+  },
+  "kv_namespaces": [
+    {
+      "binding": "NEWSLETTER_KV",
+      "id": "b5a94356ea864e5bbd8848136b9d3708"
+    }
+  ]
 }
