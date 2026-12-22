@@ -36,6 +36,7 @@ DevBench (devbench.cv) is an independent developer-tools publication. Not affili
 ## GitHub Repo Explainers
 
 - [All Repo Explainers](https://devbench.cv/repos): Plain-English explainers for popular developer GitHub repositories — what each does, who should skip it, 5-step setup, and honest limits.
+- [Repo of the Week Archive](https://devbench.cv/repos/repo-of-the-week): Weekly editorial picks, newest first, starting with uv (Week of 22 Dec 2026).
 - [ripgrep (BurntSushi/ripgrep)](https://devbench.cv/repos/ripgrep): Fast code search that respects `.gitignore`. Verified live (ripgrep 14.1.0).
 - [fd (sharkdp/fd)](https://devbench.cv/repos/fd): Simpler file finder with smart defaults. Verified live (fd 9.0.0).
 - [fzf (junegunn/fzf)](https://devbench.cv/repos/fzf): General-purpose command-line fuzzy finder. Docs-based.
