@@ -150,13 +150,14 @@ export const RepoDetailPage: React.FC = () => {
         )}
         {weekStatus && !weekStatus.isCurrent && (
           <p className="text-[11px] font-mono text-[#6B7280] dark:text-[#9CA3AF]">
-            Repo of the Week, week of {formatWeekDate(weekStatus.weekOf)} ·{' '}
+            Repo of the Week, week of {formatWeekDate(weekStatus.weekOf)} —{' '}
             <Link
               to="/repos/repo-of-the-week"
               className="font-semibold text-[#25B979] hover:underline dark:text-[#2AC984]"
             >
-              Archive
+              see all past picks
             </Link>
+            .
           </p>
         )}
       </header>
