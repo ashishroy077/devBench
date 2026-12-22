@@ -44,7 +44,23 @@ export const AboutPage: React.FC = () => {
         <div className="space-y-1">
           <h2 className="text-sm font-bold text-[#111827] dark:text-white">Who runs it</h2>
           <p>
-            <strong className="text-[#111827] dark:text-white">{SITE.authorName}</strong>, a developer who got tired of &ldquo;10x faster&rdquo; claims with no test behind them.
+            <a
+              href={SITE.authorUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[#25B979] hover:underline dark:text-[#2AC984]"
+            >
+              {SITE.authorName}
+            </a>{' '}
+            (<a
+              href={SITE.authorUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono text-[#25B979] hover:underline dark:text-[#2AC984]"
+            >
+              ashishroy.cv
+            </a>
+            ), a developer who got tired of &ldquo;10x faster&rdquo; claims with no test behind them.
           </p>
         </div>
 

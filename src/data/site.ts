@@ -8,6 +8,7 @@ export const SITE = {
   disambiguation:
     "DevBench (devbench.cv) is an independent developer-tools publication. Not affiliated with Microsoft's DevBench benchmark or the open-compass DevBench project.",
   authorName: 'Ashish Roy',
+  authorUrl: 'https://ashishroy.cv',
   contactEmail: 'contact@devbench.cv',
   location: 'Hyderabad, India',
   channelName: 'Terminal & Tool',
