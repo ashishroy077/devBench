@@ -3,10 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { ToolSeoContent } from './components/ToolSeoContent';
 import { PreferencesProvider } from './contexts/PreferencesContext';
-
-const HomePage = lazy(() =>
-  import('./pages/HomePage').then((m) => ({ default: m.HomePage }))
-);
+import { HomePage } from './pages/HomePage';
 const CompareIndexPage = lazy(() =>
   import('./pages/CompareIndexPage').then((m) => ({ default: m.CompareIndexPage }))
 );
@@ -94,7 +91,7 @@ const PrivacyPage = lazy(() =>
 );
 
 const RouteLoader: React.FC = () => (
-  <div className="flex h-full items-center justify-center p-8 text-xs font-mono text-slate-500 dark:text-slate-400">
+  <div className="flex min-h-[75vh] items-center justify-center p-8 text-xs font-mono text-slate-500 dark:text-slate-400">
     Loading...
   </div>
 );
