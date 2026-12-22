@@ -127,6 +127,11 @@ export const LeaderboardPage: React.FC = () => {
                       <span className="font-bold text-[#111827] dark:text-white">{row.task}</span>
                     )}
                     <div className="mt-0.5 font-mono text-[10px] text-[#8C95A6]">{row.machine}</div>
+                    {row.cmd && (
+                      <code className="mt-1 block max-w-md overflow-x-auto whitespace-nowrap rounded bg-[#F7F8FA] px-1.5 py-0.5 font-mono text-[10px] text-[#4B5563] dark:bg-[#101214] dark:text-[#9CA3AF]">
+                        {row.cmd}
+                      </code>
+                    )}
                     {row.note && (
                       <div className="mt-0.5 text-[10.5px] text-[#6B7280] dark:text-[#9CA3AF]">
                         {row.note}
