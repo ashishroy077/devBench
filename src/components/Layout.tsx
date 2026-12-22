@@ -4,6 +4,7 @@ import {
   AlertTriangle,
   BookOpen,
   Gauge,
+  GitBranch,
   Home,
   Info,
   Mail,
@@ -51,6 +52,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
     { to: '/leaderboard', label: 'Leaderboard', icon: Trophy, end: false },
     { to: '/tools', label: 'Tools', icon: Wrench, end: false },
     { to: '/guides', label: 'Guides', icon: BookOpen, end: false },
+    { to: '/repos', label: 'Repo Explainers', icon: GitBranch, end: false },
     { to: '/errors', label: 'Errors', icon: AlertTriangle, end: false },
     { to: '/newsletter', label: 'Newsletter', icon: Mail, end: false },
   ];
@@ -284,20 +286,21 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
 
               <nav
                 aria-label="Primary navigation"
-                className="hidden md:flex items-center gap-1 pl-2 text-xs font-medium"
+                className="hidden lg:flex items-center gap-0.5 pl-1 text-xs font-medium shrink-0"
               >
                 {[
                   { to: '/compare', label: 'Compare' },
                   { to: '/leaderboard', label: 'Leaderboard' },
                   { to: '/tools', label: 'Tools' },
                   { to: '/guides', label: 'Guides' },
+                  { to: '/repos', label: 'Repo Explainers' },
                   { to: '/errors', label: 'Errors' },
                 ].map((item) => (
                   <NavLink
                     key={item.to}
                     to={item.to}
                     className={({ isActive }) =>
-                      `rounded-lg px-2.5 py-1.5 transition-colors ${
+                      `whitespace-nowrap shrink-0 rounded-lg px-2 py-1.5 transition-colors ${
                         isActive
                           ? 'bg-[#2AC984]/10 text-[#10844D] dark:text-[#2AC984] font-semibold'
                           : 'text-[#6B7280] hover:bg-[#F7F8FA] hover:text-[#111827] dark:text-[#9CA3AF] dark:hover:bg-[#1C1E22] dark:hover:text-white'
@@ -312,20 +315,21 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
               <button
                 type="button"
                 onClick={() => setPaletteOpen(true)}
-                className="flex items-center gap-2 rounded-lg bg-[#F7F8FA] px-3 sm:px-3.5 py-2 text-xs text-[#4B5563] hover:text-[#111827] dark:bg-[#1C1E22] dark:text-[#9CA3AF] dark:hover:text-white transition-colors flex-1 max-w-xs min-w-0 border border-transparent focus:border-[#2AC984]/40"
+                aria-label="Search benchmarks, repos, tools"
+                className="flex items-center gap-2 rounded-lg bg-[#F7F8FA] px-2.5 sm:px-3 py-2 text-xs text-[#4B5563] hover:text-[#111827] dark:bg-[#1C1E22] dark:text-[#9CA3AF] dark:hover:text-white transition-colors min-w-0 max-w-xs border border-transparent focus:border-[#2AC984]/40 shrink"
               >
                 <Search className="h-3.5 w-3.5 shrink-0" />
-                <span className="flex-1 text-left truncate">Search benchmarks, tools...</span>
-                <kbd className="hidden sm:inline-block rounded bg-white px-1.5 py-0.5 font-mono text-[10px] text-[#4B5563] shadow-sm dark:bg-[#151719] dark:text-[#9CA3AF]">
+                <span className="hidden sm:inline flex-1 text-left truncate">Search...</span>
+                <kbd className="hidden xl:inline-block rounded bg-white px-1.5 py-0.5 font-mono text-[10px] text-[#4B5563] shadow-sm dark:bg-[#151719] dark:text-[#9CA3AF] shrink-0">
                   ⌘K
                 </kbd>
               </button>
             </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2 shrink-0">
             {/* Active Context Badge */}
-            <div className="hidden md:flex items-center gap-2 rounded-lg bg-[#F7F8FA] px-3 py-1.5 text-xs dark:bg-[#1C1E22]">
-              <span className="h-2 w-2 rounded-full bg-[#2AC984]" />
+            <div className="hidden xl:flex items-center gap-2 whitespace-nowrap rounded-lg bg-[#F7F8FA] px-3 py-1.5 text-xs dark:bg-[#1C1E22] shrink-0">
+              <span className="h-2 w-2 rounded-full bg-[#2AC984] shrink-0" />
               <span className="font-medium text-[#111827] dark:text-white">
                 {activeTool ? activeTool.shortTitle : 'Workbench'}
               </span>
