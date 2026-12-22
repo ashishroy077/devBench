@@ -77,9 +77,9 @@ function RepoCard({ entry }: { entry: RepoEntry }) {
       <div className="mt-4 space-y-2 border-t border-[#F0F2F5] pt-3 dark:border-[#22252A]">
         <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 font-mono text-[10.5px] text-[#6B7280] dark:text-[#9CA3AF]">
           <span>
-            {entry.language} · {entry.license}
+            ★ {entry.stars.toLocaleString('en-US')} · {entry.language} · {entry.license}
           </span>
-          <span>Checked {entry.lastChecked}</span>
+          <span>Stars {entry.starsChecked}</span>
         </div>
         <div className="flex items-center justify-between text-xs font-semibold text-[#25B979] dark:text-[#2AC984]">
           <span>Read explainer</span>
@@ -144,13 +144,13 @@ export const ReposIndexPage: React.FC = () => {
     });
   }, [query, activeCategory]);
 
-  const recentlyUpdated = useMemo(
-    () =>
-      [...REPOS]
-        .sort((a, b) => b.lastChecked.localeCompare(a.lastChecked) || a.name.localeCompare(b.name))
-        .slice(0, 6),
-    []
-  );
+  const isFiltering = query.trim() !== '' || activeCategory !== 'All';
+  // Unfiltered: editor picks live only in the compact Start here strip, so
+  // exclude them here to avoid identical cards repeating down the page.
+  // Filtered: search/category scope covers every repo, picks included.
+  const listedRepos = isFiltering
+    ? filteredRepos
+    : filteredRepos.filter((entry) => !entry.editorPick);
 
   return (
     <div className="mx-auto w-full max-w-[1200px] space-y-8 p-4 sm:p-6">
@@ -168,7 +168,7 @@ export const ReposIndexPage: React.FC = () => {
         </p>
         <p className="text-[11px] text-[#6B7280] dark:text-[#9CA3AF]">
           Independent explainers — not affiliated with or endorsed by any repository listed below.
-          We publish no star counts, ratings, or fabricated speed multipliers.
+          Star counts are from GitHub, dated on each card. No ratings or fabricated speed multipliers.
         </p>
       </header>
 
@@ -206,9 +206,9 @@ export const ReposIndexPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Start here: Editor picks */}
-      <section className="space-y-4">
-        <div className="flex items-center justify-between gap-2">
+      {/* Start here: compact editor picks, hidden while filtering */}
+      {!isFiltering && (
+        <section className="space-y-3">
           <div className="space-y-0.5">
             <h2 className="flex items-center gap-2 text-lg font-bold text-[#111827] dark:text-white">
               <Star className="h-4 w-4 text-[#2AC984]" />
@@ -218,26 +218,39 @@ export const ReposIndexPage: React.FC = () => {
               Six repos that earn their spot on most developer machines within the first week.
             </p>
           </div>
-          <span className="font-mono text-[11px] text-[#6B7280] dark:text-[#9CA3AF]">
-            {EDITOR_PICK_REPOS.length} picks
-          </span>
-        </div>
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {EDITOR_PICK_REPOS.map((entry) => (
-            <RepoCard key={entry.slug} entry={entry} />
-          ))}
-        </div>
-      </section>
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            {EDITOR_PICK_REPOS.map((entry) => (
+              <Link
+                key={entry.slug}
+                to={`/repos/${entry.slug}`}
+                className="group flex items-center justify-between gap-3 rounded-lg border border-[#2AC984]/30 bg-[#2AC984]/5 px-3.5 py-2.5 transition-colors hover:border-[#2AC984]/60 dark:bg-[#2AC984]/10"
+              >
+                <span className="min-w-0">
+                  <span className="block truncate text-sm font-bold text-[#111827] group-hover:text-[#25B979] dark:text-white dark:group-hover:text-[#2AC984]">
+                    {entry.name}
+                  </span>
+                  <span className="block truncate text-[11px] text-[#6B7280] dark:text-[#9CA3AF]">
+                    ★ {entry.stars.toLocaleString('en-US')} · Replaces {entry.replaces}
+                  </span>
+                </span>
+                <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#25B979] transition-transform group-hover:translate-x-0.5 dark:text-[#2AC984]" />
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
-      {/* All repos */}
+      {/* All repos (editor picks excluded when unfiltered — see Start here) */}
       <section className="space-y-4">
         <div className="flex items-center justify-between gap-2">
-          <h2 className="text-lg font-bold text-[#111827] dark:text-white">All repos</h2>
+          <h2 className="text-lg font-bold text-[#111827] dark:text-white">
+            {isFiltering ? 'Matching repos' : 'More repos'}
+          </h2>
           <span className="font-mono text-[11px] text-[#6B7280] dark:text-[#9CA3AF]">
-            Showing {filteredRepos.length} of {REPOS.length}
+            Showing {listedRepos.length} of {REPOS.length}
           </span>
         </div>
-        {filteredRepos.length === 0 ? (
+        {listedRepos.length === 0 ? (
           <div className="rounded-xl border border-[#E8ECF0] bg-white p-8 text-center text-xs text-[#6B7280] dark:border-[#22252A] dark:bg-[#151719] dark:text-[#9CA3AF]">
             No repos match “{query}” in {activeCategory}.{' '}
             <button
@@ -253,41 +266,13 @@ export const ReposIndexPage: React.FC = () => {
           </div>
         ) : (
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {filteredRepos.map((entry) => (
+            {listedRepos.map((entry) => (
               <RepoCard key={entry.slug} entry={entry} />
             ))}
           </div>
         )}
       </section>
 
-      {/* Recently added / re-checked */}
-      <section className="rounded-xl border border-[#E8ECF0] bg-white p-5 sm:p-6 shadow-[0_2px_12px_rgba(15,23,42,0.04)] dark:border-[#22252A] dark:bg-[#151719] dark:shadow-none">
-        <h2 className="mb-3 text-base font-bold text-[#111827] dark:text-white">
-          Recently added / re-checked
-        </h2>
-        <div className="divide-y divide-[#F0F2F5] dark:divide-[#22252A]">
-          {recentlyUpdated.map((entry) => (
-            <Link
-              key={entry.slug}
-              to={`/repos/${entry.slug}`}
-              className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-xs hover:text-[#25B979] dark:hover:text-[#2AC984]"
-            >
-              <div className="flex items-center gap-2 min-w-0">
-                <span className="font-semibold text-[#111827] dark:text-white">{entry.name}</span>
-                <span className="font-mono text-[11px] text-[#6B7280] dark:text-[#9CA3AF] truncate">
-                  {entry.repo}
-                </span>
-              </div>
-              <div className="flex items-center gap-2.5 shrink-0">
-                <VerifiedBadge entry={entry} />
-                <span className="font-mono text-[11px] text-[#6B7280] dark:text-[#9CA3AF]">
-                  {entry.lastChecked}
-                </span>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
 
       {/* Newsletter */}
       <NewsletterCard

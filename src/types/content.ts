@@ -141,6 +141,8 @@ export interface RepoEntry {
   slug: string;
   name: string;
   repo: string;
+  stars: number;
+  starsChecked: string;
   repoUrl: string;
   docsUrl: string;
   owner: string;

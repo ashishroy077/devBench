@@ -205,7 +205,7 @@ export const HomePage: React.FC = () => {
 
                 <div className="rounded-lg bg-[#F7F8FA] px-3 py-2 font-mono text-[10.5px] text-[#4B5563] dark:bg-[#101214] dark:text-[#9CA3AF]">
                   {repoOfWeek.pick.category} · {repoOfWeek.pick.licence} · replaces{' '}
-                  {repoOfWeek.pick.replaces} · {getHonestyLabel(repoOfWeek.pick.honesty)}
+                  {repoOfWeek.pick.replaces} · ★ {repoOfWeek.repo.stars.toLocaleString('en-US')} ({repoOfWeek.repo.starsChecked}) · {getHonestyLabel(repoOfWeek.pick.honesty)}
                 </div>
               </div>
 

@@ -186,13 +186,24 @@ export const RepoDetailPage: React.FC = () => {
 
       {/* Repo facts strip */}
       <section className={cardSurface}>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 text-xs">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-5 text-xs">
           <div>
             <div className="text-[10px] font-semibold uppercase tracking-wider text-[#6B7280] dark:text-[#9CA3AF]">
               Owner
             </div>
             <div className="mt-0.5 font-mono font-medium text-[#111827] dark:text-white">
               {entry.owner}
+            </div>
+          </div>
+          <div>
+            <div className="text-[10px] font-semibold uppercase tracking-wider text-[#6B7280] dark:text-[#9CA3AF]">
+              GitHub stars
+            </div>
+            <div className="mt-0.5 font-mono font-medium text-[#111827] dark:text-white">
+              ★ {entry.stars.toLocaleString('en-US')}
+              <span className="block text-[10px] font-normal text-[#6B7280] dark:text-[#9CA3AF]">
+                as of {entry.starsChecked}
+              </span>
             </div>
           </div>
           <div>

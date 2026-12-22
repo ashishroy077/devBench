@@ -151,7 +151,7 @@ export const RepoOfTheWeekPage: React.FC = () => {
 
                 <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#F0F2F5] pt-3 dark:border-[#22252A]">
                   <span className="font-mono text-[11px] text-[#6B7280] dark:text-[#9CA3AF]">
-                    {entry.category} · {entry.licence} · replaces {entry.replaces}
+                    {entry.category} · {entry.licence} · replaces {entry.replaces}{repo ? ` · ★ ${repo.stars.toLocaleString('en-US')} (${repo.starsChecked})` : ''}
                   </span>
                   <Link
                     to={`/repos/${entry.slug}`}
