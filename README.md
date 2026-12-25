@@ -12,7 +12,7 @@
 - **[Repo explainers](https://devbench.cv/repos)** — popular GitHub repos in plain English: who should use/skip, 5-step setup, dated star counts, honest limits. Plus a weekly [Repo of the Week](https://devbench.cv/repos/repo-of-the-week).
 - **[Articles](https://devbench.cv/articles)** — evergreen explainers (Year 2038, floating point, DNS, hashing) and hands-on tech news, each with a demo actually run. Two new articles a week.
 - **[Error fixes](https://devbench.cv/errors)** — exact commands for `command not found`, EADDRINUSE, merge conflicts, SSH publickey, CrashLoopBackOff, and friends.
-- **[Free tools](https://devbench.cv/tools)** — JSON/YAML formatters and diffs, regex tester, JWT decoder, base64/URL codec, cron explainer, UUID and QR/barcode generators. Every tool runs 100% locally in your browser; payloads never leave your machine.
+- **[Free tools](https://devbench.cv/tools)** — 20 browser-local utilities: JSON/YAML/SQL formatters, diffs, regex tester, JWT decoder, base64/URL codec, cron explainer, UUID and QR/barcode generators, hash & password generator, Markdown previewer, TOML/.env validator, image compressor, and PDF resizer + merger. Every tool runs 100% locally in your browser; payloads never leave your machine.
 
 ## How we test
 

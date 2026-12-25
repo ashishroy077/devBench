@@ -99,6 +99,13 @@ DevBench (devbench.cv) is an independent developer-tools publication. Not affili
 - [UUID Generator & Validator](https://devbench.cv/tools/uuid-generator): Generate bulk UUID v4 and time-ordered v7 identifiers locally with format toggles and instant validation.
 - [Config Generators (.gitignore, Compose, nginx)](https://devbench.cv/tools/config-generator): Generate ready-to-paste .gitignore, docker-compose.yml, and nginx.conf files 100% locally.
 - [QR Code & Barcode Generator](https://devbench.cv/tools/qr-barcode-generator): Generate QR codes (URL, text, WiFi, vCard, email, SMS, phone) and barcodes (Code 128, EAN-13, UPC-A, Code 39, ITF-14) locally with PNG/SVG…
+- [Hash Generator & Password Generator](https://devbench.cv/tools/hash-password-generator): SHA-1/256/384/512 and HMAC-SHA-256 hashes, plus strong passwords, passphrases and API keys with entropy readout — WebCrypto, locally.
+- [SQL Formatter & Minifier](https://devbench.cv/tools/sql-formatter): Format or minify SQL for PostgreSQL, MySQL, SQLite, BigQuery, Snowflake and more, with keyword casing and indent controls.
+- [Markdown Previewer](https://devbench.cv/tools/markdown-previewer): Live GitHub-flavoured Markdown preview, sanitized before rendering, with word count and .md/.html export.
+- [TOML & .env Validator / Converter](https://devbench.cv/tools/toml-env): Validate TOML with line/column errors, convert TOML ↔ JSON, and check .env files for duplicate keys and quoting traps — secrets stay local.
+- [Image Compressor & Converter](https://devbench.cv/tools/image-compressor): Compress, resize and convert images to JPEG, PNG or WebP in your browser — EXIF stripped, photos never uploaded.
+- [PDF Resizer — Page Size & File Shrink](https://devbench.cv/tools/pdf-resizer): Resize PDF pages to A4, Letter, Legal, A5 or custom sizes losslessly, with an optional rasterize shrink mode — 100% local.
+- [PDF Merger — Combine PDFs Locally](https://devbench.cv/tools/pdf-merger): Merge multiple PDFs in your browser with reordering and per-file page ranges. Lossless, no uploads, no page limits.
 
 ## Policies & Editorial
 

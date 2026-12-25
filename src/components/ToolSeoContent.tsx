@@ -2,6 +2,8 @@ import React, { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { TOOL_SEO_GUIDES } from '../data/toolContent';
+import { CATEGORY_LABELS, TOOLS } from '../data/tools';
+import { ToolIcon } from './ToolIcon';
 import { SITE } from '../data/site';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import type { ToolId } from '../types/tools';
@@ -46,6 +48,17 @@ export const ToolSeoContent: React.FC<ToolSeoContentProps> = ({ toolId, embedded
   });
 
   if (!guide || embedded) return null;
+
+  const current = TOOLS.find((t) => t.id === toolId);
+  const linkedPaths = new Set(guide.relatedLinks.map((l) => l.to));
+  const relatedTools = current
+    ? [
+        ...TOOLS.filter((t) => t.category === current.category && t.id !== toolId),
+        ...TOOLS.filter((t) => t.category !== current.category && t.id !== toolId),
+      ]
+        .filter((t) => !linkedPaths.has(t.path))
+        .slice(0, 4)
+    : [];
 
   return (
     <section className="mx-auto w-full max-w-[1440px] px-4 pb-6 sm:px-6">
@@ -101,6 +114,33 @@ export const ToolSeoContent: React.FC<ToolSeoContentProps> = ({ toolId, embedded
             ))}
           </div>
         </div>
+
+        {relatedTools.length > 0 && (
+          <div className="border-t border-[#F0F2F5] pt-4 dark:border-[#22252A] space-y-2.5">
+            <h2 className="text-sm font-bold text-[#111827] dark:text-white">Related tools</h2>
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              {relatedTools.map((t) => (
+                <Link
+                  key={t.id}
+                  to={t.path}
+                  className="group flex items-start gap-2.5 rounded-lg bg-[#F7F8FA] px-3 py-2.5 hover:border-[#2AC984]/50 dark:bg-[#1C1E22]"
+                >
+                  <span className="mt-0.5 text-[#2AC984]">
+                    <ToolIcon id={t.id} className="h-4 w-4" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-xs font-semibold text-[#111827] group-hover:text-[#25B979] dark:text-white dark:group-hover:text-[#2AC984]">
+                      {t.title}
+                    </span>
+                    <span className="block text-[11px] text-[#6B7280] dark:text-[#9CA3AF]">
+                      {CATEGORY_LABELS[t.category]} · runs locally
+                    </span>
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
 
         {guide.relatedLinks.length > 0 && (
           <div className="flex flex-wrap gap-2 border-t border-[#F0F2F5] pt-4 dark:border-[#22252A]">

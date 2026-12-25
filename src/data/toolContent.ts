@@ -506,4 +506,323 @@ export const TOOL_SEO_GUIDES: Partial<Record<Exclude<ToolId, 'home'>, ToolSeoGui
       { label: 'Config Generators', to: '/tools/config-generator' },
     ],
   },
+  'hash-password': {
+    seoTitle: 'Hash Generator & Password Generator (SHA-256, HMAC, Local) | DevBench',
+    metaDescription:
+      'Generate SHA-1/256/384/512 hashes, HMAC-SHA-256 signatures, strong passwords, passphrases and API keys entirely in your browser with WebCrypto. Nothing is uploaded.',
+    canonicalPath: '/tools/hash-password-generator',
+    what:
+      'A browser-local hashing and secret-generation tool. Type any text and get SHA-1, SHA-256, SHA-384 and SHA-512 digests plus an HMAC-SHA-256 signature if you add a key. Below that, generate passwords with chosen character classes, multi-word passphrases, and hex/base64url API keys — every random character drawn from crypto.getRandomValues with rejection sampling, with an honest entropy estimate in bits.',
+    howToUse: [
+      'Type or paste text; all four SHA digests update live. Add an HMAC key to also compute the HMAC-SHA-256 signature.',
+      'Set password length and character classes (optionally excluding ambiguous Il1O0), or pick passphrase words and separator.',
+      'Copy the secret into your password manager. Regenerate as often as you like — nothing is stored or sent anywhere.',
+    ],
+    example: {
+      label: 'SHA-256 of a known string',
+      input: 'abc',
+      output: 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad',
+    },
+    limitations: [
+      'Fast hashes (SHA-1/256/512) must never store passwords — use bcrypt, scrypt or Argon2id. SHA-1 is included only for checksums and legacy systems; MD5 is omitted entirely because it is broken.',
+      'Entropy figures assume uniform random selection, which holds for generated secrets here but not for passwords you invent yourself.',
+      'WebCrypto requires a secure context (https or localhost); on plain http the hashing section will report it is unavailable.',
+    ],
+    faqs: [
+      {
+        question: 'Is my text or password sent to a server?',
+        answer:
+          'No. Hashing uses the WebCrypto API and generation uses crypto.getRandomValues, both inside your browser tab. There is no upload, account or analytics on the values.',
+      },
+      {
+        question: 'Why is there no MD5 option?',
+        answer:
+          'MD5 has been collision-broken since 2004 and should not be used even for checksums where integrity matters. SHA-256 covers every legitimate MD5 use case; SHA-1 remains only because legacy systems still emit it.',
+      },
+      {
+        question: 'Password or passphrase — which is stronger?',
+        answer:
+          'At equal entropy both are equivalent against guessing. A 5-word passphrase from this 128-word list is about 35 bits plus the digit; a 20-character mixed password is over 120 bits. Passphrases win on memorability, passwords on raw strength per character.',
+      },
+      {
+        question: 'What is HMAC-SHA-256 for?',
+        answer:
+          'Signing a message with a shared secret key so the receiver can verify it was not tampered with — webhook signatures are the common case. Unlike a plain hash, someone without the key cannot forge it.',
+      },
+    ],
+    relatedLinks: [
+      { label: 'JWT Decoder & Inspector', to: '/tools/jwt-decoder' },
+      { label: 'UUID Generator & Validator', to: '/tools/uuid-generator' },
+      { label: 'Base64 / URL / Escape Codec', to: '/tools/base64-url' },
+    ],
+  },
+  sql: {
+    seoTitle: 'SQL Formatter & Minifier (Postgres, MySQL, SQLite — Local) | DevBench',
+    metaDescription:
+      'Format or minify SQL in your browser with dialect support for PostgreSQL, MySQL, SQLite, BigQuery, Snowflake and more. Keyword casing and indent controls, zero uploads.',
+    canonicalPath: '/tools/sql-formatter',
+    what:
+      'A dialect-aware SQL beautifier and minifier. Pick PostgreSQL, MySQL, SQLite, SQL Server, BigQuery, Snowflake, DuckDB or 8 other dialects, choose keyword casing and indent width, and get consistently formatted SQL live as you type. The minifier collapses whitespace while preserving string literals and comments verbatim.',
+    howToUse: [
+      'Paste a query (or load the sample) and select the dialect your database actually speaks.',
+      'Adjust keyword casing and indentation; the formatted output updates instantly.',
+      'Copy the result or download it as a .sql file. Switch to Minify for a one-line version.',
+    ],
+    example: {
+      label: 'One-liner to formatted PostgreSQL',
+      input: "select id, email from users where status='active' order by id;",
+      output: "SELECT\n  id,\n  email\nFROM\n  users\nWHERE\n  status = 'active'\nORDER BY\n  id;",
+    },
+    limitations: [
+      'Formatting is not validation: a query can format cleanly and still fail against your schema, and valid syntax in one dialect may not parse in another — pick the right dialect first.',
+      'Very exotic vendor syntax (procedural blocks, macros) may format imperfectly; the query logic itself is never rewritten.',
+    ],
+    faqs: [
+      {
+        question: 'Is my SQL uploaded anywhere?',
+        answer:
+          'No. Formatting runs in JavaScript in your tab, so table names, column names and literal values in your query never leave your machine.',
+      },
+      {
+        question: 'Does formatting change what my query does?',
+        answer:
+          'No. Only whitespace and keyword casing change. String literals and comments are preserved character-for-character, including by the minifier.',
+      },
+      {
+        question: 'Why did formatting fail on a query that runs fine?',
+        answer:
+          'Usually a dialect mismatch — for example MySQL backticks or T-SQL brackets parsed as PostgreSQL. Switch the dialect selector to your database and it should parse.',
+      },
+    ],
+    relatedLinks: [
+      { label: 'JSON Formatter & Validator', to: '/tools/json-formatter' },
+      { label: 'TOML & .env Validator / Converter', to: '/tools/toml-env' },
+    ],
+  },
+  markdown: {
+    seoTitle: 'Markdown Previewer (Live, Sanitized, Client-Side) | DevBench',
+    metaDescription:
+      'Write Markdown with a live sanitized preview in your browser. GitHub-flavoured Markdown, word count, copy HTML, download .md or standalone .html. Nothing is uploaded.',
+    canonicalPath: '/tools/markdown-previewer',
+    what:
+      'A live Markdown editor with GitHub-flavoured rendering — tables, task lists, fenced code, blockquotes. The preview HTML is sanitized with DOMPurify before it touches the DOM, so scripts, iframes and event-handler attributes in your document are stripped rather than executed. Export the source as .md, copy the sanitized HTML, or download a standalone .html file with inline styles.',
+    howToUse: [
+      'Type or paste Markdown on the left; the preview updates as you write.',
+      'Check the word count and reading time in the toolbar.',
+      'Copy HTML for a CMS, or download .md / standalone .html.',
+    ],
+    example: {
+      label: 'Heading, emphasis and a task list',
+      input: '# Release notes\n\nShip **faster**.\n\n- [x] Write\n- [ ] Ship',
+      output: '<h1>Release notes</h1>\n<p>Ship <strong>faster</strong>.</p>\n<ul><li>☑ Write</li><li>☐ Ship</li></ul>',
+    },
+    limitations: [
+      'Rendering follows GitHub-flavoured Markdown; other flavours (footnotes, math, Mermaid diagrams) are not rendered and will show as plain text or code.',
+      'Sanitization removes some raw HTML by design — if your embed disappears in preview, it was unsafe markup, which is the point.',
+    ],
+    faqs: [
+      {
+        question: 'Is my draft uploaded or saved?',
+        answer:
+          'No. The editor, renderer and sanitizer all run locally, and nothing is stored — closing the tab discards the draft, so download the .md if you want to keep it.',
+      },
+      {
+        question: 'Why sanitize the preview at all?',
+        answer:
+          'Markdown can contain raw HTML. Without sanitization, a pasted document could run script in the page. DOMPurify strips scripts and on* handlers while keeping safe formatting, so the copied HTML is safe to paste elsewhere too.',
+      },
+      {
+        question: 'Does it support tables and task lists?',
+        answer:
+          'Yes — GitHub-flavoured Markdown including tables, task-list checkboxes, strikethrough and fenced code blocks.',
+      },
+    ],
+    relatedLinks: [
+      { label: 'SQL Formatter & Minifier', to: '/tools/sql-formatter' },
+      { label: 'Text Compare / Diff Checker', to: '/tools/text-diff' },
+    ],
+  },
+  'toml-env': {
+    seoTitle: 'TOML & .env Validator and Converter (Local, Secrets Stay Put) | DevBench',
+    metaDescription:
+      'Validate TOML with line/column errors, convert TOML to JSON and back, and parse .env files with duplicate-key and quoting checks — entirely in your browser, so secrets are never uploaded.',
+    canonicalPath: '/tools/toml-env',
+    what:
+      'Three config checks in one place: validate TOML and convert it to JSON, convert JSON back to TOML, or lint a .env file for duplicate keys, invalid key names, unterminated quotes and unquoted values with spaces. .env output masks values by default so screenshots do not leak keys. All parsing is local — exactly what you want for files full of secrets.',
+    howToUse: [
+      'Pick a mode: TOML → JSON, JSON → TOML, or .env check.',
+      'Paste your config; errors report the exact line and column, warnings flag duplicates and quoting traps.',
+      'Copy or download the converted output. In .env mode, unmask values only when you need them.',
+    ],
+    example: {
+      label: 'TOML table to JSON',
+      input: '[server]\nhost = "0.0.0.0"\nport = 8080',
+      output: '{\n  "server": {\n    "host": "0.0.0.0",\n    "port": 8080\n  }\n}',
+    },
+    limitations: [
+      '.env semantics vary slightly between dotenv, Docker and systemd; this checker follows the common denominator (export prefix, single quotes literal, double-quote escapes, inline comments).',
+      'JSON → TOML requires an object at the root, because a TOML document is a table; top-level arrays cannot be represented.',
+      'Comments in TOML are not preserved through JSON conversion — JSON has nowhere to put them.',
+    ],
+    faqs: [
+      {
+        question: 'Are my .env secrets sent anywhere?',
+        answer:
+          'No — that is the whole design. Parsing happens in your browser, values are masked in the output by default, and nothing is stored.',
+      },
+      {
+        question: 'Which value wins when a .env key is duplicated?',
+        answer:
+          'In most loaders the later definition wins, which is why this tool flags duplicates as warnings with both line numbers — it is a classic source of "I rotated the key but the old one is still used".',
+      },
+      {
+        question: 'Why does my TOML fail with a line/column error?',
+        answer:
+          'TOML is strict about types and table headers: bare strings, duplicate keys and misplaced values are errors, not warnings. The pointer shows the first offending character; fix it and re-check, as later errors are often knock-on effects.',
+      },
+    ],
+    relatedLinks: [
+      { label: 'YAML Formatter & Validator', to: '/tools/yaml-formatter' },
+      { label: 'Config Generators (.gitignore, Compose, nginx)', to: '/tools/config-generator' },
+      { label: 'Docker cheat sheet (Compose v2)', to: '/guides/docker-cheat-sheet' },
+    ],
+  },
+  image: {
+    seoTitle: 'Image Compressor & Converter (JPEG/PNG/WebP, No Upload) | DevBench',
+    metaDescription:
+      'Compress, resize and convert images to JPEG, PNG or WebP entirely in your browser. EXIF metadata is stripped by re-encoding and your photos are never uploaded.',
+    canonicalPath: '/tools/image-compressor',
+    what:
+      'Drag in a photo and compress, resize and convert it with canvas: JPEG, PNG or WebP output, quality slider, scale percentage or exact target width, and a before/after size comparison with percent saved. EXIF rotation is applied before re-encoding so phone photos stay upright, and the re-encode strips EXIF metadata including GPS location.',
+    howToUse: [
+      'Drop an image (JPEG, PNG, WebP, GIF, BMP or AVIF, up to 50 MB) or click to choose one.',
+      'Pick output format, quality and resize; the preview and size update live.',
+      'Download the result. Nothing was uploaded at any point.',
+    ],
+    example: {
+      label: 'Typical phone photo',
+      input: 'IMG_2041.jpg · 4032×3024 · 4.8 MB',
+      output: 'IMG_2041-compressed.jpg · 2016×1512 · 612 KB · 87.5% smaller (JPEG q80, 50% scale, EXIF stripped)',
+    },
+    limitations: [
+      'Animated GIFs become a single still frame; HEIC/HEIF and SVG are rejected with an explanation because browsers cannot decode/rasterize them reliably here.',
+      'PNG re-encoding is lossless and rarely shrinks photos — use JPEG or WebP at quality 75–85 for photographs.',
+      'Some browsers (Safari historically) cannot encode WebP via canvas; the option is detected and disabled with a note instead of silently saving a PNG.',
+    ],
+    faqs: [
+      {
+        question: 'Are my photos uploaded to a server?',
+        answer:
+          'No. Decoding, resizing and encoding all happen with canvas in your browser tab. That also means EXIF GPS data is stripped locally before you share the file.',
+      },
+      {
+        question: 'Why is my output bigger than the original?',
+        answer:
+          'Usually PNG output from a JPEG source, or quality 100 on an already-compressed image. Drop quality to 75–85 or switch to JPEG/WebP; the size readout updates live so you can see the tradeoff.',
+      },
+      {
+        question: 'Why is WebP disabled in my browser?',
+        answer:
+          'The tool tests actual canvas WebP encoding, not just decoding. Safari has historically decoded WebP but silently produced PNG when asked to encode it — rather than hand you a mislabelled file, the option is disabled with an explanation.',
+      },
+    ],
+    relatedLinks: [
+      { label: 'PDF Resizer — Page Size & File Shrink', to: '/tools/pdf-resizer' },
+      { label: 'QR Code & Barcode Generator', to: '/tools/qr-barcode-generator' },
+      { label: 'ffmpeg cheat sheet', to: '/guides/ffmpeg-cheat-sheet' },
+    ],
+  },
+  'pdf-resizer': {
+    seoTitle: 'PDF Resizer — Page Size & File Shrink (100% Local) | DevBench',
+    metaDescription:
+      'Resize PDF pages to A4, Letter, Legal, A5 or a custom size losslessly in your browser — text stays selectable. Optional shrink mode rasterizes pages to cut file size. Nothing is uploaded.',
+    canonicalPath: '/tools/pdf-resizer',
+    what:
+      'Change every page of a PDF to A4, Letter, Legal, A5 or a custom millimetre size, portrait or landscape, fit (whole page visible) or fill (cover and crop), with optional margins and metadata stripping. The default resize is lossless: each source page is embedded as a Form XObject and drawn scaled onto the new page, so text remains selectable and vectors stay sharp. An optional shrink mode renders pages to JPEG images instead, trading selectability for a smaller file.',
+    howToUse: [
+      'Drop a PDF (up to 100 MB); the tool reports page count, first-page size and file size.',
+      'Choose target size, orientation, fit/fill and margins. Leave shrink off for a lossless resize.',
+      'Click Resize, compare before/after sizes, and download. Processing is entirely local.',
+    ],
+    example: {
+      label: 'Letter report to A4 for printing',
+      input: 'report.pdf · 12 pages · Letter (216×279 mm) · 840 KB',
+      output: 'report-a4.pdf · 12 pages · A4 (210×297 mm) · text still selectable',
+    },
+    limitations: [
+      'Password-protected/encrypted PDFs cannot be processed — remove the password in your PDF app first. Corrupt files are reported, not silently mangled.',
+      'Shrink mode rasterizes pages: text is no longer selectable or searchable and links stop working. It only helps image-heavy PDFs; text-only files can grow.',
+      'Form fields, annotations and bookmarks do not carry into the resized file, because pages are embedded as content.',
+    ],
+    faqs: [
+      {
+        question: 'Is the resize really lossless?',
+        answer:
+          'Yes, in the default mode. Pages are embedded as Form XObjects and scaled — the original text, fonts and vector drawing commands are preserved, just drawn at a different size. Only the opt-in shrink mode rasterizes.',
+      },
+      {
+        question: 'When should I use shrink mode?',
+        answer:
+          'When the file is too big to email or upload and it is mostly scanned pages or photos. At 150 DPI and quality 75 most scans shrink dramatically — but accept that text becomes an image.',
+      },
+      {
+        question: 'Is my PDF uploaded anywhere?',
+        answer:
+          'No. pdf-lib (and pdf.js for shrink mode) are loaded into your browser and the file is processed there. The libraries are lazy-loaded only on this page.',
+      },
+      {
+        question: 'Why can’t it open my PDF?',
+        answer:
+          'Almost always password protection/encryption, occasionally corruption. Unlock the file first; if it still fails, re-export it from the app that created it.',
+      },
+    ],
+    relatedLinks: [
+      { label: 'PDF Merger — Combine PDFs Locally', to: '/tools/pdf-merger' },
+      { label: 'Image Compressor & Converter', to: '/tools/image-compressor' },
+    ],
+  },
+  'pdf-merger': {
+    seoTitle: 'PDF Merger — Combine PDFs Locally, No Upload | DevBench',
+    metaDescription:
+      'Merge multiple PDFs into one in your browser: reorder files, pick page ranges per file, lossless copy. No uploads, no page limits, no signup.',
+    canonicalPath: '/tools/pdf-merger',
+    what:
+      'Combine any number of PDFs into one file, entirely in your browser. Drop files in, reorder them with up/down controls, optionally restrict each file to a page range like "1-3, 5, 8-", and merge losslessly — pages are copied with pdf-lib, never re-rendered, so text stays selectable and quality is untouched. Bad files are flagged in the queue without losing the rest.',
+    howToUse: [
+      'Drop or pick multiple PDFs (up to 100 MB total); each shows its page count and size.',
+      'Reorder with the arrow buttons and set a page range per file if you only need part of it — empty means all pages.',
+      'Click Merge and download merged.pdf. Nothing was uploaded.',
+    ],
+    example: {
+      label: 'Cover + report body + appendix excerpt',
+      input: 'cover.pdf (1 page) + report.pdf (12 pages) + appendix.pdf pages 2-4',
+      output: 'merged.pdf · 16 pages · text selectable throughout',
+    },
+    limitations: [
+      'Bookmarks, form fields and document-level metadata from source files do not carry over — pages are copied, document structure is rebuilt.',
+      'Password-protected/encrypted PDFs are flagged and must be unlocked before they can join the merge; corrupt files are excluded with a clear message.',
+      'The queue is capped at 100 MB total to protect the browser tab from running out of memory.',
+    ],
+    faqs: [
+      {
+        question: 'Are my PDFs uploaded to a server?',
+        answer:
+          'No. Merging runs with pdf-lib inside your browser tab — a common reason to prefer this over upload-based mergers for contracts, statements and ID documents.',
+      },
+      {
+        question: 'How do page ranges work?',
+        answer:
+          'Per file, comma-separated pages and ranges: "1-3, 5, 8-" means pages 1 to 3, page 5, and page 8 to the end. "-3" means the first three pages. Duplicates are removed, and out-of-range or invalid entries are flagged inline before you merge.',
+      },
+      {
+        question: 'Does merging reduce quality?',
+        answer:
+          'No. Pages are copied losslessly; images, fonts and text are preserved exactly. If the merged file is too large, run it through the PDF Resizer shrink mode afterwards.',
+      },
+    ],
+    relatedLinks: [
+      { label: 'PDF Resizer — Page Size & File Shrink', to: '/tools/pdf-resizer' },
+      { label: 'Image Compressor & Converter', to: '/tools/image-compressor' },
+    ],
+  },
 };

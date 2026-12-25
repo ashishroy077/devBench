@@ -13,6 +13,13 @@ import {
   QrCode,
   Regex,
   Split,
+  Database,
+  FileText,
+  FileCog,
+  ImageDown,
+  Scaling,
+  Files,
+  ShieldCheck,
 } from 'lucide-react';
 import type { ToolId } from '../types/tools';
 
@@ -47,5 +54,19 @@ export const ToolIcon: React.FC<{ id: Exclude<ToolId, 'home'>; className?: strin
       return <FileSliders className={className} />;
     case 'qr-barcode':
       return <QrCode className={className} />;
+    case 'hash-password':
+      return <ShieldCheck className={className} />;
+    case 'sql':
+      return <Database className={className} />;
+    case 'markdown':
+      return <FileText className={className} />;
+    case 'toml-env':
+      return <FileCog className={className} />;
+    case 'image':
+      return <ImageDown className={className} />;
+    case 'pdf-resizer':
+      return <Scaling className={className} />;
+    case 'pdf-merger':
+      return <Files className={className} />;
   }
 };

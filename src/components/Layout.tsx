@@ -33,6 +33,8 @@ const RAIL_GROUPS: { label: string; category: ToolCategory }[] = [
   { label: 'TEST', category: 'testing' },
   { label: 'AUTH', category: 'encoding' },
   { label: 'TIME', category: 'utilities' },
+  { label: 'SEC', category: 'security' },
+  { label: 'MEDIA', category: 'media' },
 ];
 
 export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {

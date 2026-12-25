@@ -12,9 +12,23 @@ export type ToolId =
   | 'time-cron'
   | 'uuid'
   | 'config-gen'
-  | 'qr-barcode';
+  | 'qr-barcode'
+  | 'hash-password'
+  | 'sql'
+  | 'markdown'
+  | 'toml-env'
+  | 'image'
+  | 'pdf-resizer'
+  | 'pdf-merger';
 
-export type ToolCategory = 'formatters' | 'compare' | 'testing' | 'encoding' | 'utilities';
+export type ToolCategory =
+  | 'formatters'
+  | 'compare'
+  | 'testing'
+  | 'encoding'
+  | 'utilities'
+  | 'security'
+  | 'media';
 
 export interface ToolMeta {
   id: Exclude<ToolId, 'home'>;

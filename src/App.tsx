@@ -95,6 +95,27 @@ const ConfigGeneratorPage = lazy(() =>
 const QrBarcodeGeneratorPage = lazy(() =>
   import('./pages/QrBarcodeGeneratorPage').then((m) => ({ default: m.QrBarcodeGeneratorPage }))
 );
+const HashPasswordPage = lazy(() =>
+  import('./pages/HashPasswordPage').then((m) => ({ default: m.HashPasswordPage }))
+);
+const SqlFormatterPage = lazy(() =>
+  import('./pages/SqlFormatterPage').then((m) => ({ default: m.SqlFormatterPage }))
+);
+const MarkdownPreviewerPage = lazy(() =>
+  import('./pages/MarkdownPreviewerPage').then((m) => ({ default: m.MarkdownPreviewerPage }))
+);
+const TomlEnvPage = lazy(() =>
+  import('./pages/TomlEnvPage').then((m) => ({ default: m.TomlEnvPage }))
+);
+const ImageCompressorPage = lazy(() =>
+  import('./pages/ImageCompressorPage').then((m) => ({ default: m.ImageCompressorPage }))
+);
+const PdfResizerPage = lazy(() =>
+  import('./pages/PdfResizerPage').then((m) => ({ default: m.PdfResizerPage }))
+);
+const PdfMergerPage = lazy(() =>
+  import('./pages/PdfMergerPage').then((m) => ({ default: m.PdfMergerPage }))
+);
 const ErrorsIndexPage = lazy(() =>
   import('./pages/ErrorsIndexPage').then((m) => ({ default: m.ErrorsIndexPage }))
 );
@@ -142,6 +163,13 @@ export const App: React.FC = () => {
               <Route path="/tools/uuid-generator" element={<><UuidGeneratorPage /><ToolSeoContent toolId="uuid" /></>} />
               <Route path="/tools/config-generator" element={<><ConfigGeneratorPage /><ToolSeoContent toolId="config-gen" /></>} />
               <Route path="/tools/qr-barcode-generator" element={<><QrBarcodeGeneratorPage /><ToolSeoContent toolId="qr-barcode" /></>} />
+              <Route path="/tools/hash-password-generator" element={<><HashPasswordPage /><ToolSeoContent toolId="hash-password" /></>} />
+              <Route path="/tools/sql-formatter" element={<><SqlFormatterPage /><ToolSeoContent toolId="sql" /></>} />
+              <Route path="/tools/markdown-previewer" element={<><MarkdownPreviewerPage /><ToolSeoContent toolId="markdown" /></>} />
+              <Route path="/tools/toml-env" element={<><TomlEnvPage /><ToolSeoContent toolId="toml-env" /></>} />
+              <Route path="/tools/image-compressor" element={<><ImageCompressorPage /><ToolSeoContent toolId="image" /></>} />
+              <Route path="/tools/pdf-resizer" element={<><PdfResizerPage /><ToolSeoContent toolId="pdf-resizer" /></>} />
+              <Route path="/tools/pdf-merger" element={<><PdfMergerPage /><ToolSeoContent toolId="pdf-merger" /></>} />
 
               {/* Error Fixes & Leaderboard */}
               <Route path="/errors" element={<ErrorsIndexPage />} />
@@ -161,6 +189,14 @@ export const App: React.FC = () => {
               <Route path="/jwt" element={<Navigate to="/tools/jwt-decoder" replace />} />
               <Route path="/codec" element={<Navigate to="/tools/base64-url" replace />} />
               <Route path="/time-cron" element={<Navigate to="/tools/time-cron" replace />} />
+              <Route path="/hash" element={<Navigate to="/tools/hash-password-generator" replace />} />
+              <Route path="/password-generator" element={<Navigate to="/tools/hash-password-generator" replace />} />
+              <Route path="/sql" element={<Navigate to="/tools/sql-formatter" replace />} />
+              <Route path="/markdown" element={<Navigate to="/tools/markdown-previewer" replace />} />
+              <Route path="/toml" element={<Navigate to="/tools/toml-env" replace />} />
+              <Route path="/image-compressor" element={<Navigate to="/tools/image-compressor" replace />} />
+              <Route path="/pdf-resizer" element={<Navigate to="/tools/pdf-resizer" replace />} />
+              <Route path="/pdf-merger" element={<Navigate to="/tools/pdf-merger" replace />} />
 
               {/* Guides, Repos & Editorial */}
               <Route path="/guides" element={<GuidesIndexPage />} />

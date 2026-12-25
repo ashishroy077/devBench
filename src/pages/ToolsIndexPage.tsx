@@ -2,11 +2,13 @@ import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Search, ShieldCheck, Wrench } from 'lucide-react';
 import { CATEGORY_LABELS, TOOLS } from '../data/tools';
+import type { ToolCategory } from '../types/tools';
 import { ToolIcon } from '../components/ToolIcon';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 
 export const ToolsIndexPage: React.FC = () => {
   const [query, setQuery] = useState('');
+  const [category, setCategory] = useState<ToolCategory | 'all'>('all');
 
   useDocumentMeta({
     title: 'Free Online Developer Tools (100% Client-Side) | DevBench',
@@ -17,14 +19,23 @@ export const ToolsIndexPage: React.FC = () => {
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return TOOLS;
     return TOOLS.filter(
       (t) =>
-        t.title.toLowerCase().includes(q) ||
-        t.description.toLowerCase().includes(q) ||
-        t.keywords.some((k) => k.toLowerCase().includes(q))
+        (category === 'all' || t.category === category) &&
+        (!q ||
+          t.title.toLowerCase().includes(q) ||
+          t.description.toLowerCase().includes(q) ||
+          t.keywords.some((k) => k.toLowerCase().includes(q)))
     );
-  }, [query]);
+  }, [query, category]);
+
+  const categories = useMemo(
+    () =>
+      (Object.keys(CATEGORY_LABELS) as ToolCategory[])
+        .map((cat) => ({ cat, count: TOOLS.filter((t) => t.category === cat).length }))
+        .filter((c) => c.count > 0),
+    []
+  );
 
   return (
     <div className="mx-auto w-full max-w-[1200px] space-y-6 p-4 sm:p-6">
@@ -60,6 +71,36 @@ export const ToolsIndexPage: React.FC = () => {
         <span>Privacy guarantee: formatting, diffs, JWT decoding, and regex evaluation execute locally in Web Workers.</span>
       </div>
 
+      <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter tools by category">
+        <button
+          type="button"
+          onClick={() => setCategory('all')}
+          aria-pressed={category === 'all'}
+          className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
+            category === 'all'
+              ? 'bg-emerald-gradient text-white shadow-emerald-glow'
+              : 'border border-[#E8ECF0] bg-white text-[#4B5563] hover:text-[#111827] dark:border-[#282B30] dark:bg-[#151719] dark:text-[#9CA3AF] dark:hover:text-white'
+          }`}
+        >
+          All ({TOOLS.length})
+        </button>
+        {categories.map(({ cat, count }) => (
+          <button
+            key={cat}
+            type="button"
+            onClick={() => setCategory(cat)}
+            aria-pressed={category === cat}
+            className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
+              category === cat
+                ? 'bg-emerald-gradient text-white shadow-emerald-glow'
+                : 'border border-[#E8ECF0] bg-white text-[#4B5563] hover:text-[#111827] dark:border-[#282B30] dark:bg-[#151719] dark:text-[#9CA3AF] dark:hover:text-white'
+            }`}
+          >
+            {CATEGORY_LABELS[cat]} ({count})
+          </button>
+        ))}
+      </div>
+
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {filtered.map((tool) => (
           <Link
@@ -92,6 +133,11 @@ export const ToolsIndexPage: React.FC = () => {
           </Link>
         ))}
       </div>
+      {filtered.length === 0 && (
+        <p className="text-xs text-[#4B5563] dark:text-[#9CA3AF]">
+          No tools match — try a different search or category.
+        </p>
+      )}
     </div>
   );
 };

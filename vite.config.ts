@@ -1,3 +1,5 @@
+import { cpSync, existsSync } from 'node:fs';
+import path from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 
@@ -8,7 +10,7 @@ function productionCspPlugin(): Plugin {
       if (ctx.server) return html;
       const csp = [
         "default-src 'self'",
-        "script-src 'self' https://static.cloudflareinsights.com https://fundingchoicesmessages.google.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://partner.googleadservices.com https://*.adtrafficquality.google",
+        "script-src 'self' 'wasm-unsafe-eval' https://static.cloudflareinsights.com https://fundingchoicesmessages.google.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://partner.googleadservices.com https://*.adtrafficquality.google",
         "style-src 'self' 'unsafe-inline'",
         "img-src 'self' data: blob: https://hits.sh https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://*.gstatic.com",
         "font-src 'self' data:",
@@ -26,9 +28,29 @@ function productionCspPlugin(): Plugin {
   };
 }
 
+
+// pdf.js (PDF Resizer shrink mode, lazy-loaded) fetches standard fonts,
+// CMaps and WASM decoders at runtime. Copy them from the installed
+// pdfjs-dist into dist so versions always match; they are only fetched
+// when a user actually runs shrink mode.
+function pdfjsAssetsPlugin(): Plugin {
+  return {
+    name: 'devbench-pdfjs-assets',
+    apply: 'build',
+    closeBundle() {
+      const src = path.resolve('node_modules/pdfjs-dist');
+      const dest = path.resolve('dist/pdfjs');
+      for (const dir of ['standard_fonts', 'cmaps', 'wasm']) {
+        const from = path.join(src, dir);
+        if (existsSync(from)) cpSync(from, path.join(dest, dir), { recursive: true });
+      }
+    },
+  };
+}
+
 export default defineConfig({
   base: '/',
-  plugins: [react(), productionCspPlugin()],
+  plugins: [react(), productionCspPlugin(), pdfjsAssetsPlugin()],
   worker: {
     format: 'es',
   },

@@ -86,4 +86,11 @@
   <url><loc>https://devbench.cv/tools/uuid-generator</loc></url>
   <url><loc>https://devbench.cv/tools/config-generator</loc></url>
   <url><loc>https://devbench.cv/tools/qr-barcode-generator</loc></url>
+  <url><loc>https://devbench.cv/tools/hash-password-generator</loc></url>
+  <url><loc>https://devbench.cv/tools/sql-formatter</loc></url>
+  <url><loc>https://devbench.cv/tools/markdown-previewer</loc></url>
+  <url><loc>https://devbench.cv/tools/toml-env</loc></url>
+  <url><loc>https://devbench.cv/tools/image-compressor</loc></url>
+  <url><loc>https://devbench.cv/tools/pdf-resizer</loc></url>
+  <url><loc>https://devbench.cv/tools/pdf-merger</loc></url>
 </urlset>

@@ -97,7 +97,7 @@ indexPage('/errors', 'Terminal Error Fixes with Exact Commands | DevBench',
   'Error fixes', 'Exact commands for the errors that stop your day.',
   ERROR_FIXES.map((e) => ({ path: `/errors/${e.slug}`, label: e.title, note: e.quickFix })));
 indexPage('/tools', 'Free Client-Side Developer Tools | DevBench',
-  'Free developer utilities that run 100% in your browser: JSON/YAML formatters, diff checkers, regex tester, JWT decoder, cron explainer, QR and barcode generator.',
+  'Free developer utilities that run 100% in your browser: JSON/YAML/SQL formatters, diff checkers, regex tester, JWT decoder, hash & password generator, Markdown previewer, image compressor, PDF resizer and merger.',
   'Free developer tools', 'Every tool runs locally in your browser — no uploads.',
   TOOLS.map((t) => ({ path: t.path, label: t.title, note: t.description })));
 
