@@ -201,6 +201,33 @@ export const TOOLS: ToolMeta[] = [
     category: 'media',
     keywords: ['pdf', 'merge', 'combine', 'join pdf', 'page range'],
   },
+  {
+    id: 'color',
+    path: '/tools/color-converter',
+    title: 'Color Converter — HEX, RGB, HSL, HSV & Palettes',
+    shortTitle: 'Color Converter',
+    description: 'Convert HEX, RGB, HSL and HSV colors with alpha, generate shade/tint/tone palettes and harmonies, and check WCAG contrast ratios locally.',
+    category: 'formatters',
+    keywords: ['color', 'colour', 'hex', 'rgb', 'hsl', 'hsv', 'palette', 'shades', 'tints', 'contrast', 'picker'],
+  },
+  {
+    id: 'subnet',
+    path: '/tools/subnet-calculator',
+    title: 'Subnet Calculator — IPv4 CIDR & Host Ranges',
+    shortTitle: 'Subnet Calculator',
+    description: 'IPv4 CIDR calculator: network, broadcast, netmask, wildcard mask, usable host range and count, subnet splitting and containment checks.',
+    category: 'utilities',
+    keywords: ['subnet', 'cidr', 'ipv4', 'netmask', 'network', 'broadcast', 'wildcard', 'ip calculator', 'vpc'],
+  },
+  {
+    id: 'chmod',
+    path: '/tools/chmod-calculator',
+    title: 'Chmod Calculator — Octal & Symbolic Permissions',
+    shortTitle: 'Chmod Calculator',
+    description: 'Convert Unix permissions between octal (755) and symbolic (rwxr-xr-x), toggle owner/group/other bits, apply u+x clauses and copy the chmod command.',
+    category: 'security',
+    keywords: ['chmod', 'permissions', 'octal', 'symbolic', 'rwxr-xr-x', '755', '644', 'unix', 'linux', 'file permissions'],
+  },
 ];
 
 export function getToolByPath(pathname: string): ToolMeta | undefined {

@@ -20,6 +20,9 @@ import {
   Scaling,
   Files,
   ShieldCheck,
+  Palette,
+  Network,
+  FileLock2,
 } from 'lucide-react';
 import type { ToolId } from '../types/tools';
 
@@ -68,5 +71,11 @@ export const ToolIcon: React.FC<{ id: Exclude<ToolId, 'home'>; className?: strin
       return <Scaling className={className} />;
     case 'pdf-merger':
       return <Files className={className} />;
+    case 'color':
+      return <Palette className={className} />;
+    case 'subnet':
+      return <Network className={className} />;
+    case 'chmod':
+      return <FileLock2 className={className} />;
   }
 };

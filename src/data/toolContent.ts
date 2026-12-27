@@ -825,4 +825,136 @@ export const TOOL_SEO_GUIDES: Partial<Record<Exclude<ToolId, 'home'>, ToolSeoGui
       { label: 'Image Compressor & Converter', to: '/tools/image-compressor' },
     ],
   },
+  color: {
+    seoTitle: 'Color Converter — HEX, RGB, HSL, HSV & Palette Shades | DevBench',
+    metaDescription:
+      'Convert colors between HEX, RGB, HSL and HSV in your browser, with alpha support, shade/tint/tone palettes, harmonies and WCAG contrast ratios. No uploads.',
+    canonicalPath: '/tools/color-converter',
+    what:
+      'Paste any CSS color — #2ac984, rgb(42, 201, 132), hsl(154, 65%, 48%), hsv(154, 79%, 79%), with or without alpha — and get every other notation back, ready to copy. Sliders adjust RGB and HSL directly, the palette section generates shades (toward black), tints (toward white), tones (toward grey) plus complementary, analogous and triadic harmonies, and the contrast readout shows WCAG ratios against black and white so text stays readable.',
+    howToUse: [
+      'Paste a HEX, RGB, HSL or HSV value, use the native picker, or drag the RGB/HSL/alpha sliders.',
+      'Copy the notation you need — HEX, RGB, HSL, HSV or a CSS custom property.',
+      'Click any palette swatch to make it the new base color, or copy the whole shade/tint palette as CSS variables.',
+    ],
+    example: {
+      label: 'Brand green in every notation',
+      input: '#2ac984',
+      output: 'rgb(42, 201, 132) · hsl(154, 65%, 48%) · hsv(154, 79%, 79%)',
+    },
+    limitations: [
+      'sRGB only — no Lab/LCH/OKLCH or CMYK conversion, and no named-color lookup (type the hex instead).',
+      'HSL/HSV are rounded to whole degrees and percents, so a round-trip can shift a channel by 1.',
+      'Contrast ratios ignore alpha; composite translucent colors over their real background before trusting the number.',
+    ],
+    faqs: [
+      {
+        question: 'What is the difference between HSL and HSV?',
+        answer:
+          'Both use hue, but HSL lightness runs black → pure color → white (50% is the pure hue), while HSV value runs black → pure color (100% is the pure hue). Design tools like Photoshop use HSV/HSB; CSS uses HSL.',
+      },
+      {
+        question: 'How do I get an 8-digit hex with transparency?',
+        answer:
+          'Drop the alpha slider below 100% — the HEX output gains the alpha byte automatically, e.g. #2ac98480 at 50%. Pasting an 8-digit (or 4-digit) hex works too.',
+      },
+      {
+        question: 'What contrast ratio do I need for readable text?',
+        answer:
+          'WCAG AA requires 4.5:1 for normal text and 3:1 for large text. The tool flags both thresholds against black and white; pick whichever side passes.',
+      },
+    ],
+    relatedLinks: [
+      { label: 'Image Compressor & Converter', to: '/tools/image-compressor' },
+      { label: 'QR Code & Barcode Generator', to: '/tools/qr-barcode-generator' },
+    ],
+  },
+  subnet: {
+    seoTitle: 'Subnet Calculator — IPv4 CIDR, Netmask & Host Range | DevBench',
+    metaDescription:
+      'Calculate IPv4 network and broadcast addresses, netmask, wildcard mask, usable host range and count from any CIDR — plus subnet splitting and containment checks, in your browser.',
+    canonicalPath: '/tools/subnet-calculator',
+    what:
+      'Enter an IPv4 address with a CIDR prefix (192.168.1.10/24) or dotted netmask (/255.255.255.0) and get the network and broadcast addresses, netmask, wildcard mask, first and last usable hosts, total and usable counts, binary forms and address scope (private, loopback, CGNAT, public…). It also checks whether another IP falls inside the subnet and splits the block into equal smaller subnets — the VPC/LAN carving-up job — with host ranges for each slice.',
+    howToUse: [
+      'Type an IP with a prefix, e.g. 10.0.5.200/22, or drag the prefix slider to see the block grow and shrink.',
+      'Copy any row — network CIDR, netmask, broadcast, host range — straight into your config.',
+      'Use the containment check for firewall rules, and the split menu to carve the block into /24s, /26s and so on.',
+    ],
+    example: {
+      label: 'A /22 that is not octet-aligned',
+      input: '10.0.5.200/22',
+      output: 'Network 10.0.4.0/22 · broadcast 10.0.7.255 · hosts 10.0.4.1–10.0.7.254 · 1,022 usable',
+    },
+    limitations: [
+      'IPv4 only — no IPv6 prefixes.',
+      'Leading zeros in octets are rejected: 192.168.01.1 is ambiguous (some tools read it as octal), so the calculator refuses to guess.',
+      'Split results show at most the first 16 subnets; the true total is always stated.',
+    ],
+    faqs: [
+      {
+        question: 'How many usable hosts does a /24 have?',
+        answer:
+          '254. A /24 has 256 addresses; the first is the network address and the last is broadcast, leaving 254 assignable. The exceptions are /31 (2 usable, RFC 3021 point-to-point) and /32 (1, a single host route) — both handled here.',
+      },
+      {
+        question: 'What is a wildcard mask?',
+        answer:
+          'The bitwise inverse of the netmask — 0.0.0.255 for a /24. Cisco ACLs and OSPF use wildcard masks where 0 means "must match" and 1 means "don’t care".',
+      },
+      {
+        question: 'Why can’t I assign the network or broadcast address to a host?',
+        answer:
+          'The network address identifies the subnet itself in routing tables, and the broadcast address reaches every host in it. Assigning either to one machine breaks both jobs (except on /31 point-to-point links).',
+      },
+    ],
+    relatedLinks: [
+      { label: 'Config Generators (.gitignore, Compose, nginx)', to: '/tools/config-generator' },
+      { label: 'curl cheat sheet', to: '/guides/curl-cheat-sheet' },
+    ],
+  },
+  chmod: {
+    seoTitle: 'Chmod Calculator — Octal & Symbolic Permissions | DevBench',
+    metaDescription:
+      'Convert Unix file permissions between octal (755) and symbolic (rwxr-xr-x), toggle read/write/execute per owner/group/other, apply clauses like u+x, and copy the chmod command.',
+    canonicalPath: '/tools/chmod-calculator',
+    what:
+      'Type an octal mode (755, 644, 4755) or a symbolic one (rwxr-xr-x, drwxrwxrwt) — or toggle the read/write/execute checkboxes for owner, group and other — and every other form updates live, including setuid, setgid and sticky bits. Presets cover the modes you actually use, symbolic clauses like u+x or go-w can be applied to the current mode, and the exact chmod command for your filename is ready to copy, with warnings for world-writable and setuid modes.',
+    howToUse: [
+      'Enter 755, paste rwxr-xr-x from ls -l, tick the checkboxes, or pick a preset like 600 for a private key.',
+      'Optionally apply a clause (u+x, go-w, a=rx) to see what it does to the current mode before running it.',
+      'Set the filename and copy the octal or symbolic chmod command.',
+    ],
+    example: {
+      label: 'Make a script executable by everyone, writable only by you',
+      input: '644 (rw-r--r--) + clause a+x',
+      output: '755 (rwxr-xr-x) · chmod 755 deploy.sh',
+    },
+    limitations: [
+      'Modes only — ownership (chown), ACLs (setfacl) and umask are separate mechanisms not covered here.',
+      'A bare clause like +x is treated as a+x; real chmod also masks it with your umask, so the result can differ for group/other write.',
+      'The symbolic command is only offered for plain modes; special bits (setuid/setgid/sticky) are safest set with the 4-digit octal form.',
+    ],
+    faqs: [
+      {
+        question: 'What does chmod 755 mean?',
+        answer:
+          'Owner can read, write and execute (7 = 4+2+1); group and everyone else can read and execute (5 = 4+1). It is the standard mode for scripts and directories. 644 is the file equivalent without execute.',
+      },
+      {
+        question: 'Why is chmod 777 a bad idea?',
+        answer:
+          '777 makes the file writable and executable by every user and process on the system. It "fixes" permission errors by removing the protection entirely — almost always 755, 775 or fixing ownership is the real fix. This calculator warns whenever a mode is world-writable.',
+      },
+      {
+        question: 'What do s and t mean in rwsr-xr-x or drwxrwxrwt?',
+        answer:
+          's is setuid (owner position) or setgid (group position): the program runs with the file owner’s or group’s privileges. t is the sticky bit: in a directory like /tmp, only a file’s owner can delete it. Capital S/T means the special bit is set without execute, which usually does nothing useful.',
+      },
+    ],
+    relatedLinks: [
+      { label: 'Fix "Permission denied" (chmod +x, ownership, noexec)', to: '/errors/permission-denied' },
+      { label: 'SSH cheat sheet', to: '/guides/ssh-cheat-sheet' },
+    ],
+  },
 };

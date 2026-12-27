@@ -160,7 +160,29 @@ export default {
       return jsonResponse({ ok: true, count: emails.length, subscribers: emails });
     }
 
-    // Fall through to static assets + SPA routing
-    return env.ASSETS.fetch(request);
+    // Canonical host/protocol + alias redirects (SEO/AdSense hygiene)
+    if (url.protocol === 'http:' || url.hostname === 'www.devbench.cv') {
+      url.protocol = 'https:'; url.hostname = 'devbench.cv';
+      return Response.redirect(url.toString(), 301);
+    }
+    const aliases: Record<string,string> = {'/privacy-policy':'/privacy','/terms-of-service':'/terms','/disclaimer':'/affiliate-disclosure'};
+    if (aliases[url.pathname]) { url.pathname = aliases[url.pathname]; return Response.redirect(url.toString(), 301); }
+    if (url.pathname.length > 1 && url.pathname.endsWith('/')) {
+      url.pathname = url.pathname.replace(/\/+$/, ''); return Response.redirect(url.toString(), 301);
+    }
+    const res = await env.ASSETS.fetch(request);
+    // Soft-404 guard: SPA fallback serves homepage for unknown routes.
+    // Known routes are exactly the sitemap; anything else HTML = real 404.
+    const ct = res.headers.get('content-type') || '';
+    if (ct.includes('text/html') && !url.pathname.includes('.')) {
+      try {
+        const sm = await (await env.ASSETS.fetch(new Request(new URL('/sitemap.xml', url)))).text();
+        const known = new Set([...sm.matchAll(/<loc>https:\/\/devbench\.cv([^<]*)<\/loc>/g)].map(m => m[1] || '/'));
+        if (!known.has(url.pathname)) {
+          return new Response('<!doctype html><title>404 — DevBench</title><meta name="robots" content="noindex"><h1>404 — page not found</h1><p><a href="/">DevBench home</a> · <a href="/tools">Free tools</a></p>', {status:404, headers:{'content-type':'text/html; charset=utf-8'}});
+        }
+      } catch {}
+    }
+    return res;
   },
 };

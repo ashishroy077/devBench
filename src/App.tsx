@@ -116,6 +116,15 @@ const PdfResizerPage = lazy(() =>
 const PdfMergerPage = lazy(() =>
   import('./pages/PdfMergerPage').then((m) => ({ default: m.PdfMergerPage }))
 );
+const ColorConverterPage = lazy(() =>
+  import('./pages/ColorConverterPage').then((m) => ({ default: m.ColorConverterPage }))
+);
+const SubnetCalculatorPage = lazy(() =>
+  import('./pages/SubnetCalculatorPage').then((m) => ({ default: m.SubnetCalculatorPage }))
+);
+const ChmodCalculatorPage = lazy(() =>
+  import('./pages/ChmodCalculatorPage').then((m) => ({ default: m.ChmodCalculatorPage }))
+);
 const ErrorsIndexPage = lazy(() =>
   import('./pages/ErrorsIndexPage').then((m) => ({ default: m.ErrorsIndexPage }))
 );
@@ -170,6 +179,9 @@ export const App: React.FC = () => {
               <Route path="/tools/image-compressor" element={<><ImageCompressorPage /><ToolSeoContent toolId="image" /></>} />
               <Route path="/tools/pdf-resizer" element={<><PdfResizerPage /><ToolSeoContent toolId="pdf-resizer" /></>} />
               <Route path="/tools/pdf-merger" element={<><PdfMergerPage /><ToolSeoContent toolId="pdf-merger" /></>} />
+              <Route path="/tools/color-converter" element={<><ColorConverterPage /><ToolSeoContent toolId="color" /></>} />
+              <Route path="/tools/subnet-calculator" element={<><SubnetCalculatorPage /><ToolSeoContent toolId="subnet" /></>} />
+              <Route path="/tools/chmod-calculator" element={<><ChmodCalculatorPage /><ToolSeoContent toolId="chmod" /></>} />
 
               {/* Error Fixes & Leaderboard */}
               <Route path="/errors" element={<ErrorsIndexPage />} />
@@ -197,6 +209,13 @@ export const App: React.FC = () => {
               <Route path="/image-compressor" element={<Navigate to="/tools/image-compressor" replace />} />
               <Route path="/pdf-resizer" element={<Navigate to="/tools/pdf-resizer" replace />} />
               <Route path="/pdf-merger" element={<Navigate to="/tools/pdf-merger" replace />} />
+              <Route path="/color" element={<Navigate to="/tools/color-converter" replace />} />
+              <Route path="/color-converter" element={<Navigate to="/tools/color-converter" replace />} />
+              <Route path="/subnet" element={<Navigate to="/tools/subnet-calculator" replace />} />
+              <Route path="/subnet-calculator" element={<Navigate to="/tools/subnet-calculator" replace />} />
+              <Route path="/cidr" element={<Navigate to="/tools/subnet-calculator" replace />} />
+              <Route path="/chmod" element={<Navigate to="/tools/chmod-calculator" replace />} />
+              <Route path="/chmod-calculator" element={<Navigate to="/tools/chmod-calculator" replace />} />
 
               {/* Guides, Repos & Editorial */}
               <Route path="/guides" element={<GuidesIndexPage />} />

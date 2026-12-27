@@ -19,7 +19,10 @@ export type ToolId =
   | 'toml-env'
   | 'image'
   | 'pdf-resizer'
-  | 'pdf-merger';
+  | 'pdf-merger'
+  | 'color'
+  | 'subnet'
+  | 'chmod';
 
 export type ToolCategory =
   | 'formatters'

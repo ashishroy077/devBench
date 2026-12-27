@@ -13,7 +13,7 @@ describe('REPOS data integrity', () => {
   const toolPaths = new Set(TOOLS.map((t) => t.path));
 
   it('has 10 launch repos with unique lowercase hyphenated slugs', () => {
-    expect(REPOS.length).toBe(10);
+    expect(REPOS.length).toBe(11);
     expect(repoSlugs.size).toBe(REPOS.length);
     for (const repo of REPOS) {
       expect(repo.slug).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);

@@ -29,6 +29,198 @@ export interface ArticleEntry {
 
 export const ARTICLES: ArticleEntry[] = [
   {
+    slug: 'reverse-api-engineer-website-to-api-client',
+    title: 'reverse-api-engineer: turn a website into an API client — and mind the HAR',
+    seoTitle: 'reverse-api-engineer Explained: Website Traffic to Typed API Client | DevBench',
+    metaDescription:
+      'reverse-api-engineer (~12k+ stars, checked 27 Dec 2026) captures browser traffic as HAR and has a model write a typed API client. uv install, modes, HAR/ToS caveats.',
+    lane: 'Hands-on news',
+    datePublished: '2026-12-27',
+    dateUpdated: '2026-12-27',
+    readingTime: '6 min read',
+    verdict:
+      'The right shape for sites with no public API: pay a model once to find the JSON endpoints the page already calls, then keep ordinary code. The catch is not the generation — it is that the capture contains your session cookies and tokens, and the site never promised you that API.',
+    summary:
+      'reverse-api-engineer (rae) automates the DevTools ritual: open the Network tab, find the XHR call returning the JSON you want, copy it as cURL, slowly turn it into a script. You give it a URL and a goal, a browser visits the site, the traffic is recorded to a HAR file, and your configured model writes a working client — Python, JavaScript, TypeScript, Go, Java, C#, PHP, Ruby, C or PowerShell — for the endpoints the site actually uses. It was trending on GitHub in late December 2026, at roughly 12,000+ stars when we checked on 27 Dec 2026; treat any star count as a dated snapshot, not a quality score.',
+    methodNote:
+      'Package- and docs-based, checked 27 Dec 2026. We verified the PyPI 0.19.0 wheel locally (MIT licence, Python >=3.11, reverse-api-engineer entry point, install and mode commands from the packaged README). uv is not installed in our test environment and we ran no capture and no model session, so there are no timings or generated-client quality claims here — install, modes and caveats only.',
+    sections: [
+      {
+        heading: 'Install: one uv command, plus a model',
+        paragraphs: [
+          'The recommended install is a single uv tool command; pip works too. Agent mode (the default) captures through Node.js browser tooling — Playwright or Chrome DevTools MCP servers, or the Vercel agent-browser CLI — and needs no extra Python packages. Manual mode, where you drive a local Playwright browser yourself, ships in the optional [manual] extra plus a Chromium download.',
+          'Two requirements the star count does not tell you: it needs Python 3.11 or newer, and it does nothing useful without a model backend (Claude by default, with other coding-agent backends and local Ollama among the options in the 0.19.0 docs). Budget for that subscription or API key before you budget for the tool. Platform note from the README: the cryptography dependency no longer supports Intel macOS or 32-bit Windows — use Linux, Apple Silicon macOS, or 64-bit Windows.',
+        ],
+        command:
+          '$ uv tool install reverse-api-engineer   # or: pip install reverse-api-engineer\n$ reverse-api-engineer                    # full-screen session; describe the goal\n# manual mode instead:\n$ uv tool install "reverse-api-engineer[manual]"\n$ playwright install chromium\n# let your coding agent drive it:\n$ npx skills add kalil0321/reverse-api-engineer',
+      },
+      {
+        heading: 'Three modes, and the provider choice matters',
+        paragraphs: [
+          'Cycle modes with Shift+Tab. Manual: you drive the browser, the model generates the client from captured traffic. Agent: an AI agent drives the capture autonomously. Engineer: re-run generation on a previous capture with `engineer <run_id>` — no new browsing, which is how you regenerate a client when the site changes underneath it.',
+          'Inside agent mode, the provider decides what you keep. chrome-mcp (the default for new configs) drives your real Chrome, so existing logins and cookies come along — but it saves no HAR file, so those runs cannot be re-engineered later. The auto provider (Playwright MCP) records a HAR and needs no Chrome setup, which makes it the better default for repeatable work. Scriptable forms exist too: `reverse-api-engineer agent --prompt "..." --url <url> --json`, plus list/show/run subcommands that pipe cleanly to jq.',
+        ],
+      },
+      {
+        heading: 'The HAR is a credential file. Treat it like one.',
+        paragraphs: [
+          'A HAR recording is not a sanitised log — it holds the requests your browser actually made, including session cookies, Authorization headers and tokens for every site in that window. Anyone with the file can replay those requests as you until the session expires. So: never commit captures or the generated scripts folder to git (captured credentials belong in the .env beside the client, and that .env stays out of version control), do not attach a HAR to a bug report, and prefer a throwaway browser profile for manual captures instead of your daily-driver Chrome.',
+          'For sensitive captures, 0.19.0 adds isolated engineer runs (`--isolated`): the tool reduces the HAR to structure — methods, routes, header/cookie/field names, value types — replaces credentials and personal values, and sends that to a model on your local Ollama, with no fallback to a hosted model. That narrows exposure; it does not erase it, and the README itself warns that names embedded in URL paths or JSON keys can still reach the model. Generated code also runs locally while the agent tests it — read it before you execute it, same as any code a model wrote for you.',
+        ],
+      },
+      {
+        heading: 'Terms, bot detection, and APIs that change without notice',
+        paragraphs: [
+          'Reverse-engineering a private endpoint is a terms-of-service question before it is a technical one. A one-off pull of your own account data and a client polling someone else\'s undocumented endpoint every five minutes are very different risks, and the tool will not make that judgement for you. Check the site\'s terms and robots rules, keep request rates human, and prefer the official API when one exists — it comes with versioning, auth and someone to complain to.',
+          'Expect breakage either way. Private endpoints change without notice, so the generated client is a snapshot of capture day; keeping the HAR (auto/manual providers) is what lets engineer mode regenerate it. Sites with aggressive bot detection may block capture or demand manual interaction — the project says so itself. When it works, though, the output is the durable kind of artefact: a typed client, example usage and README in ./scripts/, not a scraper that pays a model on every run.',
+        ],
+      },
+    ],
+    care: [
+      'You need data from a site with no public API — job boards, vendor portals, UI-only dashboards — and want code, not a per-run model bill.',
+      'You already pay for a coding-agent model and can point rae at it.',
+      'You can keep captures and .env files out of git and review generated code before running it.',
+    ],
+    skip: [
+      'An official API exists — use it; it will outlive any captured endpoint.',
+      'You have no model subscription or key; there is no useful no-model path.',
+      'You would be scraping at scale against a site\'s terms, or capturing sessions you cannot afford to leak.',
+    ],
+    faqs: [
+      {
+        question: 'How do I install reverse-api-engineer?',
+        answer:
+          'uv tool install reverse-api-engineer (or pip install reverse-api-engineer), on Python 3.11+. Manual mode needs the [manual] extra plus playwright install chromium; agent mode uses Node.js browser tooling.',
+      },
+      {
+        question: 'What is the difference between manual, agent and engineer modes?',
+        answer:
+          'Manual: you drive the browser. Agent: an AI agent drives the capture. Engineer: regenerate the client from a previous HAR capture (engineer <run_id>) without browsing again — which requires a provider that saved a HAR, so not chrome-mcp runs.',
+      },
+      {
+        question: 'Is it safe to share the HAR file?',
+        answer:
+          'No. A HAR contains session cookies and tokens; treat it like a password file. Keep captures and generated .env files out of git, and consider isolated mode with a local model for sensitive sites.',
+      },
+      {
+        question: 'Is reverse-engineering a website API allowed?',
+        answer:
+          'It depends on the site\'s terms, your jurisdiction and what you do with the data. The tool does not decide this for you — check the terms, respect robots rules and rate limits, and prefer an official API when one exists.',
+      },
+    ],
+    sources: [
+      { label: 'kalil0321/reverse-api-engineer on GitHub', url: 'https://github.com/kalil0321/reverse-api-engineer' },
+      { label: 'reverse-api-engineer on PyPI', url: 'https://pypi.org/project/reverse-api-engineer/' },
+      { label: 'uv tool install docs', url: 'https://docs.astral.sh/uv/concepts/tools/' },
+    ],
+    related: [
+      { label: 'reverse-api-engineer repo explainer', path: '/repos/reverse-api-engineer' },
+      { label: 'uv repo explainer', path: '/repos/uv' },
+      { label: 'JSON Formatter tool', path: '/tools/json-formatter' },
+      { label: 'JWT Decoder tool', path: '/tools/jwt-decoder' },
+      { label: 'curl cheat-sheet', path: '/guides/curl-cheat-sheet' },
+      { label: 'All Articles', path: '/articles' },
+    ],
+  },
+  {
+    slug: 'git-worktrees-parallel-ai-agents',
+    title: 'Git worktrees: run parallel AI coding agents without them stepping on each other',
+    seoTitle: 'Git Worktrees for Parallel AI Coding Agents: add, list, remove, prune | DevBench',
+    metaDescription:
+      'git worktree gives parallel AI agents separate directories and branches in one repo. Verified add/list/remove/prune, the branch-lock rule, and safe cleanup.',
+    lane: 'Explainers',
+    datePublished: '2026-12-27',
+    dateUpdated: '2026-12-27',
+    readingTime: '6 min read',
+    verdict:
+      'If you run more than one coding agent — or one agent plus yourself — on the same repo, worktrees are the clean isolation boundary Git already ships. Each agent gets its own directory and branch; the object database, refs and stash stay shared, which is both the point and the caveat.',
+    summary:
+      'Branch-switching in a single checkout is where parallel agents collide: uncommitted edits, half-finished builds and node_modules all belong to whoever switched last. git worktree gives one repository several working directories, each checked out on its own branch, all sharing the same .git object store. No second clone, no stash dance, no agent reformatting files another agent is mid-edit on.',
+    methodNote:
+      'Verified live on 27 Dec 2026 in a throwaway repository, git 2.43.0 on Linux x86_64. Outputs below are verbatim from that run; commit hashes and paths will differ on your machine.',
+    sections: [
+      {
+        heading: 'We ran it: two agents, two directories, one repo',
+        paragraphs: [
+          'From the main checkout, `git worktree add <path> -b <branch>` creates a sibling directory on a brand-new branch. We added agent-a and agent-b, committed a change inside agent-a, and `git worktree list` showed all three checkouts with their branches — the main repo untouched on main, each agent isolated in its own tree. Point each agent process at its own directory and they can edit, build and test concurrently.',
+          'Use a naming convention you will still understand in a month: ../repo-agent-a, or a .worktrees/ folder beside the repo, with branches like agent/feature-a. One directory per task, not per agent — when the task merges, the worktree goes away and the branch history stays.',
+        ],
+        command:
+          '$ git worktree add ../agent-a -b agent/feature-a\n$ git worktree add ../agent-b -b agent/feature-b\n$ git worktree list',
+        output:
+          'Preparing worktree (new branch \'agent/feature-a\')\nHEAD is now at 07f0934 init\nPreparing worktree (new branch \'agent/feature-b\')\nHEAD is now at 07f0934 init\n/tmp/wt-demo/repo     07f0934 [main]\n/tmp/wt-demo/agent-a  07f0934 [agent/feature-a]\n/tmp/wt-demo/agent-b  07f0934 [agent/feature-b]',
+      },
+      {
+        heading: 'The branch lock: one branch, one worktree',
+        paragraphs: [
+          'Git refuses to check out the same branch in two worktrees — verified below, exit code 128. That is a feature: two agents committing to one branch from two directories would diverge HEADs and corrupt each other\'s index. The rule forces the workflow you want anyway — one branch per agent task, merged back through your normal review path.',
+          'Need a read-only look at a commit without a branch? `git worktree add --detach <path> <commit>` gives a detached-HEAD checkout. And if a worktree lives on a removable drive or a long-running agent is using it, `git worktree lock --reason "..." <path>` stops prune and remove from touching it until you unlock — we verified remove refuses a locked tree even with --force.',
+        ],
+        command: '$ git worktree add ../dup main',
+        output: "Preparing worktree (checking out 'main')\nfatal: 'main' is already used by worktree at '/tmp/wt-demo/repo'",
+      },
+      {
+        heading: 'Cleanup: remove, prune, and the dirty-tree guard',
+        paragraphs: [
+          'Finished with a task? `git worktree remove <path>` deletes the directory and its registration; the branch itself survives for merging or inspection — in our run both agent branches were still listed after their worktrees were gone. Remove refuses a tree with modified or untracked files (`fatal: ... contains modified or untracked files, use --force to delete it`), which is your last chance to notice an agent left uncommitted work behind. Check `git -C <path> status` before forcing anything.',
+          'If a directory was deleted by hand (rm -rf, a cleaned-up temp folder), the registration lingers and `git worktree list` marks it prunable. `git worktree prune -v` clears those stale entries — verified: it reported removing the registration whose gitdir pointed at a non-existent location, and left live worktrees alone. Prune only forgets registrations; it never deletes branches or commits.',
+        ],
+        command:
+          '$ git worktree remove ../agent-b\n$ rm -rf ../agent-a        # deleted by hand: registration now stale\n$ git worktree list\n$ git worktree prune -v\n$ git worktree list',
+        output:
+          '/tmp/wt-demo/repo     07f0934 [main]\n/tmp/wt-demo/agent-a  5f87d7e [agent/feature-a] prunable\nRemoving worktrees/agent-a: gitdir file points to non-existent location\n/tmp/wt-demo/repo     07f0934 [main]',
+      },
+      {
+        heading: 'What is shared, what is not — the honest caveats',
+        paragraphs: [
+          'Shared across worktrees: the object database, all branches and tags, the stash, and repo config. An agent can see (and, if you let it, reset) another agent\'s branch. Not shared: the index, HEAD, and every untracked or ignored file — so each worktree needs its own dependency install (node_modules, .venv), its own .env, and its own dev-server port. Budget disk and install time per worktree; for heavy monorepos that, not Git, is the real cost.',
+          'Merging is unchanged: review each agent branch like any other, merge or rebase onto main from the main checkout, then remove the worktree. Conflicts surface at merge time in one place, instead of as two agents silently overwriting the same file all afternoon. That trade — a little setup per task for zero mid-task collisions — is why worktrees have become the default answer for parallel agent setups.',
+        ],
+      },
+    ],
+    care: [
+      'You run two or more AI coding agents (or an agent plus yourself) on the same repository.',
+      'You keep stashing or branch-switching mid-task to review, hotfix, or test something else.',
+      'Your agents currently share one checkout and overwrite each other\'s uncommitted edits.',
+    ],
+    skip: [
+      'Solo work on one branch at a time — a plain checkout is simpler.',
+      'Huge monorepos where a full dependency install per worktree costs more than the collisions do; try one extra worktree first.',
+    ],
+    faqs: [
+      {
+        question: 'Can two worktrees use the same branch?',
+        answer:
+          'No — Git refuses with "fatal: \'<branch>\' is already used by worktree at ...". One branch per worktree; use --detach for a branchless checkout of a commit.',
+      },
+      {
+        question: 'Does removing a worktree delete the branch?',
+        answer:
+          'No. git worktree remove deletes the directory and registration only; the branch and its commits remain until you delete the branch yourself.',
+      },
+      {
+        question: 'What does git worktree prune do?',
+        answer:
+          'It forgets registrations whose directories were deleted by hand (shown as prunable in git worktree list). It does not delete branches, commits, or live worktrees.',
+      },
+      {
+        question: 'Are node_modules and .env shared between worktrees?',
+        answer:
+          'No. Untracked and ignored files are per-worktree, so each needs its own install, .env and port. Objects, branches, tags and the stash are shared.',
+      },
+    ],
+    sources: [
+      { label: 'git-worktree documentation', url: 'https://git-scm.com/docs/git-worktree' },
+    ],
+    related: [
+      { label: 'git cheat-sheet', path: '/guides/git-cheat-sheet' },
+      { label: 'What Git actually stores', path: '/articles/what-git-actually-stores' },
+      { label: 'lazygit repo explainer', path: '/repos/lazygit' },
+      { label: 'Text Diff tool', path: '/tools/text-diff' },
+      { label: 'All Articles', path: '/articles' },
+    ],
+  },
+  {
     slug: 'year-2038-problem',
     title: 'The Year 2038 problem: 2147483647 + 1 = 1901?',
     seoTitle: 'Year 2038 Problem Explained: 2147483647 Timestamp Overflow | DevBench',

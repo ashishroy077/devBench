@@ -3,13 +3,14 @@
     "slug": "uv",
     "weekOf": "2026-12-22",
     "hook": "Setting up a Python project used to mean juggling pip, venv, and pyenv. uv does all three jobs from one command.",
-    "whyThisWeek": "We're launching this series with the repo that most changed how a Python project starts. uv, from Astral (the team behind Ruff), replaces the pip + venv + pyenv committee with a single tool: it installs packages, manages the project's isolated environment, can download Python itself, and keeps a lockfile so a teammate recreates your exact setup with one command. If a side project is on your January list, this is the five-minute setup that saves an afternoon. Our guide is docs-based for now — hands-on benchmark pending, and we'll say so until it isn't.",
+    "whyThisWeek": "We're launching this series with the repo that most changed how a Python project starts. uv, from Astral (the team behind Ruff), replaces the pip + venv + pyenv committee with a single tool: it installs packages, manages the project's isolated environment, can download Python itself, and keeps a lockfile so a teammate recreates your exact setup with one command. If a side project is on your January list, this is the five-minute setup that saves an afternoon. Our guide is docs-based for now \u2014 hands-on benchmark pending, and we'll say so until it isn't.",
     "category": "Python tooling",
     "licence": "MIT OR Apache-2.0",
     "replaces": "pip + venv + pyenv",
     "honesty": "docs-based"
   },
   "queue": [
+    "reverse-api-engineer",
     "lazygit",
     "fzf",
     "delta",
@@ -32,7 +33,7 @@
   "featuredCheatSheet": {
     "slug": "git",
     "weekOf": "2026-12-22",
-    "teaser": "Undo, branches, stash and merge conflicts — copy-paste ready, no man-page archaeology.",
+    "teaser": "Undo, branches, stash and merge conflicts \u2014 copy-paste ready, no man-page archaeology.",
     "sampleCommands": [
       "git switch -c feature",
       "git restore --staged <file>",

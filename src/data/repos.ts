@@ -882,6 +882,102 @@ export const REPOS: RepoEntry[] = [
     relatedTools: ['/tools/config-generator'],
     relatedErrors: ['python-modulenotfounderror'],
   },
+  {
+    slug: 'reverse-api-engineer',
+    name: 'reverse-api-engineer (rae)',
+    repo: 'kalil0321/reverse-api-engineer',
+    stars: 12913,
+    starsChecked: '27 Dec 2026',
+    repoUrl: 'https://github.com/kalil0321/reverse-api-engineer',
+    docsUrl: 'https://pypi.org/project/reverse-api-engineer/',
+    owner: 'kalil0321',
+    language: 'Python',
+    license: 'MIT',
+    categories: ['Python & language tooling', 'Data & text'],
+    replaces: 'Manual DevTools Network-tab archaeology (copy-as-cURL)',
+    bestFor: 'Turning a website with no public API into a typed client',
+    oneLiner: 'Captures browser traffic as HAR and has a model write a typed API client for the endpoints the site actually uses.',
+    seoTitle: 'reverse-api-engineer explained: website traffic to typed API client | DevBench',
+    metaDescription:
+      'reverse-api-engineer in plain English: uv install, manual/agent/engineer modes, who should use or skip it, HAR cookie/token and terms caveats. ~12k+ stars, 27 Dec 2026.',
+    h1: 'reverse-api-engineer: a website in, an API client out',
+    editorPick: false,
+    verified: 'docs-based',
+    lastChecked: '2026-12-27',
+    datePublished: '2026-12-27',
+    dateUpdated: '2026-12-27',
+    verdict: {
+      useIf: 'You need data from a site with no public API and want ordinary typed code instead of paying a model on every scrape.',
+      skipIf: 'An official API exists, you have no model subscription/key, or you cannot keep session captures out of git and review generated code before running it.',
+    },
+    plainEnglish:
+      'You give reverse-api-engineer a URL and a goal ("fetch all jobs from this careers page"). A browser visits the site — driven by you in manual mode, or by an AI agent in agent mode — the network traffic is recorded to a HAR file, and your configured model writes a working client (Python, JavaScript, TypeScript, Go, Java, C#, PHP, Ruby, C or PowerShell) for the JSON endpoints the page already calls, with example usage and a README in ./scripts/. Engineer mode re-runs generation on a saved capture when the site changes. It was trending on GitHub in late December 2026; the star count above is a 27 Dec 2026 snapshot, not a quality score.',
+    whoFor: [
+      'Developers pulling data from job boards, vendor portals or UI-only dashboards with no public API.',
+      'Agent builders who want a per-site client (or generated CLI/MCP server) instead of a model in the loop on every run.',
+      'Anyone already paying for a coding-agent model they can point rae at.',
+    ],
+    whoNotFor: [
+      'Sites with an official, versioned API — use that; it will outlive a captured private endpoint.',
+      'Scraping at scale against a site\'s terms of service; the tool does not make that judgement for you.',
+      'Workflows where session cookies/tokens cannot be kept out of version control, or generated code cannot be reviewed before execution.',
+    ],
+    benefits: [
+      'Pays the model once to find the endpoints, then hands you ordinary code that calls them directly.',
+      'Three modes (manual / agent / engineer) separate capture from generation, so a saved HAR can regenerate the client later.',
+      'Scriptable JSON subcommands (agent/list/show/run) that pipe to jq, plus an installable skill so Claude Code, Codex or Cursor can drive it.',
+      'Isolated engineer runs (0.19.0) reduce a HAR to structure, strip credentials, and use a local Ollama model with no hosted fallback.',
+    ],
+    setupSteps: [
+      { title: 'Install with uv (Python 3.11+; Linux, Apple Silicon macOS, or 64-bit Windows)', command: 'uv tool install reverse-api-engineer  # or: pip install reverse-api-engineer' },
+      { title: 'Start a session and describe the goal', command: 'reverse-api-engineer' },
+      { title: 'Manual mode instead: install the extra and Chromium', command: 'uv tool install "reverse-api-engineer[manual]" && playwright install chromium' },
+      { title: 'Regenerate a client from a saved capture', command: 'reverse-api-engineer engineer <run_id>  # needs a HAR: auto/manual runs, not chrome-mcp' },
+      { title: 'Fallback / uninstall', command: 'uv tool uninstall reverse-api-engineer  # manual fallback: DevTools Network tab, copy as cURL' },
+    ],
+    workedExample: {
+      label: 'Install and mode commands (package-verified, no capture run)',
+      command: 'uv tool install reverse-api-engineer\nreverse-api-engineer agent --prompt "capture the public jobs api" --url https://example.com/jobs --json | jq',
+      output: '(Commands as documented in the 0.19.0 package README. Output depends on your model backend and target site; we publish no borrowed timings or success rates.)',
+      disclosure:
+        'Written from the project documentation checked 27 Dec 2026; the PyPI 0.19.0 wheel metadata and entry point were verified locally, but uv is not installed in our test environment and no capture or model session was run, so generated-client quality is untested by us.',
+    },
+    limits: [
+      'A HAR capture contains session cookies and tokens — treat it like a credential file: never commit captures or the generated .env, and prefer a throwaway browser profile.',
+      'Private endpoints change without notice and aggressive bot detection may block capture; the client is a snapshot of capture day.',
+      'Needs a model backend (Claude by default, others documented); without a subscription or key it does nothing useful.',
+      'chrome-mcp drives your real Chrome with existing logins but saves no HAR, so those runs cannot be re-engineered — prefer the auto provider for repeatable work.',
+      'Generated code runs locally while the agent tests it; review before executing. Intel macOS and 32-bit Windows are unsupported.',
+    ],
+    alternatives: [
+      { name: 'DevTools copy-as-cURL by hand', whenItWins: 'One endpoint, one time, full control over exactly which headers and cookies leave your machine.' },
+      { name: 'Official API', whenItWins: 'Whenever one exists: versioned, authenticated, and supported — everything a captured private endpoint is not.' },
+      { name: 'HTML-parsing scrapers', whenItWins: 'When the data only exists in rendered HTML rather than behind a JSON endpoint the page fetches.' },
+    ],
+    faqs: [
+      {
+        question: 'Is reverse-api-engineer free for commercial use?',
+        answer: 'The tool itself is MIT-licensed. Your model backend, and the target site\'s terms of service, are separate questions — check both.',
+      },
+      {
+        question: 'Does it need an API key?',
+        answer: 'It needs a model backend to produce anything — Claude by default, with other coding-agent backends and local Ollama documented in 0.19.0. Install alone is not a working setup.',
+      },
+      {
+        question: 'Manual, agent or engineer mode?',
+        answer: 'Manual: you drive the browser. Agent: an AI agent drives capture (chrome-mcp uses your real Chrome and saves no HAR; auto records a HAR). Engineer: regenerate from a previous HAR with engineer <run_id>.',
+      },
+      {
+        question: 'Is it safe to share the HAR file or generated folder?',
+        answer: 'No — captures contain session cookies and tokens, and credentials land in a .env beside the client. Keep both out of git and out of bug reports.',
+      },
+    ],
+    relatedRepos: ['uv', 'jq'],
+    relatedCompare: [],
+    relatedGuides: ['curl-cheat-sheet', 'jq-cheat-sheet'],
+    relatedTools: ['/tools/json-formatter', '/tools/jwt-decoder'],
+    relatedErrors: [],
+  },
 ];
 
 export function getRepoBySlug(slug: string): RepoEntry | undefined {

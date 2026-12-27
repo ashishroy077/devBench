@@ -97,7 +97,7 @@ indexPage('/errors', 'Terminal Error Fixes with Exact Commands | DevBench',
   'Error fixes', 'Exact commands for the errors that stop your day.',
   ERROR_FIXES.map((e) => ({ path: `/errors/${e.slug}`, label: e.title, note: e.quickFix })));
 indexPage('/tools', 'Free Client-Side Developer Tools | DevBench',
-  'Free developer utilities that run 100% in your browser: JSON/YAML/SQL formatters, diff checkers, regex tester, JWT decoder, hash & password generator, Markdown previewer, image compressor, PDF resizer and merger.',
+  'Free developer utilities that run 100% in your browser: JSON/YAML/SQL formatters, diff checkers, regex tester, JWT decoder, hash & password generator, Markdown previewer, image compressor, PDF resizer and merger, color converter, subnet and chmod calculators.',
   'Free developer tools', 'Every tool runs locally in your browser — no uploads.',
   TOOLS.map((t) => ({ path: t.path, label: t.title, note: t.description })));
 
@@ -252,9 +252,11 @@ for (const page of pages) {
     `<meta property="og:title" content="${esc(page.title)}" />`,
     `<meta property="og:description" content="${esc(page.description)}" />`,
     `<meta property="og:url" content="${canonical}" />`,
+    `<meta property="og:image" content="${SITE}/og-image.svg" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${esc(page.title)}" />`,
     `<meta name="twitter:description" content="${esc(page.description)}" />`,
+    `<meta name="twitter:image" content="${SITE}/og-image.svg" />`,
     ...ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`),
   ].join('\n    ');
   let html = template
@@ -276,7 +278,7 @@ for (const page of pages) {
 }
 
 // --- Sitemap + llms.txt from same data ---
-const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((pg) => `  <url><loc>${SITE}${pg.route === '/' ? '/' : pg.route}</loc></url>`).join('\n')}\n</urlset>\n`;
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((pg) => `  <url><loc>${SITE}${pg.route === '/' ? '/' : pg.route}</loc><lastmod>${new Date().toISOString().slice(0,10)}</lastmod></url>`).join('\n')}\n</urlset>\n`;
 const llmsSection = (name, items) => `\n## ${name}\n\n${items.map((i) => `- [${i.label}](${SITE}${i.path})${i.note ? `: ${trunc(i.note, 140)}` : ''}`).join('\n')}\n`;
 const llms = `# DevBench\n\n> Hands-on benchmarks and comparisons of developer tools. Tested on a real machine, timed, and explained in 60 seconds. Plus free, 100% client-side developer utilities.\n\n${DIS}\n`
   + llmsSection('Benchmarks & Comparisons', [{ label: 'CLI Speed Benchmark Leaderboard', path: '/leaderboard' }, { label: 'All Comparisons', path: '/compare' }, ...COMPARISONS.map((c) => ({ label: c.title, path: `/compare/${c.slug}`, note: c.summary }))])

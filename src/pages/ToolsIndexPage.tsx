@@ -13,7 +13,7 @@ export const ToolsIndexPage: React.FC = () => {
   useDocumentMeta({
     title: 'Free Online Developer Tools (100% Client-Side) | DevBench',
     description:
-      'Browser-local developer utilities: JSON formatter, YAML formatter, diff checkers, Regex tester, JWT decoder, Base64/URL codec, and Cron explainer.',
+      'Browser-local developer utilities: JSON/YAML/SQL formatters, diff checkers, regex tester, JWT decoder, Base64/URL codec, cron explainer, color converter, subnet and chmod calculators, and more.',
     canonicalPath: '/tools',
   });
 
