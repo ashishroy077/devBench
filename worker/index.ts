@@ -171,17 +171,42 @@ export default {
       url.pathname = url.pathname.replace(/\/+$/, ''); return Response.redirect(url.toString(), 301);
     }
     const res = await env.ASSETS.fetch(request);
-    // Soft-404 guard: SPA fallback serves homepage for unknown routes.
-    // Known routes are exactly the sitemap; anything else HTML = real 404.
     const ct = res.headers.get('content-type') || '';
-    if (ct.includes('text/html') && !url.pathname.includes('.')) {
-      try {
-        const sm = await (await env.ASSETS.fetch(new Request(new URL('/sitemap.xml', url)))).text();
-        const known = new Set([...sm.matchAll(/<loc>https:\/\/devbench\.cv([^<]*)<\/loc>/g)].map(m => m[1] || '/'));
-        if (!known.has(url.pathname)) {
-          return new Response('<!doctype html><title>404 — DevBench</title><meta name="robots" content="noindex"><h1>404 — page not found</h1><p><a href="/">DevBench home</a> · <a href="/tools">Free tools</a></p>', {status:404, headers:{'content-type':'text/html; charset=utf-8'}});
-        }
-      } catch {}
+    // Asset guard: SPA fallback must never answer a missing hashed chunk
+    // with index.html — browsers reject it as a module MIME error, and the
+    // /assets/* immutable header would poison that URL in caches for a year.
+    // Missing files get a real, uncacheable 404 instead.
+    const looksLikeFile = /\.[a-z0-9]+$/i.test(url.pathname) && !url.pathname.endsWith('.html');
+    if ((url.pathname.startsWith('/assets/') || looksLikeFile) && ct.includes('text/html')) {
+      return new Response('Not found', {
+        status: 404,
+        headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' },
+      });
+    }
+    // HTML shells reference hashed chunks: always revalidate so a stale
+    // shell never points at chunks a newer deploy removed.
+    if (ct.includes('text/html')) {
+      const headers = new Headers(res.headers);
+      headers.set('cache-control', 'no-cache');
+      if (url.pathname === '/recover.js') headers.set('cache-control', 'no-cache');
+      const htmlRes = new Response(res.body, { status: res.status, headers });
+      // Soft-404 guard: SPA fallback serves homepage for unknown routes.
+      // Known routes are exactly the sitemap; anything else HTML = real 404.
+      if (!url.pathname.includes('.')) {
+        try {
+          const sm = await (await env.ASSETS.fetch(new Request(new URL('/sitemap.xml', url)))).text();
+          const known = new Set([...sm.matchAll(/<loc>https:\/\/devbench\.cv([^<]*)<\/loc>/g)].map(m => m[1] || '/'));
+          if (!known.has(url.pathname)) {
+            return new Response('<!doctype html><title>404 — DevBench</title><meta name="robots" content="noindex"><h1>404 — page not found</h1><p><a href="/">DevBench home</a> · <a href="/tools">Free tools</a></p>', {status:404, headers:{'content-type':'text/html; charset=utf-8','cache-control':'no-cache'}});
+          }
+        } catch {}
+      }
+      return htmlRes;
+    }
+    if (url.pathname === '/recover.js') {
+      const headers = new Headers(res.headers);
+      headers.set('cache-control', 'no-cache');
+      return new Response(res.body, { status: res.status, headers });
     }
     return res;
   },

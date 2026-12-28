@@ -100,12 +100,16 @@ export const LeaderboardPage: React.FC = () => {
       </div>
 
       {/* Verified Table */}
-      <section className="rounded-xl border border-[#E8ECF0] bg-white p-5 sm:p-6 shadow-[0_2px_12px_rgba(15,23,42,0.04)] dark:border-[#22252A] dark:bg-[#151719] dark:shadow-none space-y-4">
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[700px] border-collapse text-left text-xs">
+      <section className="min-w-0 rounded-xl border border-[#E8ECF0] bg-white p-3 sm:p-6 shadow-[0_2px_12px_rgba(15,23,42,0.04)] dark:border-[#22252A] dark:bg-[#151719] dark:shadow-none space-y-4">
+        <p className="text-[11px] font-medium text-[#6B7280] dark:text-[#9CA3AF] sm:hidden" aria-hidden="true">
+          Swipe sideways to see winner + tested date →
+        </p>
+        <div className="relative -mx-3 px-3 sm:mx-0 sm:px-0">
+          <div className="overflow-x-auto overscroll-x-contain [-webkit-overflow-scrolling:touch]" role="region" aria-label="Benchmark results table, scrollable sideways" tabIndex={0}>
+          <table className="w-full min-w-[640px] border-collapse text-left text-xs">
             <thead>
               <tr className="border-b border-[#E8ECF0] text-[11px] uppercase tracking-wider text-[#6B7280] dark:border-[#24272C] dark:text-[#9CA3AF]">
-                <th className="py-2.5 pr-4 font-semibold">Task</th>
+                <th className="sticky left-0 z-10 bg-white py-2.5 pr-4 font-semibold dark:bg-[#151719]">Task</th>
                 <th className="py-2.5 px-3 font-semibold">Tool A (median)</th>
                 <th className="py-2.5 px-3 font-semibold">Tool B (median)</th>
                 <th className="py-2.5 px-3 font-semibold">Winner</th>
@@ -115,7 +119,7 @@ export const LeaderboardPage: React.FC = () => {
             <tbody className="divide-y divide-[#F0F2F5] dark:divide-[#22252A]">
               {filtered.map((row) => (
                 <tr key={row.id}>
-                  <td className="py-3 pr-4">
+                  <td className="sticky left-0 z-10 max-w-[190px] bg-white py-3 pr-4 dark:bg-[#151719] sm:max-w-none">
                     {row.slug ? (
                       <Link
                         to={`/compare/${row.slug}`}
@@ -128,7 +132,7 @@ export const LeaderboardPage: React.FC = () => {
                     )}
                     <div className="mt-0.5 font-mono text-[10px] text-[#8C95A6]">{row.machine}</div>
                     {row.cmd && (
-                      <code className="mt-1 block max-w-md overflow-x-auto whitespace-nowrap rounded bg-[#F7F8FA] px-1.5 py-0.5 font-mono text-[10px] text-[#4B5563] dark:bg-[#101214] dark:text-[#9CA3AF]">
+                      <code className="mt-1 block max-w-[170px] overflow-x-auto whitespace-nowrap rounded bg-[#F7F8FA] px-1.5 py-0.5 font-mono text-[10px] text-[#4B5563] dark:bg-[#101214] dark:text-[#9CA3AF] sm:max-w-md">
                         {row.cmd}
                       </code>
                     )}
@@ -164,6 +168,8 @@ export const LeaderboardPage: React.FC = () => {
               ))}
             </tbody>
           </table>
+          </div>
+          <div className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-white to-transparent dark:from-[#151719] sm:hidden" aria-hidden="true" />
         </div>
 
         <ul className="border-t border-[#F0F2F5] pt-3 space-y-1 text-[11px] leading-relaxed text-[#6B7280] dark:border-[#22252A] dark:text-[#9CA3AF]">
@@ -189,7 +195,6 @@ export const LeaderboardPage: React.FC = () => {
           <p className="text-xs text-[#6B7280] dark:text-[#9CA3AF]">
             Not installed on the 4-vCPU Linux host:{' '}
             <span className="font-mono">{HOST_BENCHMARK_META.notInstalled.join(', ')}</span>.
-            The existing <code className="font-mono">fd-vs-find</code> row above came from a separate Ubuntu 24.04.5 LTS host.
           </p>
         </div>
 
