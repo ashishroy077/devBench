@@ -2,6 +2,115 @@ import type { ComparisonEntry } from '../types/content';
 
 export const COMPARISONS: ComparisonEntry[] = [
   {
+    slug: 'jq-vs-python-json',
+    title: 'jq vs Python for JSON: Python won our 100k-record test. Use jq anyway — until it hurts.',
+    seoTitle: 'jq vs Python for JSON: 100k-Record Benchmark and When to Switch | DevBench',
+    metaDescription:
+      'jq 1.7 vs Python 3.12.3 on 100,000 JSON records, tested 28 Dec 2026: filter 416.1ms vs 197.8ms, count 310.4ms vs 189.4ms. Verdict, commands, migration path.',
+    toolA: 'jq',
+    toolB: 'Python (json module)',
+    category: 'JSON & Logs',
+    batch: 2,
+    featured: false,
+    lastTested: '28 December 2026',
+    benchmarkStatus: 'verified',
+    versionsTested: { toolA: 'jq 1.7', toolB: 'Python 3.12.3' },
+    machineSpec: 'Linux x86_64, 4 vCPU',
+    summary:
+      'Tested on a generated 100,000-record JSON array (id, active, score, name): warm cache, 2 warmup + median of 11 runs, result counts verified identical (6,548) between tools.',
+    verdict: {
+      oneLiner:
+        'For one-off JSON questions in a pipeline, jq is still the right tool. Once the logic needs variables, error handling, tests, or a second run, write the Python script — it was also about twice as fast on our 100k-record filter.',
+      useAIf:
+        'You are inspecting API responses, filtering logs, or gluing shell pipelines together and want the answer in one line with no file to maintain.',
+      useBIf:
+        'The transform is multi-step, runs on a schedule, needs unit tests or error handling, or processes files large enough that the speed gap matters.',
+    },
+    benchmarkSummary:
+      '100,000-record JSON array generated for this test. Warm cache, 2 warmup + median of 11 runs per command, identical result counts verified. Absolute times will differ on your machine; the ranking is the finding.',
+    benchmarkCommentary:
+      'Python winning surprises people who assume a dedicated tool must be faster. Both tools spend most of their time parsing the same JSON; Python\u2019s json module is a mature C parser, and the one-liner pays only interpreter startup on top. jq\u2019s advantage was never raw speed on a single filter — it is that the filter is one composable line in a pipeline, with streaming modes for inputs too large to load whole. Note the honest caveat: our Python one-liner loads the entire file into memory. For multi-gigabyte JSON lines, jq --stream or a streaming Python parser is the right shape, and this benchmark does not cover that case.',
+    benchmarks: [
+      {
+        task: 'Filter 100k records (active and score > 90, count = 6,548)',
+        toolATime: '416.1 ms',
+        toolBTime: '197.8 ms',
+        command: "jq '[.[]|select(.active and .score>90)]|length' data.json  # vs  python3 json.load filter",
+      },
+      {
+        task: 'Count 100k records (length)',
+        toolATime: '310.4 ms',
+        toolBTime: '189.4 ms',
+        command: "jq 'length' data.json  # vs  python3 -c json.load + len",
+      },
+    ],
+    quickCommands: {
+      toolA: [
+        { command: "jq '.[] | select(.active)' data.json", comment: 'filter records' },
+        { command: "jq -r '.[].name' data.json", comment: 'raw strings, one per line' },
+        { command: "curl -s api.example.com/items | jq '.items | length'", comment: 'inspect an API response in a pipeline' },
+      ],
+      toolB: [
+        { command: "python3 -c \"import json; d=json.load(open('data.json')); print(len(d))\"", comment: 'count records' },
+        { command: "python3 -m json.tool data.json", comment: 'pretty-print (built in, no script)' },
+      ],
+    },
+    installCommands: {
+      toolA: [
+        { label: 'Debian / Ubuntu', platform: 'Linux', command: 'sudo apt install jq' },
+        { label: 'Homebrew', platform: 'macOS', command: 'brew install jq' },
+      ],
+      toolB: [
+        { label: 'Check the Python you already have', platform: 'Cross-platform', command: 'python3 --version' },
+      ],
+    },
+    features: [
+      { feature: 'One-line pipeline filter', toolA: 'Yes — designed for it', toolB: 'Possible, painful to read' },
+      { feature: 'Multi-step logic, variables, error handling', toolA: 'Limited', toolB: 'Full language' },
+      { feature: 'Streaming huge inputs', toolA: 'Yes (--stream, JSON lines)', toolB: 'Not with json.load; needs ijson or line-by-line' },
+      { feature: 'Unit-testable, schedulable', toolA: 'Awkward', toolB: 'Yes' },
+      { feature: '100k-record filter (our test)', toolA: '416.1 ms', toolB: '197.8 ms' },
+    ],
+    whenAWins: [
+      'Ad-hoc questions: one line, no file, composable with curl, grep and sort.',
+      'JSON lines and streaming inputs too large to load into memory whole.',
+      'Shared runbooks where the reader should see the whole transform at a glance.',
+    ],
+    whenBWins: [
+      'Anything with branching, retries, writes to a database, or a test suite.',
+      'Repeated runs over large files where the roughly 2x filter gap compounds.',
+      'Logic a teammate must read in six months — named functions beat a jq program.',
+    ],
+    migrationPath: [
+      { title: 'Keep jq for exploration; note the filter that matters', command: "jq '[.[]|select(.active and .score>90)]|length' data.json" },
+      { title: 'Rewrite as a script with the same predicate', command: 'python3 filter.py data.json' },
+      { title: 'Verify identical counts on the same input before switching', command: 'diff <(jq -f filter.jq data.json) <(python3 filter.py data.json)' },
+    ],
+    faqs: [
+      {
+        question: 'Is jq slower than Python for JSON?',
+        answer:
+          'On our 100,000-record test (28 Dec 2026, median of 11 warm runs) yes: 416.1ms vs 197.8ms for a filter-and-count, with identical results. Small inputs are dominated by startup for both; your file shape decides.',
+      },
+      {
+        question: 'When should I stop using jq and write Python?',
+        answer:
+          'When the one-liner needs variables, error handling, a second data source, tests, or a schedule. That point arrives earlier than most people admit.',
+      },
+      {
+        question: 'What about JSON files too large for memory?',
+        answer:
+          'Use jq with JSON lines or --stream, or a streaming Python parser. Loading the whole file with json.load, as our benchmark does, is the wrong shape there.',
+      },
+    ],
+    methodNote:
+      'Synthetic 100,000-record JSON array generated for this test (seeded, fields id/active/score/name), warm cache, 2 warmup + median of 11 runs, result counts verified identical (6,548; 100,000). Python rows load the whole file with json.load; streaming inputs are out of scope for this comparison.',
+    relatedComparisons: ['ripgrep-vs-grep', 'uv-vs-pip'],
+    relatedGuideSlug: 'jq-cheat-sheet',
+    relatedToolPath: '/tools/json-formatter',
+  },
+
+  {
     slug: 'ripgrep-vs-grep',
     title: 'ripgrep vs grep: grep won our raw-speed test. Use ripgrep anyway.',
     seoTitle: 'ripgrep vs grep: grep Won Our Raw-Speed Test — Use ripgrep Anyway (2026) | DevBench',
@@ -1151,4 +1260,5 @@ export const COMPARISON_CATEGORIES = [
   'Shell & Navigation',
   'Git & Diff',
   'AI Coding CLIs',
+  'JSON & Logs',
 ] as const;

@@ -1,16 +1,15 @@
 {
   "repoOfTheWeek": {
-    "slug": "uv",
-    "weekOf": "2026-12-22",
-    "hook": "Setting up a Python project used to mean juggling pip, venv, and pyenv. uv does all three jobs from one command.",
-    "whyThisWeek": "We're launching this series with the repo that most changed how a Python project starts. uv, from Astral (the team behind Ruff), replaces the pip + venv + pyenv committee with a single tool: it installs packages, manages the project's isolated environment, can download Python itself, and keeps a lockfile so a teammate recreates your exact setup with one command. If a side project is on your January list, this is the five-minute setup that saves an afternoon. Our guide is docs-based for now \u2014 hands-on benchmark pending, and we'll say so until it isn't.",
-    "category": "Python tooling",
-    "licence": "MIT OR Apache-2.0",
-    "replaces": "pip + venv + pyenv",
+    "slug": "reverse-api-engineer",
+    "weekOf": "2026-12-28",
+    "hook": "The site has no API. Its own pages call one anyway \u2014 this repo captures that traffic and writes you a typed client.",
+    "whyThisWeek": "Our pick for the week of 28 Dec 2026 is the repo that was trending through late December: reverse-api-engineer (rae) records the JSON endpoints a website already calls, then has a model write an ordinary typed client for them \u2014 Python, TypeScript, Go and more \u2014 instead of a scraper that pays a model on every run. We verified the PyPI 0.19.0 wheel, install and modes locally on 27 Dec; we ran no capture and no model session, so client quality is untested by us and we say so. Read the HAR warning before you try it: a capture contains your session cookies and tokens, and the site never promised you that API.",
+    "category": "API tooling",
+    "licence": "MIT",
+    "replaces": "Manual DevTools copy-as-cURL",
     "honesty": "docs-based"
   },
   "queue": [
-    "reverse-api-engineer",
     "lazygit",
     "fzf",
     "delta",
@@ -31,13 +30,13 @@
     }
   ],
   "featuredCheatSheet": {
-    "slug": "git",
-    "weekOf": "2026-12-22",
-    "teaser": "Undo, branches, stash and merge conflicts \u2014 copy-paste ready, no man-page archaeology.",
+    "slug": "docker",
+    "weekOf": "2026-12-28",
+    "teaser": "Run flags, logs, exec, volumes and Compose \u2014 the commands you reach for when a container will not start.",
     "sampleCommands": [
-      "git switch -c feature",
-      "git restore --staged <file>",
-      "git reset --soft HEAD~1"
+      "docker run -d --name web -p 8080:80 nginx:1.27",
+      "docker logs -f web",
+      "docker compose up -d"
     ]
   },
   "cheatSheetCycle": [

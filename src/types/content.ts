@@ -43,7 +43,7 @@ export interface ComparisonEntry {
   metaDescription: string;
   toolA: string;
   toolB: string;
-  category: 'Search & Files' | 'Python & Packages' | 'Shell & Navigation' | 'Git & Diff' | 'AI Coding CLIs';
+  category: 'Search & Files' | 'Python & Packages' | 'Shell & Navigation' | 'Git & Diff' | 'AI Coding CLIs' | 'JSON & Logs';
   batch: 1 | 2;
   featured: boolean;
   lastTested: string;

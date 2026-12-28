@@ -29,6 +29,174 @@ export interface ArticleEntry {
 
 export const ARTICLES: ArticleEntry[] = [
   {
+    slug: 'bash-pipefail-exit-codes',
+    title: 'Your script succeeded. It also failed: bash pipelines hide exit codes without pipefail',
+    seoTitle: 'Bash pipefail Explained: Why Pipelines Hide Failures and How to Fix CI | DevBench',
+    metaDescription:
+      'false | true exits 0 in bash — the pipeline reports only the last command. Verified demo of set -o pipefail, PIPESTATUS, and the CI scripts this silently breaks.',
+    lane: 'Explainers',
+    datePublished: '2026-12-28',
+    dateUpdated: '2026-12-28',
+    readingTime: '5 min read',
+    verdict:
+      'A bash pipeline reports the exit status of its last command only, so a failing download piped into a succeeding unzip looks like success to CI. set -o pipefail makes the pipeline fail if any stage fails. If your build script pipes anything, it needs pipefail — and one grep-shaped exception you must handle deliberately.',
+    summary:
+      'Every command exits with a status: 0 for success, non-zero for failure. Scripts and CI systems decide pass or fail from that number. But a pipeline — cmd1 | cmd2 | cmd3 — collapses several statuses into one, and bash\u2019s default rule is to report only the last command\u2019s status. So the classic CI line curl -sL https://example.com/tool.tgz | tar xz can fail to download, feed tar an error page or nothing, and still report whatever tar decided. Worse shapes exist: a test runner piped into tee for logging, where tee succeeding turns a red test suite green.',
+    methodNote:
+      'Verified live on 28 Dec 2026, GNU bash 5.2.21 on Linux x86_64. Outputs below are verbatim from that session.',
+    sections: [
+      {
+        heading: 'We ran it: false | true succeeds',
+        paragraphs: [
+          'The smallest demonstration fits in one line. false fails, true succeeds, and the pipeline as a whole reports success — because true ran last. Add pipefail and the same pipeline reports failure. Nothing about the commands changed; only the rule for combining their statuses did.',
+          'This is not a bash bug. It is the documented POSIX rule, inherited from an era when pipelines were for text and the last stage was the one producing output you cared about. The trouble is that modern scripts use pipelines for downloads, builds and tests, where every stage matters.',
+        ],
+        command:
+          "$ bash -c 'false | true; echo \"without pipefail: $?\"'\n$ bash -c 'set -o pipefail; false | true; echo \"with pipefail: $?\"'",
+        output: 'without pipefail: 0\nwith pipefail: 1',
+      },
+      {
+        heading: 'The header every script should start with',
+        paragraphs: [
+          'The widely used strict-mode header is set -euo pipefail: exit on error (-e), error on unset variables (-u), and pipeline failure if any stage fails (pipefail). Put it directly after the shebang in build, deploy and CI helper scripts. GitHub Actions runs bash steps with pipefail already enabled for its default shell; plain sh, Docker RUN lines and hand-rolled CI scripts generally do not — which is why a script can pass locally in Actions and silently swallow failures in a Dockerfile.',
+          'Know the limits before you trust it. set -e does not trigger in several contexts (conditions, parts of && lists, command substitution in some positions), and pipefail reports the last non-zero status, not which stage failed. When you need the individual statuses, bash keeps them in the PIPESTATUS array — read it immediately after the pipeline, because the next command overwrites it.',
+        ],
+        command: '#!/usr/bin/env bash\nset -euo pipefail',
+      },
+      {
+        heading: 'The grep exception: pipefail\u2019s false alarms',
+        paragraphs: [
+          'Turning pipefail on in an old script sometimes breaks working lines, and the usual culprit is grep: grep exits 1 when it finds no match, which is information, not failure. A line like grep -c ERROR app.log | tee count.txt under pipefail now fails the script on a clean log. The fix is to say so explicitly — append || true to the grep stage when no-match is acceptable, or test the count in a condition where -e does not apply.',
+          'The same applies to diff (exit 1 means files differ), test/[ ], and any command whose non-zero status is part of its normal vocabulary. Audit for those, mark them deliberately, and keep pipefail for everything else. A script that needs three || true annotations is still far safer than one where a failed download looks like a green build.',
+        ],
+      },
+    ],
+    care: [
+      'You write CI, Docker or deploy scripts with pipelines — downloads, test runners piped to tee, build output piped to a log.',
+      'A build went green while an early stage clearly failed in the log.',
+      'You copy shell snippets into production scripts without checking their failure behaviour.',
+    ],
+    skip: [
+      'Interactive shell use, where you can see each stage\u2019s output yourself.',
+      'Pipelines where an early stage is expected to die by SIGPIPE (for example yes | head) and you have handled that case explicitly.',
+    ],
+    faqs: [
+      {
+        question: 'What does set -o pipefail do?',
+        answer:
+          'It makes a pipeline return a non-zero status if any command in it fails, instead of only reporting the last command\u2019s status. Verified: false | true exits 0 without it and 1 with it.',
+      },
+      {
+        question: 'Does GitHub Actions enable pipefail?',
+        answer:
+          'For its default bash shell, yes — Actions runs bash with -e and pipefail. Docker RUN lines, plain sh and many other CI executors do not, so set it explicitly in scripts that must behave the same everywhere.',
+      },
+      {
+        question: 'How do I see which pipeline stage failed?',
+        answer:
+          'Read the PIPESTATUS array immediately after the pipeline; it holds each stage\u2019s exit status in order. Any intervening command overwrites it.',
+      },
+      {
+        question: 'Why did pipefail break my grep line?',
+        answer:
+          'grep exits 1 on no match, and pipefail now propagates that as pipeline failure. Append || true to the grep stage when no-match is an acceptable outcome.',
+      },
+    ],
+    sources: [
+      { label: 'GNU Bash manual: Pipelines and pipefail', url: 'https://www.gnu.org/software/bash/manual/bash.html' },
+    ],
+    related: [
+      { label: 'jq vs Python comparison', path: '/compare/jq-vs-python-json' },
+      { label: 'ripgrep vs grep comparison', path: '/compare/ripgrep-vs-grep' },
+      { label: 'All Articles', path: '/articles' },
+    ],
+  },
+  {
+    slug: 'json-integer-precision-javascript',
+    title: 'JSON IDs that change value in JavaScript: 9007199254740993 becomes ...992',
+    seoTitle: 'JSON Integer Precision in JavaScript: MAX_SAFE_INTEGER and Big IDs | DevBench',
+    metaDescription:
+      'We parsed {"id": 9007199254740993} in Node and Python: JavaScript silently rounded it to 9007199254740992, Python kept it exact. Why big IDs must travel as strings.',
+    lane: 'Explainers',
+    datePublished: '2026-12-28',
+    dateUpdated: '2026-12-28',
+    readingTime: '5 min read',
+    verdict:
+      'JavaScript numbers are 64-bit floats, so integers above 2^53-1 cannot all be represented — JSON.parse silently rounds them. If your API emits 64-bit IDs as JSON numbers, JavaScript clients will corrupt some of them without any error. Send big IDs as strings.',
+    summary:
+      'JSON itself places no limit on integer size, and backends in Python, Go or Java happily emit 64-bit IDs. The corruption happens at parse time in JavaScript: every number becomes an IEEE 754 double, which has 53 bits of integer precision. Above Number.MAX_SAFE_INTEGER (9007199254740991), adjacent integers blur together — two different IDs can parse to the same value, and the ID you send back to the API is not the ID you received. No exception, no warning; the value is just quietly wrong.',
+    methodNote:
+      'Verified live on 28 Dec 2026: Node (JSON.parse) and Python 3.12.3 (json.loads) on Linux x86_64, same input string. Outputs below are verbatim from that session.',
+    sections: [
+      {
+        heading: 'We ran it: same JSON, two answers',
+        paragraphs: [
+          'Python parsed the ID exactly, because Python integers have arbitrary precision. Node rounded it down by one. The equality check is the chilling part: in JavaScript, 9007199254740993 === 9007199254740992 is true, so deduplication, caching and Map keys built on such IDs merge distinct records.',
+          'This is the same floating-point representation behind 0.1 + 0.2 \u2260 0.3, applied to integers: a double spends its bits on a 53-bit significand, so beyond 2^53 the gap between representable numbers exceeds 1 and odd integers simply have no representation.',
+        ],
+        command:
+          '$ node -e "console.log(JSON.parse(\'{\\"id\\": 9007199254740993}\')); console.log(Number.MAX_SAFE_INTEGER); console.log(9007199254740993 === 9007199254740992)"\n$ python3 -c "import json; print(json.loads(\'{\\"id\\": 9007199254740993}\'))"',
+        output: '{ id: 9007199254740992 }\n9007199254740991\ntrue\n{\'id\': 9007199254740993}',
+      },
+      {
+        heading: 'Where this bites in real systems',
+        paragraphs: [
+          'Snowflake-style IDs (timestamp plus sequence packed into 64 bits) cross the safe-integer boundary by design, which is why large platforms serialise them as strings in JSON APIs. The failure mode is nasty because it is data-dependent: small IDs in development and staging work perfectly, and corruption begins only when production IDs grow past 9 quadrillion — by which point the wrong values may already be stored in client caches, analytics and support tickets.',
+          'Timestamps in nanoseconds, file sizes, and monetary amounts in minor units are the other usual suspects. Any integer that can exceed about 9e15, or that you never do arithmetic on, does not belong in a JSON number destined for JavaScript.',
+        ],
+      },
+      {
+        heading: 'The fixes',
+        paragraphs: [
+          'For APIs: serialise 64-bit IDs as strings, and accept them back as strings. It costs nothing — IDs are opaque identifiers, not quantities — and every client language handles them exactly. For JavaScript code that must compute with big integers, BigInt exists, but JSON.parse does not produce BigInts; you need a custom parser or a reviver that knows which fields are big, which only works if the raw text reaches you unparsed.',
+          'For debugging: if an ID looks suspiciously round in the browser, compare it with the raw response body before blaming the backend. Our JSON Formatter tool runs entirely in your browser, so pasting a response there shows you exactly what JavaScript\u2019s parser makes of it — which, for big IDs, is precisely the problem demonstrated above.',
+        ],
+      },
+    ],
+    care: [
+      'Your API emits 64-bit or snowflake IDs and any client is JavaScript or TypeScript.',
+      'IDs, timestamps or amounts in the frontend differ by small amounts from the backend.',
+      'You deduplicate or key caches by numeric ID in JavaScript.',
+    ],
+    skip: [
+      'All your integers stay well below 9 quadrillion and always will — small auto-increment IDs are safe as numbers.',
+      'No JavaScript consumer exists and every client parses integers exactly.',
+    ],
+    faqs: [
+      {
+        question: 'What is Number.MAX_SAFE_INTEGER?',
+        answer:
+          '9007199254740991 (2^53-1): the largest integer JavaScript can represent exactly along with its neighbours. Above it, some integers round to a nearby representable value — we verified 9007199254740993 parsing to 9007199254740992.',
+      },
+      {
+        question: 'Does JSON itself limit integer size?',
+        answer:
+          'No. JSON numbers are arbitrary-precision text; the limit is in the parser. Python parsed our test ID exactly while Node rounded it.',
+      },
+      {
+        question: 'Should IDs be strings in JSON APIs?',
+        answer:
+          '64-bit IDs, yes. They are opaque identifiers, and strings survive every client exactly. Small sequential IDs are safe as numbers.',
+      },
+      {
+        question: 'Does BigInt fix JSON.parse?',
+        answer:
+          'Not by itself — JSON.parse never returns BigInt. You need the field sent as a string, or a custom parser/reviver that converts known big-integer fields from the raw text.',
+      },
+    ],
+    sources: [
+      { label: 'MDN: Number.MAX_SAFE_INTEGER', url: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/MAX_SAFE_INTEGER' },
+      { label: 'RFC 8259: The JSON Data Interchange Format', url: 'https://www.rfc-editor.org/rfc/rfc8259' },
+    ],
+    related: [
+      { label: 'JSON Formatter tool', path: '/tools/json-formatter' },
+      { label: 'Why 0.1 + 0.2 \u2260 0.3', path: '/articles/why-0-1-plus-0-2-is-not-0-3' },
+      { label: 'jq vs Python comparison', path: '/compare/jq-vs-python-json' },
+      { label: 'All Articles', path: '/articles' },
+    ],
+  },
+
+  {
     slug: 'reverse-api-engineer-website-to-api-client',
     title: 'reverse-api-engineer: turn a website into an API client — and mind the HAR',
     seoTitle: 'reverse-api-engineer Explained: Website Traffic to Typed API Client | DevBench',

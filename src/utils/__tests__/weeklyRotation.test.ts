@@ -14,17 +14,17 @@ import { GUIDES, getGuideBySlug } from '../../data/guides';
 
 describe('weeklyRotation', () => {
   it('resolves valid launch picks and respects pairing rule', () => {
-    const now = new Date('2026-12-23T10:00:00+05:30');
+    const now = new Date('2026-12-28T12:00:00+05:30');
     const repoPick = getActiveRepoOfTheWeek(WEEKLY_ROTATION, now);
     const sheetPick = getActiveFeaturedCheatSheet(WEEKLY_ROTATION, now);
 
     expect(repoPick).not.toBeNull();
-    expect(repoPick!.pick.slug).toBe('uv');
+    expect(repoPick!.pick.slug).toBe('reverse-api-engineer');
     expect(repoPick!.isStale).toBe(false);
-    expect(repoPick!.eyebrow).toBe('REPO OF THE WEEK · WEEK OF 22 DEC 2026');
+    expect(repoPick!.eyebrow).toBe('REPO OF THE WEEK · WEEK OF 28 DEC 2026');
 
     expect(sheetPick).not.toBeNull();
-    expect(sheetPick!.sheet.slug).toBe('git-cheat-sheet');
+    expect(sheetPick!.sheet.slug).toBe('docker-cheat-sheet');
     expect(sheetPick!.isStale).toBe(false);
     expect(sheetPick!.eyebrow).toBe('FEATURED CHEAT-SHEET · THIS WEEK');
     expect(sheetPick!.sheet.sampleCommands.length).toBe(3);
@@ -92,22 +92,22 @@ describe('weeklyRotation', () => {
     const overridden: WeeklyRotationData = {
       ...WEEKLY_ROTATION,
       cheatSheetOverrides: {
-        '2026-12-22': {
-          slug: 'docker',
+        '2026-12-28': {
+          slug: 'regex',
           teaser: 'Containers, Compose and cleanup.',
           sampleCommands: ['docker ps'],
         },
       },
     };
-    const active = getActiveFeaturedCheatSheet(overridden, new Date('2026-12-23T10:00:00+05:30'));
-    expect(active?.sheet.slug).toBe('docker-cheat-sheet');
+    const active = getActiveFeaturedCheatSheet(overridden, new Date('2026-12-28T12:00:00+05:30'));
+    expect(active?.sheet.slug).toBe('regex-cheat-sheet');
     expect(active?.sheet.teaser).toBe('Containers, Compose and cleanup.');
   });
 
   it('returns active and historical week status for repo detail page', () => {
-    const activeNow = getRepoWeekStatus('uv', WEEKLY_ROTATION, new Date('2026-12-24T12:00:00+05:30'));
+    const activeNow = getRepoWeekStatus('reverse-api-engineer', WEEKLY_ROTATION, new Date('2026-12-28T12:00:00+05:30'));
     expect(activeNow?.isCurrent).toBe(true);
-    expect(formatWeekDate(activeNow!.weekOf)).toBe('22 Dec 2026');
+    expect(formatWeekDate(activeNow!.weekOf)).toBe('28 Dec 2026');
 
     const later = getRepoWeekStatus('uv', WEEKLY_ROTATION, new Date('2027-01-10T12:00:00+05:30'));
     expect(later?.isCurrent).toBe(false);
