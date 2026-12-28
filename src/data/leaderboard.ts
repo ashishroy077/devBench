@@ -17,7 +17,7 @@ export interface LeaderboardRun {
 
 export const HOST_BENCHMARK_META = {
   machine: 'Linux x86_64, 4 vCPU',
-  date: '22 December 2026',
+  date: '28 December 2026',
   method: 'Warm cache, 2 warmup + median of 11 runs (5 runs for ffmpeg / sort / tar-zip). Outputs and counts verified equal where applicable.',
   corpus: '5,000 text files / 50 dirs, 100k-record JSON, 500k-line log, 40 MB text, 200-file git repo, 10s 720p testsrc2 video, localhost HTTP.',
   notInstalled: ['fd', 'bat', 'eza', 'fzf', 'zoxide', 'uv', 'delta', 'docker', 'kubectl', 'vim / nvim'],

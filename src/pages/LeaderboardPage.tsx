@@ -12,7 +12,7 @@ export const LeaderboardPage: React.FC = () => {
   useDocumentMeta({
     title: 'CLI Speed Benchmark Leaderboard (December 2026) | DevBench',
     description:
-      'Real-machine CLI speed leaderboard (12 verified task pairs, updated monthly). Warm-cache medians with machine specs, versions, and honest caveats.',
+      'Real-machine CLI speed leaderboard (12 verified task pairs, refreshed weekly, last updated 28 December 2026). Warm-cache medians with machine specs, versions, and honest caveats.',
     canonicalPath: '/leaderboard',
   });
 
@@ -50,7 +50,7 @@ export const LeaderboardPage: React.FC = () => {
         <div className="space-y-2">
           <div className="inline-flex items-center gap-1.5 rounded-full bg-[#2AC984]/10 px-2.5 py-1 text-[11px] font-semibold text-[#10844D] dark:text-[#2AC984]">
             <Trophy className="h-3.5 w-3.5" />
-            <span>Updated Monthly · {HOST_BENCHMARK_META.date}</span>
+            <span>Refreshed Weekly · Last updated {HOST_BENCHMARK_META.date}</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#111827] dark:text-white">
             CLI speed benchmark leaderboard
