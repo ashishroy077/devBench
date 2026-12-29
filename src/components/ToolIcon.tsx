@@ -23,6 +23,7 @@ import {
   Palette,
   Network,
   FileLock2,
+  LockOpen,
 } from 'lucide-react';
 import type { ToolId } from '../types/tools';
 
@@ -71,6 +72,8 @@ export const ToolIcon: React.FC<{ id: Exclude<ToolId, 'home'>; className?: strin
       return <Scaling className={className} />;
     case 'pdf-merger':
       return <Files className={className} />;
+    case 'unlock-pdf':
+      return <LockOpen className={className} />;
     case 'color':
       return <Palette className={className} />;
     case 'subnet':

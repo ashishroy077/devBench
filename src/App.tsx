@@ -116,6 +116,9 @@ const PdfResizerPage = lazy(() =>
 const PdfMergerPage = lazy(() =>
   import('./pages/PdfMergerPage').then((m) => ({ default: m.PdfMergerPage }))
 );
+const PdfUnlockPage = lazy(() =>
+  import('./pages/PdfUnlockPage').then((m) => ({ default: m.PdfUnlockPage }))
+);
 const ColorConverterPage = lazy(() =>
   import('./pages/ColorConverterPage').then((m) => ({ default: m.ColorConverterPage }))
 );
@@ -179,6 +182,7 @@ export const App: React.FC = () => {
               <Route path="/tools/image-compressor" element={<><ImageCompressorPage /><ToolSeoContent toolId="image" /></>} />
               <Route path="/tools/pdf-resizer" element={<><PdfResizerPage /><ToolSeoContent toolId="pdf-resizer" /></>} />
               <Route path="/tools/pdf-merger" element={<><PdfMergerPage /><ToolSeoContent toolId="pdf-merger" /></>} />
+              <Route path="/tools/unlock-pdf" element={<><PdfUnlockPage /><ToolSeoContent toolId="unlock-pdf" /></>} />
               <Route path="/tools/color-converter" element={<><ColorConverterPage /><ToolSeoContent toolId="color" /></>} />
               <Route path="/tools/subnet-calculator" element={<><SubnetCalculatorPage /><ToolSeoContent toolId="subnet" /></>} />
               <Route path="/tools/chmod-calculator" element={<><ChmodCalculatorPage /><ToolSeoContent toolId="chmod" /></>} />
@@ -209,6 +213,7 @@ export const App: React.FC = () => {
               <Route path="/image-compressor" element={<Navigate to="/tools/image-compressor" replace />} />
               <Route path="/pdf-resizer" element={<Navigate to="/tools/pdf-resizer" replace />} />
               <Route path="/pdf-merger" element={<Navigate to="/tools/pdf-merger" replace />} />
+              <Route path="/unlock-pdf" element={<Navigate to="/tools/unlock-pdf" replace />} />
               <Route path="/color" element={<Navigate to="/tools/color-converter" replace />} />
               <Route path="/color-converter" element={<Navigate to="/tools/color-converter" replace />} />
               <Route path="/subnet" element={<Navigate to="/tools/subnet-calculator" replace />} />

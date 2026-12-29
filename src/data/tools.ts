@@ -202,6 +202,15 @@ export const TOOLS: ToolMeta[] = [
     keywords: ['pdf', 'merge', 'combine', 'join pdf', 'page range'],
   },
   {
+    id: 'unlock-pdf',
+    path: '/tools/unlock-pdf',
+    title: 'Unlock PDF — Remove a Known Password Locally',
+    shortTitle: 'Unlock PDF',
+    description: 'Remove the password from your own PDF in your browser with qpdf WebAssembly. Enter the password you know, download an unlocked copy — no upload.',
+    category: 'media',
+    keywords: ['pdf', 'unlock pdf', 'remove pdf password', 'decrypt pdf', 'pdf password remover', 'qpdf'],
+  },
+  {
     id: 'color',
     path: '/tools/color-converter',
     title: 'Color Converter — HEX, RGB, HSL, HSV & Palettes',

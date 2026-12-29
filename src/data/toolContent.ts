@@ -777,6 +777,7 @@ export const TOOL_SEO_GUIDES: Partial<Record<Exclude<ToolId, 'home'>, ToolSeoGui
       },
     ],
     relatedLinks: [
+      { label: 'Unlock PDF — Remove a Known Password Locally', to: '/tools/unlock-pdf' },
       { label: 'PDF Merger — Combine PDFs Locally', to: '/tools/pdf-merger' },
       { label: 'Image Compressor & Converter', to: '/tools/image-compressor' },
     ],
@@ -821,8 +822,58 @@ export const TOOL_SEO_GUIDES: Partial<Record<Exclude<ToolId, 'home'>, ToolSeoGui
       },
     ],
     relatedLinks: [
+      { label: 'Unlock PDF — Remove a Known Password Locally', to: '/tools/unlock-pdf' },
       { label: 'PDF Resizer — Page Size & File Shrink', to: '/tools/pdf-resizer' },
       { label: 'Image Compressor & Converter', to: '/tools/image-compressor' },
+    ],
+  },
+  'unlock-pdf': {
+    seoTitle: 'Unlock PDF — Remove a Known Password Locally, No Upload | DevBench',
+    metaDescription:
+      'Remove the password from your own PDF in your browser with qpdf WebAssembly. Enter the password you know, download an unlocked copy. No upload, no signup, password never leaves your device.',
+    canonicalPath: '/tools/unlock-pdf',
+    what:
+      'Remove the open password (and print/copy restrictions) from a PDF you own, entirely in your browser. The tool runs qpdf — the same open-source engine behind many desktop PDF workflows — compiled to WebAssembly against an in-memory filesystem, so neither the file nor the password is uploaded. Pages, text and layout are preserved; only the encryption is stripped. This is for PDFs whose password you already know: it does not crack, guess or recover unknown passwords, and you should only unlock documents you own or are authorized to unlock.',
+    howToUse: [
+      'Drop or pick your password-protected PDF (up to 100 MB).',
+      'Enter the password you already know — or leave it empty if the PDF only has print/copy restrictions — and confirm the PDF is yours or you are authorized to unlock it.',
+      'Click Unlock PDF and download the "-unlocked" copy. Nothing was uploaded.',
+    ],
+    example: {
+      label: 'Bank statement you unlock every month',
+      input: 'statement-jan.pdf · password you know from the bank',
+      output: 'statement-jan-unlocked.pdf · opens with no password prompt',
+    },
+    limitations: [
+      'You must know the password. Wrong passwords are reported clearly and can be retried instantly, but unknown passwords cannot be recovered here.',
+      'Only unlock PDFs you own or have the owner’s permission to unlock. The unlocked copy can be opened by anyone who receives it.',
+      'Files are capped at 100 MB to protect the browser tab from running out of memory; corrupt files are reported, not silently mangled.',
+    ],
+    faqs: [
+      {
+        question: 'Is my PDF or password uploaded anywhere?',
+        answer:
+          'No. qpdf runs as WebAssembly inside your browser tab and the file is processed in memory. That is the point of this tool: statements, contracts and ID documents never touch a server, unlike upload-based unlockers.',
+      },
+      {
+        question: 'I forgot the password. Can this recover it?',
+        answer:
+          'No. This removes a password you know so you stop re-typing it; it does not crack or brute-force unknown passwords. Ask the sender for the password or an unprotected copy.',
+      },
+      {
+        question: 'The PDF opens fine but will not print or copy. Will this help?',
+        answer:
+          'Yes — that is owner-password restrictions with an empty open password. Leave the password field empty and unlock; the restrictions are removed with the encryption.',
+      },
+      {
+        question: 'Does unlocking change the document?',
+        answer:
+          'Pages, text, fonts and layout are preserved by qpdf; only the encryption wrapper is removed. The file size may shift slightly because the document is rewritten.',
+      },
+    ],
+    relatedLinks: [
+      { label: 'PDF Merger — Combine PDFs Locally', to: '/tools/pdf-merger' },
+      { label: 'PDF Resizer — Page Size & File Shrink', to: '/tools/pdf-resizer' },
     ],
   },
   color: {

@@ -20,6 +20,7 @@ export type ToolId =
   | 'image'
   | 'pdf-resizer'
   | 'pdf-merger'
+  | 'unlock-pdf'
   | 'color'
   | 'subnet'
   | 'chmod';
