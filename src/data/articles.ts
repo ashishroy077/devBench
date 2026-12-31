@@ -1532,6 +1532,175 @@ export const ARTICLES: ArticleEntry[] = [
       "path": "/articles"
     }
   ]
+},
+{
+  "slug": "git-reflog-recover-lost-commit",
+  "title": "You reset --hard. Your commit is probably still there: recovering work with git reflog",
+  "seoTitle": "Recover a Lost Commit with git reflog After reset --hard | DevBench",
+  "metaDescription": "git reset --hard moved HEAD, it did not erase the commit. Verified demo: find the lost commit in git reflog and restore it with reset or cherry-pick before garbage collection.",
+  "lane": "Explainers",
+  "datePublished": "2026-12-31",
+  "dateUpdated": "2026-12-31",
+  "readingTime": "5 min read",
+  "verdict": "A hard reset moves your branch pointer; the commit object usually still exists in the repository and git reflog remembers where HEAD has been. Find the lost hash in the reflog, inspect it, then reset or cherry-pick it back. Act within weeks, not months: unreachable objects are eventually garbage-collected.",
+  "summary": "The panic moment is familiar: git reset --hard HEAD~1, the terminal scrolls, and an afternoon of work seems gone. But git almost never deletes objects immediately. Commits are content-addressed objects in .git/objects; resetting only moves the branch ref to an older commit. The newer commit becomes unreachable from any branch, yet it remains on disk, and the reflog \u2014 git's local journal of where HEAD and branch tips have pointed \u2014 still names its hash. Recovery is therefore a lookup, not a rescue operation, as long as you act before git gc prunes unreachable objects (by default, reflog entries expire after 90 days and unreachable objects after about two weeks).",
+  "methodNote": "Verified live on 31 Dec 2026 in a throwaway repository: two commits, reset --hard HEAD~1, then git reflog listed the lost commit hash exactly as shown below (hashes will differ on your machine).",
+  "sections": [
+    {
+      "heading": "We ran it: reset, then reflog still knows",
+      "paragraphs": [
+        "In a fresh repository we committed twice, then reset hard to the first commit. git log now shows only one commit \u2014 the second looks deleted. git reflog tells the real story: HEAD@{0} is the reset, and HEAD@{1} is the 'lost' second commit, hash and message intact. That hash is all you need.",
+        "Note what the reflog is not: it is local to your clone, never pushed, and it records ref movements, not file contents. It also only helps for work that was committed (or at least staged into the index, which writes blob objects). Uncommitted changes destroyed by reset --hard or checkout are genuinely gone, which is why committing early \u2014 even messily, on a scratch branch \u2014 is the cheapest insurance in git."
+      ],
+      "command": "$ git log --oneline\nfa88c20 second\n44fe848 first\n$ git reset --hard HEAD~1\n$ git log --oneline\n44fe848 first\n$ git reflog\n44fe848 HEAD@{0}: reset: moving to HEAD~1\nfa88c20 HEAD@{1}: commit: second\n44fe848 HEAD@{2}: commit (initial): first"
+    },
+    {
+      "heading": "Restore it: inspect first, then choose reset or cherry-pick",
+      "paragraphs": [
+        "Do not reset blindly to a hash you have not looked at. git show <hash> displays the commit and its diff; git diff HEAD <hash> shows what restoring would change relative to where you are. If the lost commit is exactly the tip you want back and nothing newer matters, git reset --hard <hash> moves the branch there. If you have since made other commits you want to keep, git cherry-pick <hash> replays the lost change on top instead. A third option, git branch rescue <hash>, parks the commit on a named branch so it can never be garbage-collected while you decide \u2014 often the calmest first move.",
+        "The same trick recovers deleted branches: deleting a branch deletes a ref, not its commits, and the reflog of HEAD usually contains the branch tip. git reflog show <branch> may also survive for a while. If the hash is unknown, git fsck --lost-found lists dangling objects, though sorting real commits from noise there takes patience."
+      ],
+      "command": "$ git show fa88c20 --stat\n$ git branch rescue fa88c20   # safest: pin it first\n$ git cherry-pick fa88c20     # or replay it onto current HEAD"
+    },
+    {
+      "heading": "The clock: reflog expiry and garbage collection",
+      "paragraphs": [
+        "Recovery has a deadline. Reflog entries expire after 90 days by default (gc.reflogExpire), unreachable reflog entries after 30 days, and git gc prunes unreachable objects older than two weeks (gc.pruneExpire). Routine commands can trigger auto-gc, so 'I will recover it next month' is how recoverable commits become unrecoverable. Pin anything you might want with a branch or tag immediately; a ref makes the object reachable and immune to pruning.",
+        "Prevention beats recovery. Commit before risky operations, use git stash or a scratch branch instead of reset --hard on uncommitted work, and prefer git reset --soft or --mixed when you only want to undo the commit, not the changes. And remember the reflog is per-clone: it cannot help a teammate, and a fresh clone has no memory of your lost commit."
+      ]
+    }
+  ],
+  "care": [
+    "You ran reset --hard, rebase or branch -D and a commit vanished from git log.",
+    "You need to undo a bad rebase and return to the pre-rebase tip.",
+    "You deleted a branch whose tip was never pushed."
+  ],
+  "skip": [
+    "The work was never committed or staged \u2014 reflog cannot recover uncommitted file contents.",
+    "The commit was pushed and exists on the remote; just fetch it."
+  ],
+  "faqs": [
+    {
+      "question": "Does git reset --hard delete commits?",
+      "answer": "No. It moves the branch pointer and overwrites the working tree. The commit object remains in .git/objects and git reflog still lists its hash until expiry and garbage collection prune it."
+    },
+    {
+      "question": "How long do I have to recover a lost commit?",
+      "answer": "By default reflog entries expire after 90 days and unreachable objects are pruned after about two weeks by git gc. Pin the hash with git branch rescue <hash> immediately to stop the clock."
+    },
+    {
+      "question": "Can reflog recover uncommitted changes?",
+      "answer": "No. Reflog tracks ref movements, so only committed work (or staged blobs) exists as objects. Uncommitted changes overwritten by reset --hard are gone."
+    },
+    {
+      "question": "Is the reflog pushed to the remote?",
+      "answer": "No, it is local to your clone. A fresh clone or a teammate's machine has no record of your lost commit."
+    }
+  ],
+  "sources": [
+    {
+      "label": "git-reflog documentation",
+      "url": "https://git-scm.com/docs/git-reflog"
+    }
+  ],
+  "related": [
+    {
+      "label": "What git actually stores",
+      "path": "/articles/what-git-actually-stores"
+    },
+    {
+      "label": "Git cheat-sheet",
+      "path": "/guides/git-cheat-sheet"
+    },
+    {
+      "label": "All Articles",
+      "path": "/articles"
+    }
+  ]
+},
+{
+  "slug": "curl-fail-http-errors-ci",
+  "title": "curl succeeded. The server said 404: why CI scripts need curl -f",
+  "seoTitle": "curl -f Explained: HTTP Errors Exit 0 Without --fail | DevBench",
+  "metaDescription": "Verified: curl to a 404 URL exits 0, so CI goes green on a missing file. curl -f exits 22 on HTTP errors. Plus -sS, retries, and checking status codes explicitly.",
+  "lane": "Explainers",
+  "datePublished": "2026-12-31",
+  "dateUpdated": "2026-12-31",
+  "readingTime": "4 min read",
+  "verdict": "curl reports transport success, not HTTP success: a 404 or 500 response still exits 0 unless you pass -f/--fail, which makes HTTP errors exit 22. Every download or health-check in CI should use curl -fsS \u2014 and a retry policy that does not retry a permanent 404 forever.",
+  "summary": "A deploy script downloads a release artifact, the URL is wrong, the server returns 404 with an HTML error page, and the script cheerfully saves that error page as tool.tgz and continues. This happens because curl's exit code answers 'did the transfer complete?', not 'did the server say yes?'. An HTTP error status is still a completed transfer with a body. The -f flag changes the contract: on HTTP 400 or above, curl fails with exit code 22 and does not save the error body as your file. It is one character that separates a red build from a silently corrupted artifact.",
+  "methodNote": "Verified live on 31 Dec 2026 against a local HTTP server returning 404: plain curl exited 0 and printed 404; curl -sf exited 22 with no body saved.",
+  "sections": [
+    {
+      "heading": "We ran it: 404 exits 0, -f exits 22",
+      "paragraphs": [
+        "Against a local server, requesting a missing path with plain curl prints the 404 status when asked, but the exit code is 0 \u2014 success, as far as your script's set -e is concerned. Adding -f flips the result: exit 22, no output body. In a pipeline or an && chain, that is the difference between stopping and shipping an error page.",
+        "Pair -f with -sS: -s silences the progress meter that pollutes CI logs, while -S re-enables error messages so failures still explain themselves. The combination curl -fsSL (add -L to follow redirects, common for release downloads) is the header most download lines should start with. Note that -f suppresses the response body on error, which can hide a useful API error message; for API calls where you need the body, capture the status code explicitly instead."
+      ],
+      "command": "$ curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:45069/nope; echo \" exit=$?\"\n404 exit=0\n$ curl -sf http://127.0.0.1:45069/nope; echo \"exit=$?\"\nexit=22"
+    },
+    {
+      "heading": "When you need the body: check the status code yourself",
+      "paragraphs": [
+        "For APIs, the error body often contains the actual diagnosis, so failing fast with -f throws away evidence. The explicit pattern captures the status with -w '%{http_code}', saves the body to a file, and branches on the code: 2xx proceed, 429 or 5xx retry with backoff, other 4xx fail immediately with the body printed to the log. This also lets you treat specific codes as success \u2014 a health check that accepts 200 or 204, or an idempotent create that tolerates 409.",
+        "Retries deserve the same care. curl --retry 3 retries transient failures, and --retry-all-errors extends that to HTTP errors, but retrying a 404 or 401 only delays the inevitable and can hammer a struggling service. Retry on connection errors, timeouts, 429 and 5xx; fail fast on other 4xx. Add --max-time so a hung connection cannot hang the pipeline, and --connect-timeout so DNS or routing problems surface quickly."
+      ],
+      "command": "code=$(curl -sS -o response.json -w '%{http_code}' \"$URL\")\ncase \"$code\" in\n  2*) echo \"ok\" ;;\n  429|5*) echo \"retry later: $code\"; cat response.json; exit 1 ;;\n  *) echo \"failed: $code\"; cat response.json; exit 1 ;;\nesac"
+    },
+    {
+      "heading": "Downloads: fail, verify, then unpack",
+      "paragraphs": [
+        "For artifacts, -f is necessary but not sufficient. Download to a temporary file, verify a checksum or signature when the publisher provides one, and only then move it into place \u2014 so a truncated or substituted file never reaches the unpack step. If the checksum mismatches, the script should stop with the mismatch printed, not fall back to whatever partial file exists. These three habits \u2014 curl -fsSL, checksum verification, atomic move \u2014 prevent the entire class of 'CI installed an HTML error page' incidents."
+      ]
+    }
+  ],
+  "care": [
+    "Your CI or Docker build downloads tools, artifacts or configs with curl.",
+    "A script went green while the server returned 404 or 500.",
+    "You health-check a service from a shell script."
+  ],
+  "skip": [
+    "Interactive browsing of an API where you want to read error bodies \u2014 use -i or capture the status code instead.",
+    "Cases where a 4xx is an expected answer you handle explicitly."
+  ],
+  "faqs": [
+    {
+      "question": "Why does curl exit 0 on a 404?",
+      "answer": "curl's exit code reports whether the transfer completed. An HTTP error is a completed transfer with a body, so without -f/--fail it exits 0. Verified locally: 404 exited 0, curl -sf exited 22."
+    },
+    {
+      "question": "What does curl -fsSL mean?",
+      "answer": "-f fail on HTTP errors, -s silent progress, -S still show error messages, -L follow redirects. It is the standard header for download lines in scripts."
+    },
+    {
+      "question": "How do I see the error body and still fail?",
+      "answer": "Capture the status with -w '%{http_code}', save the body with -o, and branch on the code in your script, printing the body before exiting non-zero."
+    },
+    {
+      "question": "Should I retry curl on HTTP errors?",
+      "answer": "Retry transient cases \u2014 connection errors, timeouts, 429 and 5xx \u2014 with backoff and --max-time. Fail fast on other 4xx such as 404 or 401, which retrying will not fix."
+    }
+  ],
+  "sources": [
+    {
+      "label": "curl manual: -f/--fail",
+      "url": "https://curl.se/docs/manpage.html"
+    }
+  ],
+  "related": [
+    {
+      "label": "Bash pipefail: pipelines hide failures",
+      "path": "/articles/bash-pipefail-exit-codes"
+    },
+    {
+      "label": "HTTP status codes and retries",
+      "path": "/articles/http-status-codes-retry"
+    },
+    {
+      "label": "All Articles",
+      "path": "/articles"
+    }
+  ]
 }
 ];
 

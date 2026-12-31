@@ -344,6 +344,17 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
+      {/* Editorial: how DevBench works */}
+      <section className="rounded-2xl border border-[#E8ECF0] bg-white p-6 sm:p-8 dark:border-[#22252A] dark:bg-[#151719] space-y-4">
+        <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#111827] dark:text-white">How DevBench tests — and why you can check</h2>
+        <div className="grid gap-4 text-sm leading-relaxed text-[#4B5563] dark:text-[#9CA3AF] md:grid-cols-3">
+          <p><strong className="text-[#111827] dark:text-white">Real runs, median timings.</strong> Comparisons install both tools, run them on a stated corpus on a stated machine, verify identical result counts, and report the median of repeated runs — never the single best run and never a vendor claim. If a tool was not benchmarked, the page says so and argues from workflow instead of inventing milliseconds.</p>
+          <p><strong className="text-[#111827] dark:text-white">Commands you can reproduce.</strong> Cheat-sheets, error fixes and articles show the exact command and the verbatim output from a live session, with versions named. Paste them into your own terminal: your tree shape decides the winner, and our pages say which shape was tested so you can judge whether the result transfers.</p>
+          <p><strong className="text-[#111827] dark:text-white">Tools that never see your data.</strong> Every utility here — JSON and YAML formatters, diff checkers, JWT decoder, PDF tools — runs entirely in your browser tab. Payloads are not uploaded, accounts are not required, and share links keep state in the URL fragment that browsers never send to a server.</p>
+        </div>
+        <p className="text-sm leading-relaxed text-[#4B5563] dark:text-[#9CA3AF]">Start with a <Link to="/compare" className="font-semibold text-[#25B979] hover:underline dark:text-[#2AC984]">head-to-head comparison</Link> if you are choosing a tool, a <Link to="/guides" className="font-semibold text-[#25B979] hover:underline dark:text-[#2AC984]">cheat-sheet</Link> if you need the flag you keep forgetting, an <Link to="/errors" className="font-semibold text-[#25B979] hover:underline dark:text-[#2AC984]">error fix</Link> if your day just stopped, or read <Link to="/methodology" className="font-semibold text-[#25B979] hover:underline dark:text-[#2AC984]">how we test</Link> and hold us to it. Corrections are welcome and get noted on the page.</p>
+      </section>
+
       {/* Newsletter Signup */}
       <NewsletterCard />
 

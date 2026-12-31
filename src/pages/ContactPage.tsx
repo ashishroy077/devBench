@@ -40,6 +40,10 @@ export const ContactPage: React.FC = () => {
           Corrections are especially welcome — if a version, price, or command on a page is stale,
           tell us and we&apos;ll re-test and update the page with a note.
         </p>
+        <p><strong className="text-[#111827] dark:text-white">Corrections:</strong> the fastest way to get a page fixed is to name the page, the claim that is wrong, and what you observed — your tool version and operating system help us reproduce it. If a command fails for you, paste the exact error. We re-run the test, update the page, and note the change rather than editing history quietly.</p>
+        <p><strong className="text-[#111827] dark:text-white">Benchmark requests:</strong> tell us the two tools, the task you actually run (searching a monorepo, installing dependencies, formatting a config), and roughly the size of your tree or file. Requests that name a real workload get tested first, because a benchmark without a workload is just a number looking for a headline.</p>
+        <p><strong className="text-[#111827] dark:text-white">Tool ideas:</strong> our browser utilities must run entirely on your machine — no uploads, no accounts, no API keys for your data. If your idea fits that rule, describe the input, the output and the file sizes you deal with, and we will say honestly whether the browser can do it well.</p>
+        <p><strong className="text-[#111827] dark:text-white">What we cannot help with:</strong> we do not recover passwords, unlock files you do not own, debug private codebases by email, or sell placements in comparisons. Sponsorship and affiliate questions are answered by the disclosure page; a commission never decides a verdict.</p>
         <p>We read everything; replies may take a few days.</p>
       </section>
 

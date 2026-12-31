@@ -69,6 +69,15 @@ export const MethodologyPage: React.FC = () => {
             Each benchmark page lists the exact commands. Run them on your own repo — your tree shape decides the winner, and we say that on the page too.
           </p>
         </div>
+        <div className="pt-3 border-t border-[#F0F2F5] dark:border-[#22252A] space-y-1.5">
+          <h2 className="text-sm font-bold text-[#111827] dark:text-white">What a benchmark page must show</h2>
+          <p>Before a timing appears on DevBench, the page records the machine, operating system, tool versions, corpus shape and test date, plus the exact commands for both tools. Result counts are checked for equality first; only then are repeated runs timed and the median reported. Cold-cache first runs are not hidden or cherry-picked. If a tool could not be installed in the test environment, the comparison is labelled docs-based, argues from defaults and workflow, and publishes no timings at all. That label is not a weakness to disguise — it is the difference between evidence and marketing.</p>
+          <p>Cheat-sheets and error fixes follow the same rule at command scale: examples are run live where the page says so, outputs are pasted verbatim, and version-sensitive flags are named with the version that was tested. Articles that explain a mechanism include a demo we executed — a pipeline that hides a failure, an integer that rounds in JavaScript — so the claim can be checked in a terminal in under a minute.</p>
+        </div>
+        <div className="pt-3 border-t border-[#F0F2F5] dark:border-[#22252A] space-y-1.5">
+          <h2 className="text-sm font-bold text-[#111827] dark:text-white">Limits we state plainly</h2>
+          <p>One machine is not every machine. A search tool that wins on a small, warm, SSD-backed tree can lose on a huge cold checkout, and our pages say which shape was tested so you can judge the transfer. Timings measure the stated task, not overall quality: startup cost, output readability, editor integration and maintenance health are argued separately in the verdict. When a major release changes defaults or speed, the page is re-run and the last-tested date moves only when the numbers were actually re-measured.</p>
+        </div>
       </section>
     </article>
   );

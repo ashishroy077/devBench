@@ -84,6 +84,10 @@ export const TOOL_SEO_GUIDES: Partial<Record<Exclude<ToolId, 'home'>, ToolSeoGui
         question: 'Does reformatting delete my comments?',
         answer: 'No. Comments are preserved in standard formatting mode.',
       },
+      {
+        question: "Why does my YAML parse but the deploy still fail?",
+        answer: "Syntax validity is not schema validity. This tool checks YAML structure and indentation; Kubernetes, GitHub Actions or Compose can still reject unknown keys, wrong types or missing required fields. Run the target CLI's own validation (kubectl apply --dry-run=client, docker compose config) after formatting.",
+      },
     ],
     relatedLinks: [
       { label: 'Docker cheat sheet (Compose v2)', to: '/guides/docker-cheat-sheet' },
@@ -119,6 +123,10 @@ export const TOOL_SEO_GUIDES: Partial<Record<Exclude<ToolId, 'home'>, ToolSeoGui
       {
         question: 'Does any data leave my browser?',
         answer: 'No. All conversions run locally in JavaScript.',
+      },
+      {
+        question: "When should I convert in the terminal instead?",
+        answer: "For files larger than a few megabytes, scripted pipelines, or formats with streaming parsers, a CLI such as jq, yq or pandoc is faster and automatable. This converter is for quick one-off payloads where installing a tool costs more time than the conversion.",
       },
     ],
     relatedLinks: [
@@ -156,6 +164,10 @@ export const TOOL_SEO_GUIDES: Partial<Record<Exclude<ToolId, 'home'>, ToolSeoGui
         question: 'Are secrets or API payloads uploaded?',
         answer: 'Never. Parsing and diffing run locally inside your browser.',
       },
+      {
+        question: "Why is 1 different from \"1\" in the diff?",
+        answer: "JSON types are significant: the number 1 and the string \"1\" are different values, and APIs often break when one is sent instead of the other. The diff flags the type change deliberately.",
+      },
     ],
     relatedLinks: [
       { label: 'delta vs git diff', to: '/compare/delta-vs-git-diff' },
@@ -191,6 +203,10 @@ export const TOOL_SEO_GUIDES: Partial<Record<Exclude<ToolId, 'home'>, ToolSeoGui
       {
         question: 'When should I use Raw mode instead?',
         answer: 'When you want to verify formatting, quoting style, or comment edits verbatim.',
+      },
+      {
+        question: "Does key order matter in the comparison?",
+        answer: "No. The structural comparison parses both documents, so reordering keys or changing indentation alone does not count as a change. Values, types and list order do.",
       },
     ],
     relatedLinks: [
@@ -228,6 +244,10 @@ export const TOOL_SEO_GUIDES: Partial<Record<Exclude<ToolId, 'home'>, ToolSeoGui
         question: 'Do my pasted snippets leave my machine?',
         answer: 'No. Diffs run entirely inside your browser.',
       },
+      {
+        question: "Why does the diff show whole lines changed for one word?",
+        answer: "Line-based diffing marks a line as changed when any character differs. For prose or long single-line JSON, format or wrap the text first, or use the JSON diff tool which compares structure instead of lines.",
+      },
     ],
     relatedLinks: [
       { label: 'delta vs git diff', to: '/compare/delta-vs-git-diff' },
@@ -263,6 +283,10 @@ export const TOOL_SEO_GUIDES: Partial<Record<Exclude<ToolId, 'home'>, ToolSeoGui
       {
         question: 'What is ReDoS protection?',
         answer: 'Exponential backtracking (like `(a+)+$`) can freeze a browser tab. Running evaluation in a Web Worker with a 2-second timeout prevents lockups.',
+      },
+      {
+        question: "Why does my regex hang on long input?",
+        answer: "Nested quantifiers over overlapping patterns can backtrack catastrophically on near-miss strings. Simplify the pattern, anchor it, or test with the failing input shortened to find the explosive section before running it in production.",
       },
     ],
     relatedLinks: [
@@ -300,6 +324,10 @@ export const TOOL_SEO_GUIDES: Partial<Record<Exclude<ToolId, 'home'>, ToolSeoGui
         question: 'Is my token sent anywhere?',
         answer: 'Never. Decoding and optional HMAC checks execute locally in your browser.',
       },
+      {
+        question: "Does decoding a JWT verify it?",
+        answer: "No. Decoding only reads the header and payload, which are Base64url-encoded, not encrypted. Trust requires verifying the signature with the issuer's key on your server; never accept a token because its payload looks right.",
+      },
     ],
     relatedLinks: [
       { label: 'Base64 & URL Codec', to: '/tools/base64-url' },
@@ -335,6 +363,10 @@ export const TOOL_SEO_GUIDES: Partial<Record<Exclude<ToolId, 'home'>, ToolSeoGui
       {
         question: 'Does it handle emoji and non-ASCII text?',
         answer: 'Yes. Encoding uses UTF-8 byte conversion instead of raw `btoa` ASCII-only calls.',
+      },
+      {
+        question: "Is Base64 encoding encryption?",
+        answer: "No. Base64, hex and URL encoding are reversible representations with no key; anyone can decode them. Never treat an encoded secret as protected \u2014 use real encryption and a secret manager for credentials.",
       },
     ],
     relatedLinks: [
