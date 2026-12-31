@@ -118,6 +118,8 @@ DevBench (devbench.cv) is an independent developer-tools publication. Not affili
 - [Color Converter — HEX, RGB, HSL, HSV & Palettes](https://devbench.cv/tools/color-converter): Convert HEX, RGB, HSL and HSV colors with alpha, generate shade/tint/tone palettes and harmonies, and check WCAG contrast ratios locally.
 - [Subnet Calculator — IPv4 CIDR & Host Ranges](https://devbench.cv/tools/subnet-calculator): IPv4 CIDR calculator: network, broadcast, netmask, wildcard mask, usable host range and count, subnet splitting and containment checks.
 - [Chmod Calculator — Octal & Symbolic Permissions](https://devbench.cv/tools/chmod-calculator): Convert Unix permissions between octal (755) and symbolic (rwxr-xr-x), toggle owner/group/other bits, apply u+x clauses and copy the chmod…
+- [JSON to TypeScript — Interface Generator](https://devbench.cv/tools/json-to-typescript): Generate TypeScript interfaces from JSON locally: nested objects, merged array shapes with optional keys, unions and null — no upload.
+- [Rotate PDF — Turn Pages 90°, 180° or 270°](https://devbench.cv/tools/rotate-pdf): Rotate all PDF pages or a page range by 90, 180 or 270 degrees in your browser. Lossless, no uploads, no page limits.
 
 ## Policies & Editorial
 

@@ -237,6 +237,24 @@ export const TOOLS: ToolMeta[] = [
     category: 'security',
     keywords: ['chmod', 'permissions', 'octal', 'symbolic', 'rwxr-xr-x', '755', '644', 'unix', 'linux', 'file permissions'],
   },
+  {
+    id: 'json-typescript',
+    path: '/tools/json-to-typescript',
+    title: 'JSON to TypeScript — Interface Generator',
+    shortTitle: 'JSON to TypeScript',
+    description: 'Generate TypeScript interfaces from JSON locally: nested objects, merged array shapes with optional keys, unions and null — no upload.',
+    category: 'formatters',
+    keywords: ['json to typescript', 'json to ts', 'typescript interface generator', 'json to interface', 'api types'],
+  },
+  {
+    id: 'rotate-pdf',
+    path: '/tools/rotate-pdf',
+    title: 'Rotate PDF — Turn Pages 90°, 180° or 270°',
+    shortTitle: 'Rotate PDF',
+    description: 'Rotate all PDF pages or a page range by 90, 180 or 270 degrees in your browser. Lossless, no uploads, no page limits.',
+    category: 'media',
+    keywords: ['rotate pdf', 'pdf rotate', 'turn pdf pages', 'rotate pdf pages', 'pdf orientation'],
+  },
 ];
 
 export function getToolByPath(pathname: string): ToolMeta | undefined {

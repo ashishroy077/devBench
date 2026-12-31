@@ -128,6 +128,12 @@ const SubnetCalculatorPage = lazy(() =>
 const ChmodCalculatorPage = lazy(() =>
   import('./pages/ChmodCalculatorPage').then((m) => ({ default: m.ChmodCalculatorPage }))
 );
+const JsonToTypescriptPage = lazy(() =>
+  import('./pages/JsonToTypescriptPage').then((m) => ({ default: m.JsonToTypescriptPage }))
+);
+const PdfRotatePage = lazy(() =>
+  import('./pages/PdfRotatePage').then((m) => ({ default: m.PdfRotatePage }))
+);
 const ErrorsIndexPage = lazy(() =>
   import('./pages/ErrorsIndexPage').then((m) => ({ default: m.ErrorsIndexPage }))
 );
@@ -186,6 +192,8 @@ export const App: React.FC = () => {
               <Route path="/tools/color-converter" element={<><ColorConverterPage /><ToolSeoContent toolId="color" /></>} />
               <Route path="/tools/subnet-calculator" element={<><SubnetCalculatorPage /><ToolSeoContent toolId="subnet" /></>} />
               <Route path="/tools/chmod-calculator" element={<><ChmodCalculatorPage /><ToolSeoContent toolId="chmod" /></>} />
+              <Route path="/tools/json-to-typescript" element={<><JsonToTypescriptPage /><ToolSeoContent toolId="json-typescript" /></>} />
+              <Route path="/tools/rotate-pdf" element={<><PdfRotatePage /><ToolSeoContent toolId="rotate-pdf" /></>} />
 
               {/* Error Fixes & Leaderboard */}
               <Route path="/errors" element={<ErrorsIndexPage />} />
@@ -221,6 +229,8 @@ export const App: React.FC = () => {
               <Route path="/cidr" element={<Navigate to="/tools/subnet-calculator" replace />} />
               <Route path="/chmod" element={<Navigate to="/tools/chmod-calculator" replace />} />
               <Route path="/chmod-calculator" element={<Navigate to="/tools/chmod-calculator" replace />} />
+              <Route path="/json-to-typescript" element={<Navigate to="/tools/json-to-typescript" replace />} />
+              <Route path="/rotate-pdf" element={<Navigate to="/tools/rotate-pdf" replace />} />
 
               {/* Guides, Repos & Editorial */}
               <Route path="/guides" element={<GuidesIndexPage />} />

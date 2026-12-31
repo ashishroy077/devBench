@@ -24,6 +24,8 @@ import {
   Network,
   FileLock2,
   LockOpen,
+  FileType2,
+  RotateCw,
 } from 'lucide-react';
 import type { ToolId } from '../types/tools';
 
@@ -80,5 +82,9 @@ export const ToolIcon: React.FC<{ id: Exclude<ToolId, 'home'>; className?: strin
       return <Network className={className} />;
     case 'chmod':
       return <FileLock2 className={className} />;
+    case 'json-typescript':
+      return <FileType2 className={className} />;
+    case 'rotate-pdf':
+      return <RotateCw className={className} />;
   }
 };

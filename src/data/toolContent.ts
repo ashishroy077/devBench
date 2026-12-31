@@ -52,6 +52,7 @@ export const TOOL_SEO_GUIDES: Partial<Record<Exclude<ToolId, 'home'>, ToolSeoGui
     relatedLinks: [
       { label: 'jq cheat sheet (15 verified filters)', to: '/guides/jq-cheat-sheet' },
       { label: 'JSON Compare / Diff', to: '/tools/json-diff' },
+      { label: 'JSON to TypeScript — Interface Generator', to: '/tools/json-to-typescript' },
     ],
   },
   yaml: {
@@ -856,6 +857,7 @@ export const TOOL_SEO_GUIDES: Partial<Record<Exclude<ToolId, 'home'>, ToolSeoGui
     relatedLinks: [
       { label: 'Unlock PDF — Remove a Known Password Locally', to: '/tools/unlock-pdf' },
       { label: 'PDF Resizer — Page Size & File Shrink', to: '/tools/pdf-resizer' },
+      { label: 'Rotate PDF — Turn Pages 90°, 180° or 270°', to: '/tools/rotate-pdf' },
       { label: 'Image Compressor & Converter', to: '/tools/image-compressor' },
     ],
   },
@@ -1038,6 +1040,109 @@ export const TOOL_SEO_GUIDES: Partial<Record<Exclude<ToolId, 'home'>, ToolSeoGui
     relatedLinks: [
       { label: 'Fix "Permission denied" (chmod +x, ownership, noexec)', to: '/errors/permission-denied' },
       { label: 'SSH cheat sheet', to: '/guides/ssh-cheat-sheet' },
+    ],
+  },
+
+  'json-typescript': {
+    seoTitle: 'JSON to TypeScript — Generate Interfaces Locally | DevBench',
+    metaDescription:
+      'Paste JSON, get TypeScript interfaces in your browser: nested objects, merged array shapes with optional keys, unions and null. No upload, no signup.',
+    canonicalPath: '/tools/json-to-typescript',
+    what:
+      'Paste an API response, a config object or a fixture and this generator infers TypeScript interfaces from the actual values: nested objects become their own named interfaces, arrays of objects merge into a single shape (a key missing from some items becomes optional with ?), mixed arrays become union types, and null stays null instead of being silently widened. Everything runs in the tab, so a production payload with real customer data never leaves your machine — the exact reason pasting it into a random converter site is a bad idea.',
+    howToUse: [
+      'Paste JSON (an object, or an array of objects) and name the root interface after the resource, e.g. User or Invoice.',
+      'Toggle export and readonly to match your codebase style, then copy the output or download types.ts.',
+      'Review optional keys and unions against the API contract — inference describes the sample you pasted, not every response the server can send.',
+    ],
+    example: {
+      label: 'Array items merged, missing key becomes optional',
+      input: '{"orders":[{"total":19.99,"paid":true},{"total":5,"paid":false,"note":"gift"}]}',
+      output: 'interface RootOrder {\n  total: number;\n  paid: boolean;\n  note?: string;\n}',
+    },
+    limitations: [
+      'Inference is only as complete as the sample: a field that is absent from every pasted item cannot appear, and a field that is always present in the sample is typed required even if the API sometimes omits it. Paste the fullest response you have, ideally several items.',
+      'Dates, UUIDs and URLs are strings in JSON and stay string here — brand them or parse them at your boundary if you need stronger types.',
+      'Empty arrays infer unknown[] because there is no element to learn from; fill in the element type by hand.',
+      'Large integers beyond Number.MAX_SAFE_INTEGER already lost precision when the JSON was parsed — see the linked article before typing ID fields as number.',
+    ],
+    faqs: [
+      {
+        question: 'Should I use interface or type for API responses?',
+        answer:
+          'Either works for plain data shapes. Interfaces merge by declaration and read well in error messages; type aliases are needed for unions and tuples. This tool emits interfaces for objects and a type alias when the root itself is an array or primitive.',
+      },
+      {
+        question: 'Why is a field optional (?) in the output?',
+        answer:
+          'Because at least one object in a merged array did not have that key. That is the honest type for the sample: code reading the field must handle undefined. If your API guarantees the field, remove the ? — but verify that against the contract, not hope.',
+      },
+      {
+        question: 'Is my JSON uploaded anywhere?',
+        answer:
+          'No. Parsing and inference run entirely in your browser tab. That matters for payloads containing tokens, emails or internal IDs that should never be pasted into a server-side converter.',
+      },
+      {
+        question: 'What happens to keys like "first-name" or "2fa_enabled"?',
+        answer:
+          'Keys that are not valid TypeScript identifiers are quoted in the interface ("first-name": string), which is valid TypeScript and matches the wire format exactly.',
+      },
+    ],
+    relatedLinks: [
+      { label: 'JSON Formatter & Validator', to: '/tools/json-formatter' },
+      { label: 'JSON Compare / Diff', to: '/tools/json-diff' },
+      { label: 'JSON IDs that change value in JavaScript', to: '/articles/json-integer-precision-javascript' },
+    ],
+  },
+  'rotate-pdf': {
+    seoTitle: 'Rotate PDF — Turn Pages 90°, 180° or 270° Locally | DevBench',
+    metaDescription:
+      'Rotate all PDF pages or a page range by 90, 180 or 270 degrees in your browser. Lossless, no upload, no page limits, no signup.',
+    canonicalPath: '/tools/rotate-pdf',
+    what:
+      'Fix sideways scans and landscape pages exported the wrong way up. Choose 90°, 180° or 270° clockwise, apply it to every page or a range like 2-4, and download the result. Rotation only changes each page\u2019s /Rotate entry in the PDF — page content is never re-rendered or recompressed, so text stays selectable, images keep their exact bytes, and file size barely moves. The file is processed in your browser tab and never uploaded, which matters for contracts, ID scans and medical forms.',
+    howToUse: [
+      'Drop the PDF in — the tool shows its page count and the rotation its pages already carry.',
+      'Pick 90°, 180° or 270°, and optionally a page range (1, 3-5) if only some pages are sideways.',
+      'Click Rotate and download the -rotated.pdf copy; your original file is untouched.',
+    ],
+    example: {
+      label: 'One sideways scan in a 6-page report',
+      input: 'report.pdf (6 pages, page 3 landscape) · rotate 90° · pages: 3',
+      output: 'report-rotated.pdf — page 3 upright, other pages unchanged, text still selectable',
+    },
+    limitations: [
+      'Rotation is added to each page\u2019s existing rotation: a page already at 90° rotated by another 90° ends at 180°. The current rotation is shown after you add the file so you can pick the right correction.',
+      'Encrypted or password-protected PDFs must be unlocked first (with the password you know) — this tool does not crack passwords.',
+      'Files over 100 MB are refused so the browser tab does not run out of memory; split very large scans before rotating.',
+      'Some viewers cache the old orientation for a file with the same name — the download is renamed with -rotated to avoid that.',
+    ],
+    faqs: [
+      {
+        question: 'Does rotating a PDF reduce quality?',
+        answer:
+          'No. Rotation here is lossless metadata: only the page rotation entry changes. Unlike print-to-PDF or screenshot tricks, nothing is rasterized, so text remains selectable and images are byte-identical.',
+      },
+      {
+        question: 'My PDF looks upright in one viewer and sideways in another — why?',
+        answer:
+          'The page content and its /Rotate entry disagree, and viewers differ in which they honour. Setting an explicit rotation with this tool makes the instruction unambiguous for every viewer.',
+      },
+      {
+        question: 'Can I rotate only some pages?',
+        answer:
+          'Yes — enter a range like 1, 3-5 or 8- (to the end). Leave the field blank to rotate every page. Mixed-orientation documents, like a portrait report with landscape appendix tables, are exactly what the range is for.',
+      },
+      {
+        question: 'Is the PDF uploaded to a server?',
+        answer:
+          'No. The file is read and rewritten locally in your browser using pdf-lib. Nothing is sent anywhere, and there is no account or page limit.',
+      },
+    ],
+    relatedLinks: [
+      { label: 'PDF Merger — Combine PDFs Locally', to: '/tools/pdf-merger' },
+      { label: 'PDF Resizer — Page Size & File Shrink', to: '/tools/pdf-resizer' },
+      { label: 'Unlock PDF — Remove a Known Password Locally', to: '/tools/unlock-pdf' },
     ],
   },
 };

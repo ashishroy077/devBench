@@ -23,7 +23,9 @@ export type ToolId =
   | 'unlock-pdf'
   | 'color'
   | 'subnet'
-  | 'chmod';
+  | 'chmod'
+  | 'json-typescript'
+  | 'rotate-pdf';
 
 export type ToolCategory =
   | 'formatters'
