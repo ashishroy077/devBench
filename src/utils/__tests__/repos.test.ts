@@ -12,8 +12,8 @@ describe('REPOS data integrity', () => {
   const errorSlugs = new Set(ERROR_FIXES.map((e) => e.slug));
   const toolPaths = new Set(TOOLS.map((t) => t.path));
 
-  it('has 10 launch repos with unique lowercase hyphenated slugs', () => {
-    expect(REPOS.length).toBe(11);
+  it('has 26 repos with unique lowercase hyphenated slugs', () => {
+    expect(REPOS.length).toBe(26);
     expect(repoSlugs.size).toBe(REPOS.length);
     for (const repo of REPOS) {
       expect(repo.slug).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
@@ -21,8 +21,8 @@ describe('REPOS data integrity', () => {
     }
   });
 
-  it('has 6 editor picks', () => {
-    expect(EDITOR_PICK_REPOS.length).toBe(6);
+  it('has 11 editor picks', () => {
+    expect(EDITOR_PICK_REPOS.length).toBe(11);
   });
 
   it('gives every repo required fields and exactly 5 setup steps', () => {

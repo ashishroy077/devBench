@@ -49,6 +49,21 @@ DevBench (devbench.cv) is an independent developer-tools publication. Not affili
 - [jq (jqlang/jq) ★36,640](https://devbench.cv/repos/jq): Slice, filter, and reshape JSON from APIs, logs, and files straight from the terminal.
 - [uv (astral-sh/uv) ★93,627](https://devbench.cv/repos/uv): One fast tool for Python packages, environments, lockfiles, and Python versions.
 - [reverse-api-engineer (rae) (kalil0321/reverse-api-engineer) ★12,913](https://devbench.cv/repos/reverse-api-engineer): Captures browser traffic as HAR and has a model write a typed API client for the endpoints the site actually uses.
+- [hyperfine (sharkdp/hyperfine) ★29,589](https://devbench.cv/repos/hyperfine): Runs a command many times and reports mean, spread and outliers instead of one lucky timing.
+- [Ruff (astral-sh/ruff) ★52,319](https://devbench.cv/repos/ruff): One Rust binary that lints, auto-fixes and formats Python, replacing a stack of slower tools.
+- [lazydocker (jesseduffield/lazydocker) ★53,695](https://devbench.cv/repos/lazydocker): Keyboard terminal UI for Docker: containers, logs, stats, images and volumes in panels.
+- [dive (wagoodman/dive) ★54,839](https://devbench.cv/repos/dive): Explores each image layer's filesystem and flags files added then deleted or duplicated.
+- [k9s (derailed/k9s) ★35,364](https://devbench.cv/repos/k9s): Full-screen terminal UI over kubectl: pods, deployments, logs, shells and port-forwards by keyboard.
+- [just (casey/just) ★37,264](https://devbench.cv/repos/just): A command runner: named recipes in a justfile, with arguments, dependencies and --list discovery.
+- [yq (mikefarah/yq) ★16,526](https://devbench.cv/repos/yq): jq-style expressions for YAML files, with in-place edits that preserve structure.
+- [tokei (XAMPPRocky/tokei) ★15,281](https://devbench.cv/repos/tokei): Fast line counter that understands comments and strings across hundreds of languages.
+- [bottom (btm) (ClementTsang/bottom) ★14,489](https://devbench.cv/repos/bottom): Graphical terminal system monitor: CPU/memory/network graphs beside a searchable process table.
+- [dust (bootandy/dust) ★12,907](https://devbench.cv/repos/dust): Shows the biggest folders as a bar tree, so the culprit is obvious in one screen.
+- [duf (muesli/duf) ★15,449](https://devbench.cv/repos/duf): Colourful df replacement: mounts grouped, sorted and filtered, with JSON output.
+- [glow (charmbracelet/glow) ★28,551](https://devbench.cv/repos/glow): Renders Markdown with styles, tables and code highlighting, plus a local file browser.
+- [gum (charmbracelet/gum) ★24,833](https://devbench.cv/repos/gum): Composable shell-script UI: choose, confirm, input, spin, style and table from one binary.
+- [GitHub CLI (gh) (cli/cli) ★47,873](https://devbench.cv/repos/gh): Official GitHub CLI: create and review PRs, watch Actions, manage releases and API calls.
+- [dua-cli (dua) (Byron/dua-cli) ★6,621](https://devbench.cv/repos/dua): Interactive disk-usage browser: walk the tree, mark entries, delete them in one pass.
 
 ## Articles
 

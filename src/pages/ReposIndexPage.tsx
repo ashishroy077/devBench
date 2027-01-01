@@ -215,7 +215,7 @@ export const ReposIndexPage: React.FC = () => {
               <span>Start here</span>
             </h2>
             <p className="text-xs text-[#6B7280] dark:text-[#9CA3AF]">
-              Six repos that earn their spot on most developer machines within the first week.
+              Editor picks that earn their spot on most developer machines within the first week.
             </p>
           </div>
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">

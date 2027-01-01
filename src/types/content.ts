@@ -129,7 +129,9 @@ export type RepoCategory =
   | 'Reading & viewing'
   | 'Git'
   | 'Data & text'
-  | 'Python & language tooling';
+  | 'Python & language tooling'
+  | 'System & containers'
+  | 'Task & automation';
 
 export interface RepoSetupStep {
   title: string;
